@@ -66,6 +66,42 @@ dialog{border:2px solid var(--fg);border-radius:24px;padding:0;max-width:min(720
 dialog::backdrop{background:rgba(0,0,0,.75)}
 .dl{padding:24px}#da .art img{max-height:62vh;width:auto;max-width:100%;margin:0 auto}#da .art{display:flex;justify-content:center}
 .ov{overflow-x:auto}
+/* Category covers + refined motion */
+.category-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 42px}
+.category-cover{position:relative;display:block;min-width:0;overflow:hidden;min-height:300px;aspect-ratio:1.48;border:2px solid var(--fg);border-radius:22px;background:var(--k);color:#fff;text-align:left;padding:0;cursor:pointer;isolation:isolate;transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s}
+.category-cover:hover{transform:translateY(-7px);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+.category-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(0,0,0,.88),rgba(0,0,0,.08) 75%);z-index:2}
+.category-cover::after{content:"";position:absolute;width:45%;height:160%;right:-8%;top:-25%;background:var(--red);transform:rotate(23deg);opacity:.9;z-index:1;transition:transform .7s}
+.category-cover:hover::after{transform:rotate(13deg) scale(1.12)}
+.category-cover .cover-img{position:absolute;object-fit:cover;border:2px solid #fff;box-shadow:0 14px 32px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.category-cover .cover-img.one{width:54%;height:65%;right:8%;top:10%;transform:rotate(8deg);z-index:1}
+.category-cover .cover-img.two{width:42%;height:54%;right:37%;top:31%;transform:rotate(-8deg);z-index:2}
+.category-cover .cover-img.three{width:29%;height:38%;right:3%;bottom:5%;transform:rotate(5deg);z-index:3}
+.category-cover:hover .cover-img.one{transform:translate(-5px,-7px) rotate(4deg)}
+.category-cover:hover .cover-img.two{transform:translate(-8px,5px) rotate(-4deg)}
+.category-cover:hover .cover-img.three{transform:translate(5px,-8px) rotate(1deg)}
+.category-cover .cover-copy{position:absolute;z-index:4;left:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,32px);max-width:62%}
+.category-cover .cover-kicker{display:inline-block;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:6px 9px;border-radius:3px;margin-bottom:12px}
+.category-cover .cover-title{display:block;font:800 clamp(27px,4vw,52px)/.94 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em}
+.category-cover .cover-count{display:block;margin-top:12px;font:12px 'DM Mono',monospace;color:#eee}
+.category-cover .cover-arrow{position:absolute;z-index:5;right:22px;bottom:18px;font-size:30px;transition:transform .3s}
+.category-cover:hover .cover-arrow{transform:translate(5px,-5px)}
+.category-cover:nth-child(2){background:#EF1C25}.category-cover:nth-child(2)::after{background:#fff}
+.category-cover:nth-child(2) .cover-kicker{background:#fff;color:#0a0a0a}
+.category-cover:nth-child(3){background:#191919}.category-cover:nth-child(3)::after{background:#f1f1f1}
+.category-cover:nth-child(3) .cover-kicker{background:#fff;color:#0a0a0a}
+.category-cover:nth-child(4){background:#242424}.category-cover:nth-child(4)::after{background:#EF1C25}
+.category-cover:nth-child(4) .cover-img.one{filter:saturate(.8)}
+.category-cover:focus-visible{outline:4px solid var(--red);outline-offset:5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.card{transition:transform .45s cubic-bezier(.2,.75,.25,1),opacity .55s}
+.card .art img{transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.card:hover .art img{transform:scale(1.045)}
+.view{animation:in .55s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:700px){.category-covers{grid-template-columns:1fr;gap:16px}.category-cover{min-height:255px;aspect-ratio:1.35}.category-cover .cover-title{font-size:clamp(32px,9vw,46px)}}
+@media(prefers-reduced-motion:reduce){.category-cover,.category-cover::after,.category-cover .cover-img,.reveal,.card,.card .art img{transition:none!important}.reveal{opacity:1;transform:none}}
+
 /* Conversion and presentation improvements */
 :root{scroll-padding-top:88px}html{scroll-padding-top:88px}section.view{scroll-margin-top:84px}
 .hero .lead{max-width:560px}.hero .chips .pill{min-width:150px;text-align:center}
@@ -101,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
 <section class="view" id="v-work"><div class="w pg"><h1 class="d" style="font-size:clamp(72px,12vw,170px)">Work<span style="color:var(--red)">.</span></h1>
 <p class="lead">Browse selected visual work by category. Open a project to see its format and design focus.</p>
-<div class="chips" id="filters" role="group" aria-label="Filter projects" style="margin:28px 0 36px"></div><div class="grid" id="g-work"></div>
+<div class="category-covers" id="category-covers" aria-label="Explore work categories"></div><div class="chips" id="filters" role="group" aria-label="Filter projects" style="margin:28px 0 36px"></div><div class="grid" id="g-work"></div>
 <p style="margin-top:40px"><a class="pill red" href="https://www.behance.net/080264b1" target="_blank" rel="noopener">See more on Behance →</a></p></div></section>
 
 <section class="view" id="v-services"><div class="w pg"><h1 class="d" style="font-size:clamp(64px,11vw,160px)">Services<span style="color:var(--red)">.</span></h1>
@@ -157,9 +193,29 @@ document.getElementById("extra").innerHTML=["Instagram reel covers","Instagram c
 document.getElementById("aud").innerHTML=["YouTubers","Rap artists","Influencers","Small businesses","Startups","Entrepreneurs"].map(function(t){return '<span class="pill">'+t+'</span>'}).join("");
 document.getElementById("proc").innerHTML=[["Brief","Understanding your project and goals."],["Direction","Developing the visual concept."],["Design","Creating the final visual solution."],["Delivery","Preparing the final files."]].map(function(s,i){return '<div class="step"><i>0'+(i+1)+'</i><p class="d" style="font-size:26px;margin:14px 0 6px">'+s[0]+'</p><p style="margin:0">'+s[1]+'</p></div>'}).join("");
 var mq="YouTube Thumbnails / Social Media / Music Cover Art / Brand Identity / Advertising / Motion Graphics / ";document.getElementById("mq").textContent=mq+mq+mq+mq;
+function categoryCover(k,i){
+ var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
+ var pics=m.map(function(p,j){return '<img class="cover-img '+['one','two','three'][j]+'" src="'+p.s+'" alt="" loading="lazy" decoding="async">' }).join("");
+ var names={"YouTube":"YouTube<br>Thumbnails","Social Media":"Social Media<br>Design","Advertising":"Advertising<br>Creatives","Music Covers":"Music<br>Cover Art"};
+ return '<button class="category-cover" type="button" data-category="'+k+'" aria-label="View all '+k+' designs"><span class="cover-kicker">rb1 / selected work</span>'+pics+'<span class="cover-copy"><span class="cover-title">'+(names[k]||k)+'</span><span class="cover-count">'+count+' PROJECTS · EXPLORE CATEGORY</span></span><span class="cover-arrow" aria-hidden="true">↗</span></button>';
+}
+function drawCovers(){
+ var cats=KEYS.filter(function(k){return PROJ.some(function(p){return p.k===k})});
+ document.getElementById("category-covers").innerHTML=cats.map(categoryCover).join("");
+}
+function revealVisible(){
+ var root=document.getElementById("v-"+((location.hash||"#home").slice(1)));
+ if(!root)return;
+ var els=root.querySelectorAll(".sec,.head,.card,.step,.row,.category-cover,.contact-panel");
+ if(!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("is-visible")});return}
+ els.forEach(function(el){el.classList.add("reveal")});
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");io.unobserve(entry.target)}})},{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+ els.forEach(function(el){io.observe(el)});
+}
 var cur="All";function drawWork(){var list=PROJ.filter(function(p){return cur=="All"||p.k==cur});document.getElementById("g-work").innerHTML=list.map(function(p,i){return card(p,i+1)}).join("");
 document.getElementById("filters").innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k==k})})).map(function(k){return '<button class="pill'+(k==cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k==cur)+'">'+k+'</button>'}).join("")}
-drawWork();
+drawWork();drawCovers();
+document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork()}});
 var dlg=document.getElementById("dlg");
 document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;var p=PROJ[c.dataset.i],m=KINDS[p.k];
@@ -183,6 +239,7 @@ menu.onclick=function(){var o=nav.classList.toggle("open");menu.setAttribute("ar
 var V=["home","work","services","about","contact"];
 function route(){var h=(location.hash||"#home").slice(1);if(V.indexOf(h)<0)h="home";V.forEach(function(v){document.getElementById("v-"+v).classList.toggle("show",v==h)});
 nav.classList.remove("open");menu.setAttribute("aria-expanded","false");window.scrollTo(0,0);
+requestAnimationFrame(revealVisible);
 document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
 addEventListener("hashchange",route);route();
 </script></body></html>
