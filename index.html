@@ -197,7 +197,7 @@ function categoryCover(k,i){
  var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
  var pics=m.map(function(p,j){return '<img class="cover-img '+['one','two','three'][j]+'" src="'+p.s+'" alt="" loading="lazy" decoding="async">' }).join("");
  var names={"YouTube":"YouTube<br>Thumbnails","Social Media":"Social Media<br>Design","Advertising":"Advertising<br>Creatives","Music Covers":"Music<br>Cover Art"};
- return '<button class="category-cover" type="button" data-category="'+k+'" aria-label="View all '+k+' designs"><span class="cover-kicker">rb1 / selected work</span>'+pics+'<span class="cover-copy"><span class="cover-title">'+(names[k]||k)+'</span><span class="cover-count">'+count+' PROJECTS · EXPLORE CATEGORY</span></span><span class="cover-arrow" aria-hidden="true">↗</span></button>';
+ return '<button class="category-cover" type="button" data-category="'+k+'" aria-label="View all '+k+' designs">'+pics+'<span class="cover-copy"><span class="cover-kicker">rb1 / selected work</span><span class="cover-title">'+(names[k]||k)+'</span><span class="cover-count">'+count+' PROJECTS · EXPLORE CATEGORY</span></span><span class="cover-arrow" aria-hidden="true">↗</span></button>';
 }
 function drawCovers(){
  var cats=KEYS.filter(function(k){return PROJ.some(function(p){return p.k===k})});
@@ -216,7 +216,7 @@ var cur="All";function drawWork(){var list=PROJ.filter(function(p){return cur=="
 document.getElementById("filters").innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k==k})})).map(function(k){return '<button class="pill'+(k==cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k==cur)+'">'+k+'</button>'}).join("")}
 drawWork();drawCovers();
 document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
-document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork()}});
+document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork();revealVisible()}});
 var dlg=document.getElementById("dlg");
 document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;var p=PROJ[c.dataset.i],m=KINDS[p.k];
 document.getElementById("da").innerHTML=media(p);document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=DESC[p.k];dlg.showModal()});
