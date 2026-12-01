@@ -177,7 +177,7 @@ nav .pill:hover{transform:translateY(-2px)}
 @media(max-width:700px){#dlg{width:96vw!important;max-height:94dvh!important}#da .preview-image{max-height:70dvh!important}}
 /* Better framing for the portrait and square category thumbnails */
 .category-cover[data-category="Social Media"] .cover-img,
-.category-cover[data-category="Advertising"] .cover-img{object-fit:contain;background:transparent}
+.category-cover[data-category="Advertising"] .cover-img{object-fit:cover;background:transparent}
 #da .preview-image.social-preview,#da .preview-image.advertising-preview{max-height:88vh!important}
 @media(max-width:700px){#da .preview-image.social-preview,#da .preview-image.advertising-preview{max-height:82dvh!important}}
 
@@ -254,7 +254,7 @@ function art(i,ratio){var v=i%5,a=[
 '<div style="width:38%;aspect-ratio:1;border:26px solid #fff;border-radius:50%;left:8%;top:10%"></div><div style="width:30%;aspect-ratio:1;background:'+K+';right:10%;bottom:10%;transform:rotate(14deg)"></div>'][v];
 return '<div class="art" style="aspect-ratio:'+ratio+';background:'+[K,"#fff",K,R,R][v]+'">'+a+'</div>'}
 function media(p){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img src="'+p.s+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
-function card(p,n){var m=KINDS[p.k];return '<button class="card" data-i="'+p.id+'">'+media(p)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p></button>'}
+function card(p,n){var m=KINDS[p.k],special=p.k==="Social Media"?" card-social-media":p.k==="Advertising"?" card-advertising":"";return '<button class="card'+special+'" data-i="'+p.id+'">'+media(p)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p></button>'}
 var SV=[["YouTube Thumbnails","Eye-catching thumbnails that attract attention and communicate the essence of your video.","Main service"],["Social Media Design","Creative posts, covers, carousels, and promotional visuals."],["Music Cover Art","Unique cover artwork for artists and releases, including Moroccan rap."],["Brand Identity","Logo design and visual identity elements for a consistent, recognizable image."],["Advertising Design","Promotional graphics for campaigns, products, and businesses."],["Motion Graphics","Animated logos, intros, titles and short motion visuals for videos and social media."]];
 function rows(list){return list.map(function(s,i){return '<a class="row" href="#contact"><b>'+String(i+1).padStart(2,"0")+'</b><span class="d" style="font-size:clamp(24px,3vw,34px)">'+s[0]+(s[2]?'<span class="tag">'+s[2]+'</span>':'')+'</span><span>'+s[1]+'</span><span aria-hidden="true">→</span></a>'}).join("")}
 document.getElementById("g-home").innerHTML=[0,11,20,29].map(function(j,i){return card(PROJ[j],i+1)}).join("");
@@ -286,11 +286,14 @@ function revealVisible(){
 var cur="All";function drawWork(){var list=PROJ.filter(function(p){return cur=="All"||p.k==cur});document.getElementById("g-work").innerHTML=list.map(function(p,i){return card(p,i+1)}).join("");
 document.getElementById("filters").innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k==k})})).map(function(k){return '<button class="pill'+(k==cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k==cur)+'">'+k+'</button>'}).join("")}
 drawWork();drawCovers();
+/* Use the real source-file dimensions for Social Media and Advertising frames */
+document.addEventListener("load",function(e){var img=e.target;if(!img.matches||!img.matches(".card-social-media .art>img,.card-advertising .art>img"))return;if(img.naturalWidth&&img.naturalHeight)img.parentElement.style.aspectRatio=img.naturalWidth+"/"+img.naturalHeight},true);
+
 document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();revealVisible();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork();revealVisible()}});
 var dlg=document.getElementById("dlg");
 document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;var p=PROJ[c.dataset.i],m=KINDS[p.k];
-var previewKind=p.k==="Social Media"?"social-preview":p.k==="Advertising"?"advertising-preview":"";var preview=document.getElementById("da");preview.style.setProperty("--preview-ratio",String(p.w/p.h));preview.innerHTML='<img class="preview-image '+previewKind+'" src="'+p.s+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="eager" decoding="async">';document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=DESC[p.k];dlg.showModal()});
+var previewKind=p.k==="Social Media"?"social-preview":p.k==="Advertising"?"advertising-preview":"";var preview=document.getElementById("da");preview.style.setProperty("--preview-ratio",String(p.w/p.h));preview.innerHTML='<img class="preview-image '+previewKind+'" src="'+p.s+'" alt="'+m[0]+' design by rb1" loading="eager" decoding="async">';var previewImage=preview.querySelector("img");function syncPreviewRatio(){if(previewImage.naturalWidth&&previewImage.naturalHeight)preview.style.setProperty("--preview-ratio",previewImage.naturalWidth+"/"+previewImage.naturalHeight)}previewImage.addEventListener("load",syncPreviewRatio);syncPreviewRatio();document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=DESC[p.k];dlg.showModal()});
 document.getElementById("dx").onclick=function(){dlg.close()};
 document.getElementById("dgo").onclick=function(){dlg.close();location.hash="contact"};
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
