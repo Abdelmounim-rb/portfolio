@@ -174,6 +174,13 @@ nav .pill:hover{transform:translateY(-2px)}
 .selected-grid .cap{margin-top:10px}
 @media(max-width:760px){.selected-home{gap:34px}.selected-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.selected-group-head{grid-template-columns:28px 1fr;gap:10px}.selected-group-count{grid-column:2}}
 @media(max-width:480px){.selected-grid{grid-template-columns:1fr}.selected-group-head h3{font-size:27px}}
+
+/* Make the About portrait larger and more prominent */
+#v-about .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+#v-about .hero>.art{width:100%;min-height:clamp(440px,52vw,680px);aspect-ratio:3/4!important;border-radius:24px}
+#v-about .hero>.art>img{width:100%;height:100%;object-fit:cover;object-position:center 24%;transform:scale(1.02)}
+@media(max-width:700px){#v-about .hero{grid-template-columns:minmax(0,1fr)}#v-about .hero>.art{min-height:0;aspect-ratio:4/5!important;max-width:100%}}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
