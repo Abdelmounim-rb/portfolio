@@ -43,7 +43,7 @@ h1.d{font-size:clamp(52px,8vw,112px)}h2.d{font-size:clamp(40px,6vw,64px)}
 .card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .25s}
 .card:hover{transform:translateY(-8px) rotate(-1deg)}
 .art{position:relative;overflow:hidden;border-radius:20px;border:2px solid var(--fg)}
-.art>*{position:absolute}.art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.art>*{position:absolute}.art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}.art>img.adv2-fill{object-fit:cover}
 .cap{margin:12px 0 0}.cap b{color:var(--red)}
 .row{display:grid;grid-template-columns:56px 1fr 1.3fr 32px;gap:20px;align-items:center;padding:26px 14px;border-top:2px solid var(--fg);transition:background .2s,padding .2s}
 .row:hover{background:var(--red);color:var(--k);padding-left:28px}
@@ -259,7 +259,7 @@ function art(i,ratio){var v=i%5,a=[
 '<div style="width:56%;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:'+K+';left:8%;bottom:0"></div><div style="width:28%;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);right:10%;top:15%"></div>',
 '<div style="width:38%;aspect-ratio:1;border:26px solid #fff;border-radius:50%;left:8%;top:10%"></div><div style="width:30%;aspect-ratio:1;background:'+K+';right:10%;bottom:10%;transform:rotate(14deg)"></div>'][v];
 return '<div class="art" style="aspect-ratio:'+ratio+';background:'+[K,"#fff",K,R,R][v]+'">'+a+'</div>'}
-function media(p){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img src="'+p.s+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
+function media(p){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img class="'+(p.s==="adv2.jpeg"?"adv2-fill":"")+'" src="'+p.s+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
 function card(p,n){var m=KINDS[p.k];return '<button class="card" data-i="'+p.id+'">'+media(p)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p><p class="project-desc">'+projectDescription(p)+'</p></button>'}
 var SV=[["YouTube Thumbnails","Eye-catching thumbnails that attract attention and communicate the essence of your video.","Main service"],["Social Media Design","Creative posts, covers, carousels, and promotional visuals."],["Music Cover Art","Unique cover artwork for artists and releases, including Moroccan rap."],["Brand Identity","Logo design and visual identity elements for a consistent, recognizable image."],["Advertising Design","Promotional graphics for campaigns, products, and businesses."],["Motion Graphics","Animated logos, intros, titles and short motion visuals for videos and social media."]];
 function rows(list){return list.map(function(s,i){return '<a class="row" href="#contact"><b>'+String(i+1).padStart(2,"0")+'</b><span class="d" style="font-size:clamp(24px,3vw,34px)">'+s[0]+(s[2]?'<span class="tag">'+s[2]+'</span>':'')+'</span><span>'+s[1]+'</span><span aria-hidden="true">→</span></a>'}).join("")}
