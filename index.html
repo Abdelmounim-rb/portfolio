@@ -477,6 +477,23 @@ footer a:hover{color:var(--red)}
   }
 }
 
+
+
+/* Edge-to-edge desktop canvas: remove wide empty side gutters */
+@media (min-width: 761px) {
+  .w {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: clamp(16px, 1.5vw, 26px) !important;
+    padding-right: clamp(16px, 1.5vw, 26px) !important;
+  }
+  header .w,
+  footer .w {
+    padding-left: clamp(16px, 1.5vw, 26px) !important;
+    padding-right: clamp(16px, 1.5vw, 26px) !important;
+  }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
