@@ -4,7 +4,7 @@
 <meta name="description" content="rb1 is a graphic design brand: YouTube thumbnails, social media design, music cover art, brand identity, advertising and motion graphics.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#fff;--fg:#0A0A0A;--mut:#444;--red:#EF1C25;--k:#0A0A0A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff;--fg:#0A0A0A;--mut:#444;--red:#EF1C25;--violet:#8B5CF6;--k:#0A0A0A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--fg:#fff;--mut:#bbb}}
 :root[data-theme="dark"]{--bg:#0A0A0A;--fg:#fff;--mut:#bbb}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -621,6 +621,46 @@ footer a:hover{color:var(--red)}
     filter:drop-shadow(0 5px 12px rgba(0,0,0,.35));
   }
 }
+
+/* Electric Violet accent — a restrained creative signature */
+:root { --violet:#8B5CF6; }
+#v-home .hero-centerpiece .orbit-two {
+  border-color:rgba(139,92,246,.72);
+  box-shadow:0 0 22px rgba(139,92,246,.12);
+}
+#v-home .hero-centerpiece .center-cross.cross-top { color:var(--violet); }
+#v-home .hero-centerpiece .center-dot {
+  background:var(--violet);
+  box-shadow:0 0 22px rgba(139,92,246,.85);
+}
+#v-home .hero-centerpiece .chip-right {
+  border-color:rgba(139,92,246,.78);
+  box-shadow:0 5px 22px rgba(139,92,246,.12);
+}
+#v-home .hero-centerpiece .center-core {
+  box-shadow:0 18px 55px rgba(0,0,0,.35),inset 0 0 35px rgba(139,92,246,.19);
+}
+#proc .process-step:nth-child(even)::before {
+  border-color:rgba(139,92,246,.42);
+  box-shadow:0 0 0 18px rgba(139,92,246,.045),0 0 0 38px rgba(139,92,246,.025);
+}
+#proc .process-step:nth-child(even) .process-tag,
+#proc .process-step:nth-child(even) .step-symbol,
+#proc .process-step:nth-child(even) .process-open b { color:var(--violet); }
+#proc .process-step:nth-child(even)[aria-expanded="true"] {
+  border-color:var(--violet);
+  background:linear-gradient(145deg,rgba(139,92,246,.16),rgba(255,255,255,.025));
+}
+#proc .process-step:nth-child(even) .process-detail strong { color:var(--violet); }
+@media(prefers-reduced-motion:no-preference) {
+  #v-home .hero-centerpiece .orbit-two { animation-duration:38s; }
+  #v-home .hero-centerpiece .center-dot { animation:violet-pulse 3s ease-in-out infinite; }
+  @keyframes violet-pulse {
+    0%,100% { transform:scale(1); opacity:.75; }
+    50% { transform:scale(1.65); opacity:1; }
+  }
+}
+
 
 
 /* Interactive creative process cards */
