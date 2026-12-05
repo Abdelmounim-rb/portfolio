@@ -651,6 +651,11 @@ footer a:hover{color:var(--red)}
  #proc .process-step,#proc .step-symbol,#proc .process-detail { animation:none!important; transition:none!important; }
 }
 
+
+/* Ensure collapsed process explanations are truly hidden */
+#proc .process-detail[hidden] { display:none !important; }
+#proc .process-detail:not([hidden]) { display:flex !important; }
+#proc .process-step { pointer-events:auto; }
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -758,7 +763,7 @@ var processSteps=[
  {name:"Delivery",lead:"Ready to publish. Ready to make an impact.",detail:"I prepare the approved design in the right dimensions and export format for your platform. Files are organised and checked so you can use them straight away without extra setup.",output:"Organised, platform-ready files",tag:"04 / DELIVER",symbol:"↓"}
 ];
 document.getElementById("proc").innerHTML=processSteps.map(function(step,i){return '<button class="step process-step" type="button" aria-expanded="false" aria-controls="process-detail-'+i+'" data-process="'+i+'"><span class="step-top"><i>0'+(i+1)+'</i><span class="step-symbol" aria-hidden="true">'+step.symbol+'</span></span><span class="process-tag">'+step.tag+'</span><span class="d process-name">'+step.name+'</span><span class="process-lead">'+step.lead+'</span><span class="process-open">Explore step <b aria-hidden="true">＋</b></span><span class="process-detail" id="process-detail-'+i+'" hidden><span>'+step.detail+'</span><strong>THE OUTPUT</strong><em>'+step.output+'</em></span></button>'}).join("");
-document.querySelectorAll(".process-step").forEach(function(button){button.addEventListener("click",function(){var wasOpen=button.getAttribute("aria-expanded")==="true";document.querySelectorAll(".process-step").forEach(function(item){item.setAttribute("aria-expanded","false");var detail=item.querySelector(".process-detail");if(detail)detail.hidden=true;var plus=item.querySelector(".process-open b");if(plus)plus.textContent="＋"});if(!wasOpen){button.setAttribute("aria-expanded","true");button.querySelector(".process-detail").hidden=false;button.querySelector(".process-open b").textContent="－"}})});
+document.getElementById("proc").addEventListener("click",function(event){var button=event.target.closest(".process-step");if(!button)return;var wasOpen=button.getAttribute("aria-expanded")==="true";this.querySelectorAll(".process-step").forEach(function(item){item.setAttribute("aria-expanded","false");var detail=item.querySelector(".process-detail");if(detail)detail.hidden=true;var plus=item.querySelector(".process-open b");if(plus)plus.textContent="＋"});if(!wasOpen){button.setAttribute("aria-expanded","true");var detail=button.querySelector(".process-detail");if(detail)detail.hidden=false;var plus=button.querySelector(".process-open b");if(plus)plus.textContent="－"}});
 var mq="YouTube Thumbnails / Social Media / Music Cover Art / Brand Identity / Advertising / Motion Graphics / ";document.getElementById("mq").textContent=mq+mq+mq+mq;
 function categoryCover(k,i){
  var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
