@@ -619,6 +619,38 @@ footer a:hover{color:var(--red)}
     filter:drop-shadow(0 5px 12px rgba(0,0,0,.35));
   }
 }
+
+
+/* Interactive creative process cards */
+#proc .process-step {
+  appearance:none; -webkit-appearance:none; width:100%; text-align:left;
+  color:inherit; font:inherit; cursor:pointer; position:relative; overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  display:flex; flex-direction:column; min-height:245px;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,box-shadow .3s;
+}
+#proc .process-step:focus-visible { outline:2px solid var(--red); outline-offset:4px; }
+#proc .step-top { display:flex; align-items:flex-start; justify-content:space-between; }
+#proc .step-symbol { color:var(--red); font-size:34px; line-height:1; transition:transform .45s; }
+#proc .process-tag { margin-top:18px; color:var(--red); font:10px 'DM Mono',monospace; letter-spacing:.15em; }
+#proc .process-name { display:block; font-size:clamp(26px,3vw,36px); font-weight:800; margin:8px 0; }
+#proc .process-lead { display:block; line-height:1.55; color:rgba(255,255,255,.78); }
+#proc .process-open { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:24px; font:11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; color:#fff; }
+#proc .process-open b { color:var(--red); font-size:22px; font-weight:400; }
+#proc .process-detail { display:flex; flex-direction:column; gap:12px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.24); line-height:1.7; color:rgba(255,255,255,.88); animation:process-reveal .35s cubic-bezier(.22,1,.36,1) both; }
+#proc .process-detail strong { color:var(--red); font:10px 'DM Mono',monospace; letter-spacing:.16em; margin-top:5px; }
+#proc .process-detail em { font-style:normal; font-weight:700; }
+#proc .process-step[aria-expanded="true"] { border-color:var(--red); background:linear-gradient(145deg,rgba(239,28,37,.16),rgba(255,255,255,.025)); box-shadow:0 18px 42px rgba(0,0,0,.2); }
+#proc .process-step[aria-expanded="true"] .step-symbol { transform:rotate(45deg) scale(1.12); }
+@keyframes process-reveal { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+@media(max-width:760px) {
+ #proc .process-step { min-height:0; padding:20px; }
+ #proc .process-name { font-size:28px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ #proc .process-step,#proc .step-symbol,#proc .process-detail { animation:none!important; transition:none!important; }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -719,7 +751,14 @@ document.getElementById("svc-home").innerHTML=rows(SV.slice(0,5));
 document.getElementById("svc-all").innerHTML=rows(SV);
 document.getElementById("extra").innerHTML=["Instagram reel covers","Instagram carousels","Video covers","Photo editing","Background design","Business cards","T-shirt design","Print design"].map(function(t){return '<span class="pill">'+t+'</span>'}).join("");
 document.getElementById("aud").innerHTML=["YouTubers","Rap artists","Influencers","Small businesses","Startups","Entrepreneurs"].map(function(t){return '<span class="pill">'+t+'</span>'}).join("");
-document.getElementById("proc").innerHTML=[["Brief","Understanding your project and goals."],["Direction","Developing the visual concept."],["Design","Creating the final visual solution."],["Delivery","Preparing the final files."]].map(function(s,i){return '<div class="step"><i>0'+(i+1)+'</i><p class="d" style="font-size:26px;margin:14px 0 6px">'+s[0]+'</p><p style="margin:0">'+s[1]+'</p></div>'}).join("");
+var processSteps=[
+ {name:"Brief",lead:"Every strong visual starts with the right question.",detail:"First, we get to the heart of your project: what are you promoting, who needs to notice it, and what should they feel or do next? We define the audience, message, format and goal before opening the design tools.",output:"A clear creative brief",tag:"01 / DISCOVER",symbol:"↗"},
+ {name:"Direction",lead:"Turn the message into a visual idea.",detail:"I explore the mood, references, composition, typography and colour. Then I shape a visual direction that fits your identity and gives the project its own personality—not a copy of what everyone else is doing.",output:"A focused visual concept",tag:"02 / EXPLORE",symbol:"◌"},
+ {name:"Design",lead:"Make the idea impossible to scroll past.",detail:"The concept becomes a polished design. I build the composition, refine image treatment, balance typography and colour, and adjust the details until every element has a purpose and the message reads clearly.",output:"The final designed visual",tag:"03 / CREATE",symbol:"✳"},
+ {name:"Delivery",lead:"Ready to publish. Ready to make an impact.",detail:"I prepare the approved design in the right dimensions and export format for your platform. Files are organised and checked so you can use them straight away without extra setup.",output:"Organised, platform-ready files",tag:"04 / DELIVER",symbol:"↓"}
+];
+document.getElementById("proc").innerHTML=processSteps.map(function(step,i){return '<button class="step process-step" type="button" aria-expanded="false" aria-controls="process-detail-'+i+'" data-process="'+i+'"><span class="step-top"><i>0'+(i+1)+'</i><span class="step-symbol" aria-hidden="true">'+step.symbol+'</span></span><span class="process-tag">'+step.tag+'</span><span class="d process-name">'+step.name+'</span><span class="process-lead">'+step.lead+'</span><span class="process-open">Explore step <b aria-hidden="true">＋</b></span><span class="process-detail" id="process-detail-'+i+'" hidden><span>'+step.detail+'</span><strong>THE OUTPUT</strong><em>'+step.output+'</em></span></button>'}).join("");
+document.querySelectorAll(".process-step").forEach(function(button){button.addEventListener("click",function(){var wasOpen=button.getAttribute("aria-expanded")==="true";document.querySelectorAll(".process-step").forEach(function(item){item.setAttribute("aria-expanded","false");var detail=item.querySelector(".process-detail");if(detail)detail.hidden=true;var plus=item.querySelector(".process-open b");if(plus)plus.textContent="＋"});if(!wasOpen){button.setAttribute("aria-expanded","true");button.querySelector(".process-detail").hidden=false;button.querySelector(".process-open b").textContent="－"}})});
 var mq="YouTube Thumbnails / Social Media / Music Cover Art / Brand Identity / Advertising / Motion Graphics / ";document.getElementById("mq").textContent=mq+mq+mq+mq;
 function categoryCover(k,i){
  var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
