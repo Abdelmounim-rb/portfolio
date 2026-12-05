@@ -416,6 +416,67 @@ footer a:hover{color:var(--red)}
   #v-home .hero { gap: 34px; grid-template-columns: minmax(0,1fr) minmax(280px,.82fr); }
 }
 
+
+
+/* Compact desktop rhythm: remove oversized empty vertical space */
+@media (min-width: 761px) {
+  #v-home .hero {
+    min-height: 0 !important;
+    padding: clamp(28px, 4vh, 46px) 0 clamp(30px, 4vh, 48px) !important;
+    gap: clamp(30px, 4vw, 62px) !important;
+    align-content: center;
+  }
+  #v-home .home-portrait {
+    max-width: clamp(300px, 31vw, 410px) !important;
+  }
+  #v-home .band {
+    margin-top: 0;
+    padding: 10px 0;
+  }
+  #v-home .band div {
+    font-size: clamp(25px, 2.4vw, 32px);
+  }
+  #v-home > .w > .sec {
+    padding-top: clamp(42px, 5vh, 58px);
+  }
+  #v-home .head {
+    margin-bottom: 22px;
+  }
+  #v-home .selected-home {
+    gap: clamp(30px, 3vw, 40px);
+  }
+  #v-home .selected-group-head {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+  #v-home .selected-grid {
+    gap: clamp(16px, 1.6vw, 22px);
+  }
+  #v-home .selected-grid .cap {
+    margin-top: 8px;
+  }
+  #v-home .selected-grid .project-desc {
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  #v-home .blkbox {
+    margin-top: 58px;
+    padding: 54px 0;
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  #v-home .hero {
+    padding-top: 24px !important;
+    padding-bottom: 28px !important;
+  }
+  #v-home .home-portrait {
+    max-width: 350px !important;
+  }
+  #v-home > .w > .sec {
+    padding-top: 38px;
+  }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
