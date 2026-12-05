@@ -1389,3 +1389,52 @@ addEventListener("hashchange",route);route();
 #proc .process-step:nth-child(4) .process-detail {
   border-top-color:rgba(167,139,250,.34) !important;
 }
+
+
+/* Creative Direction cards 2 and 4 — full Electric Violet treatment */
+#proc .process-step:nth-child(2),
+#proc .process-step:nth-child(4) {
+  color:#fff !important;
+  background:linear-gradient(145deg,#A78BFA 0%,#8B5CF6 48%,#6D28D9 100%) !important;
+  border:1px solid rgba(196,181,253,.9) !important;
+  box-shadow:0 14px 38px rgba(109,40,217,.28),0 0 28px rgba(139,92,246,.22),inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+#proc .process-step:nth-child(2)::before,
+#proc .process-step:nth-child(4)::before {
+  border-color:rgba(255,255,255,.58) !important;
+  box-shadow:0 0 0 18px rgba(255,255,255,.09),0 0 0 38px rgba(255,255,255,.045) !important;
+}
+#proc .process-step:nth-child(2) .step-symbol,
+#proc .process-step:nth-child(4) .step-symbol,
+#proc .process-step:nth-child(2) .process-tag,
+#proc .process-step:nth-child(4) .process-tag,
+#proc .process-step:nth-child(2) .process-open,
+#proc .process-step:nth-child(4) .process-open,
+#proc .process-step:nth-child(2) .process-open b,
+#proc .process-step:nth-child(4) .process-open b,
+#proc .process-step:nth-child(2) .process-name,
+#proc .process-step:nth-child(4) .process-name {
+  color:#fff !important;
+}
+#proc .process-step:nth-child(2) .process-lead,
+#proc .process-step:nth-child(4) .process-lead { color:rgba(255,255,255,.92) !important; }
+#proc .process-step:nth-child(2) .process-open,
+#proc .process-step:nth-child(4) .process-open { border-color:rgba(255,255,255,.32) !important; }
+#proc .process-step:nth-child(2) .process-detail,
+#proc .process-step:nth-child(4) .process-detail {
+  color:#fff !important;
+  border-color:rgba(255,255,255,.35) !important;
+}
+#proc .process-step:nth-child(2) .process-detail strong,
+#proc .process-step:nth-child(4) .process-detail strong { color:#fff !important; }
+#proc .process-step:nth-child(2)[aria-expanded="true"],
+#proc .process-step:nth-child(4)[aria-expanded="true"] {
+  background:linear-gradient(145deg,#A78BFA 0%,#8B5CF6 48%,#6D28D9 100%) !important;
+  border-color:#C4B5FD !important;
+  box-shadow:0 18px 46px rgba(109,40,217,.36),0 0 34px rgba(139,92,246,.3) !important;
+}
+#proc .process-step:nth-child(2):hover,
+#proc .process-step:nth-child(4):hover {
+  box-shadow:0 18px 46px rgba(109,40,217,.34),0 0 34px rgba(139,92,246,.3) !important;
+}
+
