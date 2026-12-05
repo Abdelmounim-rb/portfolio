@@ -653,6 +653,87 @@ footer a:hover{color:var(--red)}
 
 
 
+
+/* Desktop creative direction: four art-directed editorial panels */
+@media(min-width:761px) {
+  #proc {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    align-items:stretch;
+  }
+  #proc .process-step {
+    min-width:0;
+    min-height:390px;
+    padding:clamp(20px,2.2vw,30px);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:20px;
+    background:
+      radial-gradient(circle at 100% 0%,rgba(239,28,37,.18),transparent 43%),
+      linear-gradient(145deg,#171717,#080808);
+    isolation:isolate;
+  }
+  #proc .process-step::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    width:clamp(130px,15vw,190px);
+    height:clamp(130px,15vw,190px);
+    right:-58px;
+    top:58px;
+    border:1px solid rgba(239,28,37,.34);
+    border-radius:50%;
+    box-shadow:0 0 0 18px rgba(239,28,37,.035),0 0 0 38px rgba(239,28,37,.022);
+    pointer-events:none;
+    transition:transform .7s cubic-bezier(.22,1,.36,1),border-color .4s;
+  }
+  #proc .process-step:hover {
+    transform:translateY(-8px);
+    border-color:rgba(239,28,37,.8);
+    background:
+      radial-gradient(circle at 100% 0%,rgba(239,28,37,.24),transparent 48%),
+      linear-gradient(145deg,#1b1515,#080808);
+    box-shadow:0 22px 48px rgba(0,0,0,.26);
+  }
+  #proc .process-step:hover::before { transform:scale(1.12) rotate(12deg); }
+  #proc .step-top { align-items:center; }
+  #proc .step-top i {
+    font-size:clamp(62px,6.5vw,92px);
+    line-height:.8;
+    letter-spacing:-.09em;
+  }
+  #proc .step-symbol {
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    border:1px solid rgba(239,28,37,.55);
+    border-radius:50%;
+    background:rgba(239,28,37,.08);
+    font-size:27px;
+  }
+  #proc .process-tag { margin-top:34px; font-size:9px; letter-spacing:.18em; }
+  #proc .process-name {
+    font-size:clamp(25px,2.5vw,36px);
+    line-height:.94;
+    margin:12px 0 10px;
+    overflow-wrap:anywhere;
+  }
+  #proc .process-lead { font-size:13px; line-height:1.7; max-width:27ch; }
+  #proc .process-open {
+    margin-top:auto;
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.16);
+    font-size:10px;
+  }
+  #proc .process-detail { font-size:12px; line-height:1.75; }
+  #proc .process-step[aria-expanded="true"] { min-height:440px; }
+}
+@media(min-width:761px) and (max-width:1050px) {
+  #proc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #proc .process-step { min-height:330px; }
+  #proc .process-name { font-size:clamp(28px,4vw,38px); }
+}
+
 /* Mobile creative direction: an editorial, art-directed process */
 @media(max-width:760px) {
   #proc {
