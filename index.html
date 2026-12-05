@@ -1339,3 +1339,53 @@ requestAnimationFrame(revealVisible);
 document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
 addEventListener("hashchange",route);route();
 </script></body></html>
+
+/* Creative Direction cards 02 and 04 — violet treatment */
+#proc .process-step:nth-child(2),
+#proc .process-step:nth-child(4) {
+  border-color:rgba(139,92,246,.58) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(139,92,246,.24),transparent 58%),
+    linear-gradient(145deg,rgba(54,35,83,.72),rgba(12,10,18,.98)) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 24px rgba(139,92,246,.13),inset 0 1px 0 rgba(196,181,253,.12) !important;
+}
+#proc .process-step:nth-child(2)::before,
+#proc .process-step:nth-child(4)::before {
+  border-color:rgba(167,139,250,.78) !important;
+  box-shadow:0 0 0 18px rgba(139,92,246,.09),0 0 0 38px rgba(139,92,246,.045) !important;
+}
+#proc .process-step:nth-child(2) .step-top i,
+#proc .process-step:nth-child(4) .step-top i,
+#proc .process-step:nth-child(2) .process-name,
+#proc .process-step:nth-child(4) .process-name {
+  color:#C4B5FD !important;
+}
+#proc .process-step:nth-child(2) .process-tag,
+#proc .process-step:nth-child(4) .process-tag,
+#proc .process-step:nth-child(2) .step-symbol,
+#proc .process-step:nth-child(4) .step-symbol,
+#proc .process-step:nth-child(2) .process-open b,
+#proc .process-step:nth-child(4) .process-open b,
+#proc .process-step:nth-child(2) .process-detail strong,
+#proc .process-step:nth-child(4) .process-detail strong {
+  color:#A78BFA !important;
+}
+#proc .process-step:nth-child(2) .step-symbol,
+#proc .process-step:nth-child(4) .step-symbol {
+  border-color:rgba(167,139,250,.68) !important;
+  background:rgba(139,92,246,.16) !important;
+}
+#proc .process-step:nth-child(2):hover,
+#proc .process-step:nth-child(4):hover,
+#proc .process-step:nth-child(2)[aria-expanded="true"],
+#proc .process-step:nth-child(4)[aria-expanded="true"] {
+  border-color:#A78BFA !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(139,92,246,.32),transparent 60%),
+    linear-gradient(145deg,#302044,#100D18) !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.24),0 0 30px rgba(139,92,246,.22),inset 0 1px 0 rgba(221,214,254,.18) !important;
+}
+#proc .process-step:nth-child(2) .process-detail,
+#proc .process-step:nth-child(4) .process-detail {
+  border-top-color:rgba(167,139,250,.34) !important;
+}
