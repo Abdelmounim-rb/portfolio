@@ -525,6 +525,87 @@ footer a:hover{color:var(--red)}
   }
 }
 
+
+
+/* Editorial creative centerpiece between the message and portrait */
+@media (min-width: 761px) {
+  #v-home .hero {
+    grid-template-columns: minmax(0, 1.02fr) minmax(230px, .68fr) minmax(300px, .86fr) !important;
+    gap: clamp(18px, 2vw, 34px) !important;
+    align-items: center;
+  }
+  #v-home .hero > div:first-child { min-width: 0; max-width: 590px; }
+  #v-home .hero-centerpiece {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio:  .78;
+    max-height: 440px;
+    isolation: isolate;
+  }
+  #v-home .home-portrait {
+    justify-self: end !important;
+    width: 100% !important;
+    max-width: 410px !important;
+    margin: 0 !important;
+  }
+  .center-orbit {
+    position: absolute;
+    left: 50%; top: 50%;
+    border: 1px solid rgba(239,28,37,.55);
+    border-radius: 50%;
+    transform: translate(-50%,-50%) rotate(-24deg);
+  }
+  .orbit-one { width: 92%; aspect-ratio: 1; }
+  .orbit-two { width: 68%; aspect-ratio: 1; border-color: rgba(255,255,255,.28); transform: translate(-50%,-50%) rotate(38deg) scaleY(.72); }
+  .center-core {
+    position: absolute; left: 50%; top: 50%;
+    width: clamp(112px, 11vw, 158px); aspect-ratio: 1;
+    transform: translate(-50%,-50%) rotate(-8deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,.72);
+    background: linear-gradient(145deg,#202020,#090909);
+    box-shadow: 0 18px 55px rgba(0,0,0,.35), inset 0 0 35px rgba(239,28,37,.14);
+    border-radius: 28px;
+  }
+  .core-mark { font: 800 clamp(36px,4vw,54px)/.85 'Bricolage Grotesque',sans-serif; letter-spacing:-.1em; color:#fff; }
+  .core-mark span { color:var(--red); }
+  .core-caption { margin-top:12px; font:500 9px/1.25 'DM Mono',monospace; letter-spacing:.2em; text-align:center; color:#ddd; }
+  .center-label,.center-chip,.center-cross,.center-dot { position:absolute; z-index:2; }
+  .center-label { font:500 9px 'DM Mono',monospace; letter-spacing:.13em; color:#ddd; white-space:nowrap; }
+  .label-top { top:8%; left:50%; transform:translateX(-50%); }
+  .label-bottom { bottom:8%; left:50%; transform:translateX(-50%); color:var(--red); }
+  .center-chip { padding:7px 9px; border:1px solid rgba(255,255,255,.6); border-radius:99px; background:#111; color:#fff; font:9px 'DM Mono',monospace; letter-spacing:.06em; }
+  .chip-left { left:-2%; top:34%; transform:rotate(-8deg); }
+  .chip-right { right:-3%; bottom:32%; transform:rotate(8deg); }
+  .center-cross { color:var(--red); font:24px/1 'DM Mono',monospace; }
+  .cross-top { right:13%; top:18%; }
+  .cross-bottom { left:12%; bottom:17%; }
+  .center-dot { width:9px; height:9px; border-radius:50%; background:var(--red); top:23%; left:22%; box-shadow:0 0 20px rgba(239,28,37,.8); }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  #v-home .hero { grid-template-columns:minmax(0,1fr) minmax(170px,.58fr) minmax(260px,.82fr) !important; gap:12px !important; }
+  .center-label { font-size:7px; }
+  .center-chip { font-size:7px; padding:5px 6px; }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  #v-home .hero-centerpiece { transform:scale(.88); }
+  #v-home .home-portrait { max-width:310px !important; }
+}
+@media (max-width: 760px) {
+  #v-home .hero-centerpiece { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .center-core { animation:core-float 5.5s ease-in-out infinite; }
+  .orbit-one { animation:orbit-spin 24s linear infinite; }
+  .orbit-two { animation:orbit-spin 32s linear infinite reverse; }
+  .center-dot { animation:dot-pulse 2.4s ease-in-out infinite; }
+  @keyframes core-float { 0%,100%{translate:0 0} 50%{translate:0 -9px} }
+  @keyframes orbit-spin { to { rotate:360deg; } }
+  @keyframes dot-pulse { 0%,100%{scale:1;opacity:.8} 50%{scale:1.7;opacity:1} }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -539,6 +620,15 @@ footer a:hover{color:var(--red)}
 <h1 class="d">Visuals that<br><span style="color:var(--red)">earn attention.</span></h1>
 <p class="lead">rb1 creates clear, high-impact visuals for YouTube creators, musicians and growing brands. YouTube thumbnails are the main focus, supported by social media design, music artwork and brand visuals.</p>
 <div class="chips"><a class="pill red" href="#contact">Start a project →</a><a class="pill" href="#work">Explore selected work</a></div></div>
+<div class="hero-centerpiece" aria-hidden="true">
+  <div class="center-orbit orbit-one"></div><div class="center-orbit orbit-two"></div>
+  <div class="center-cross cross-top">+</div><div class="center-cross cross-bottom">+</div>
+  <div class="center-core"><span class="core-mark">rb<span>1</span></span><span class="core-caption">VISUAL<br>IMPACT</span></div>
+  <span class="center-label label-top">01 / CREATIVE DIRECTION</span>
+  <span class="center-label label-bottom">DESIGN THAT SPEAKS</span>
+  <span class="center-chip chip-left">THUMBNAILS</span><span class="center-chip chip-right">IDENTITY</span>
+  <span class="center-dot"></span>
+</div>
 <div class="coll home-portrait" aria-label="Portrait of the designer behind rb1"><div class="home-portrait-red"></div><img src="WhatsApp%20Image%202026-12-02%20at%2000.27.44.jpeg" alt="Portrait of the designer behind rb1"></div></div></div></div>
 <div class="band" aria-hidden="true"><div class="d" id="mq"></div></div>
 <div class="w"><div class="sec"><div class="head"><h2 class="d">Selected<br>work</h2><a class="pill" href="#work">All projects →</a></div><div id="selected-home" class="selected-home" aria-label="Selected projects"></div></div>
