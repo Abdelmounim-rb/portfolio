@@ -594,83 +594,44 @@ footer a:hover{color:var(--red)}
   #v-home .home-portrait { max-width:310px !important; }
 }
 @media (max-width: 760px) {
-  /* Mobile hero centerpiece: keep the rb1 brand visual between copy and portrait */
+  /* Mobile: retain only the original rb1 logo */
   #v-home .hero-centerpiece {
-    display:block;
+    display:flex;
     position:relative;
+    align-items:center;
+    justify-content:center;
     width:100%;
-    max-width:460px;
-    height:clamp(205px,58vw,250px);
-    margin:2px auto 8px;
+    height:auto;
+    min-height:0;
+    max-width:none;
+    margin:8px auto 12px;
     aspect-ratio:auto;
-    isolation:isolate;
   }
-  #v-home .hero-centerpiece .center-orbit,
-  #v-home .hero-centerpiece .center-core,
-  #v-home .hero-centerpiece .center-label,
-  #v-home .hero-centerpiece .center-chip,
-  #v-home .hero-centerpiece .center-cross,
-  #v-home .hero-centerpiece .center-dot { position:absolute; }
-  #v-home .hero-centerpiece .orbit-one {
-    width:min(62%,230px);
-    aspect-ratio:1;
-    left:50%;top:50%;
-    transform:translate(-50%,-50%);
-  }
-  #v-home .hero-centerpiece .orbit-two {
-    width:min(48%,178px);
-    aspect-ratio:1;
-    left:50%;top:50%;
-    transform:translate(-50%,-50%) rotate(38deg) scaleY(.72);
-  }
+  #v-home .hero-centerpiece > :not(.center-core) { display:none !important; }
   #v-home .hero-centerpiece .center-core {
-    left:50%;top:50%;
-    width:clamp(92px,27vw,112px);
-    aspect-ratio:1;
-    transform:translate(-50%,-50%) rotate(-8deg);
+    position:relative;
+    inset:auto;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:13px;
-    border:1px solid rgba(255,255,255,.72);
-    border-radius:22px;
-    background:linear-gradient(145deg,#202020,#090909);
-    box-shadow:0 18px 48px rgba(0,0,0,.3),inset 0 0 30px rgba(139,92,246,.19);
+    width:76px;
+    height:76px;
+    padding:10px;
+    transform:none;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
   }
   #v-home .hero-centerpiece .core-logo {
     display:block;
     width:100%;
-    max-width:100%;
-    height:auto;
-    max-height:100%;
+    height:100%;
+    max-width:none;
+    max-height:none;
     object-fit:contain;
-    filter:drop-shadow(0 5px 12px rgba(0,0,0,.35));
+    filter:none;
   }
-  #v-home .hero-centerpiece .center-label {
-    font:500 8px 'DM Mono',monospace;
-    letter-spacing:.12em;
-    white-space:nowrap;
-    left:50%;
-    transform:translateX(-50%);
-  }
-  #v-home .hero-centerpiece .label-top { top:3%; }
-  #v-home .hero-centerpiece .label-bottom { bottom:3%; }
-  #v-home .hero-centerpiece .center-chip {
-    padding:5px 7px;
-    font-size:8px;
-    letter-spacing:.03em;
-    white-space:nowrap;
-  }
-  #v-home .hero-centerpiece .chip-left { left:1%;top:39%;transform:rotate(-7deg); }
-  #v-home .hero-centerpiece .chip-right { right:1%;bottom:37%;transform:rotate(7deg); }
-  #v-home .hero-centerpiece .center-cross { font-size:19px; }
-  #v-home .hero-centerpiece .cross-top { right:15%;top:12%; }
-  #v-home .hero-centerpiece .cross-bottom { left:14%;bottom:12%; }
-  #v-home .hero-centerpiece .center-dot { width:7px;height:7px;top:22%;left:25%; }
-}
-@media (max-width: 390px) {
-  #v-home .hero-centerpiece { height:205px; }
-  #v-home .hero-centerpiece .center-chip { font-size:7px;padding:4px 6px; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .center-core { animation:core-float 5.5s ease-in-out infinite; }
