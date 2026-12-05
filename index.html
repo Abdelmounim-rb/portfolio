@@ -867,147 +867,112 @@ footer a:hover{color:var(--red)}
 #proc .process-detail:not([hidden]) { display:flex !important; }
 #proc .process-step { pointer-events:auto; }
 
-/* Brighter Electric Violet lighting */
-#v-home .hero-centerpiece {
-  isolation:isolate;
+
+/* Cinematic lighting pass — lighting only, no layout or palette changes */
+:root {
+  --violet-light:#C4B5FD;
+  --violet-glow:rgba(139,92,246,.22);
+  --red-glow:rgba(239,28,37,.16);
 }
+
+/* Soft, directional ambient light across each page */
+.view {
+  background-image:
+    radial-gradient(ellipse 48% 30% at 88% 8%,rgba(139,92,246,.075),transparent 72%),
+    radial-gradient(ellipse 38% 26% at 4% 78%,rgba(239,28,37,.045),transparent 72%);
+}
+header {
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 1px 0 rgba(139,92,246,.12);
+}
+
+/* Hero: layered key light, restrained violet rim and soft bloom */
 #v-home .hero-centerpiece::after {
   content:"";
   position:absolute;
   z-index:-1;
-  inset:-9%;
+  inset:-12%;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 72% 22%,rgba(139,92,246,.34),transparent 34%),
-    radial-gradient(ellipse at 18% 78%,rgba(139,92,246,.22),transparent 38%),
-    radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.12),transparent 58%);
-  filter:blur(24px);
-  opacity:.9;
+    radial-gradient(ellipse at 72% 24%,rgba(167,139,250,.28),transparent 30%),
+    radial-gradient(ellipse at 28% 76%,rgba(239,28,37,.13),transparent 35%),
+    radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.10),transparent 58%);
+  filter:blur(30px);
+  opacity:.82;
 }
 #v-home .hero-centerpiece .orbit-two {
-  border-color:rgba(167,139,250,.9);
-  box-shadow:0 0 18px rgba(139,92,246,.22),0 0 42px rgba(139,92,246,.13),inset 0 0 18px rgba(139,92,246,.08);
+  box-shadow:0 0 14px rgba(139,92,246,.2),0 0 34px rgba(139,92,246,.12);
 }
 #v-home .hero-centerpiece .center-core {
-  box-shadow:0 0 22px rgba(139,92,246,.22),0 18px 55px rgba(0,0,0,.35),inset 0 0 42px rgba(139,92,246,.28);
+  box-shadow:0 0 20px rgba(139,92,246,.2),0 18px 55px rgba(0,0,0,.38),inset 0 0 34px rgba(139,92,246,.2);
+}
+#v-home .hero-centerpiece .core-logo {
+  filter:drop-shadow(0 0 10px rgba(196,181,253,.22)) drop-shadow(0 8px 18px rgba(0,0,0,.38));
 }
 #v-home .hero-centerpiece .center-dot {
-  box-shadow:0 0 12px rgba(196,181,253,.95),0 0 30px rgba(139,92,246,.9),0 0 58px rgba(139,92,246,.42);
+  box-shadow:0 0 8px rgba(221,214,254,.9),0 0 22px rgba(139,92,246,.68),0 0 44px rgba(139,92,246,.28);
 }
-#v-home .hero-centerpiece .chip-right {
-  background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(255,255,255,.045));
-  box-shadow:0 0 20px rgba(139,92,246,.18),0 5px 22px rgba(139,92,246,.12);
+
+/* Project artwork: light should reveal the work, never tint it */
+#v-work .category-cover,
+#v-work .card .art {
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+  transition:box-shadow .5s ease,filter .5s ease;
 }
+#v-work .category-cover:hover,
+#v-work .card:hover .art {
+  box-shadow:0 12px 34px rgba(0,0,0,.2),0 0 18px rgba(139,92,246,.17),0 0 38px rgba(139,92,246,.09);
+}
+#v-work .card:hover .art img {
+  filter:drop-shadow(0 0 9px rgba(139,92,246,.12));
+}
+
+/* Services and process: low-intensity edge illumination */
+#v-services #svc-all,
 #proc .process-step {
-  background:
-    radial-gradient(ellipse at 88% 8%,rgba(139,92,246,.13),transparent 48%),
-    linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.012));
+  box-shadow:0 8px 26px rgba(0,0,0,.07);
 }
 #proc .process-step:nth-child(even) {
-  box-shadow:inset 0 0 34px rgba(139,92,246,.07),0 0 24px rgba(139,92,246,.07);
+  box-shadow:0 8px 26px rgba(0,0,0,.08),0 0 18px rgba(139,92,246,.09);
 }
 #proc .process-step:nth-child(even):hover,
 #proc .process-step:nth-child(even)[aria-expanded="true"] {
-  box-shadow:inset 0 0 42px rgba(139,92,246,.12),0 0 28px rgba(139,92,246,.2);
-}
-@media(prefers-reduced-motion:no-preference) {
-  #v-home .hero-centerpiece::after { animation:violet-aura 7s ease-in-out infinite alternate; }
-  @keyframes violet-aura {
-    from { opacity:.58; transform:scale(.96); }
-    to { opacity:1; transform:scale(1.04); }
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  #v-home .hero-centerpiece::after { animation:none; }
+  box-shadow:0 12px 34px rgba(0,0,0,.16),0 0 22px rgba(139,92,246,.17);
 }
 
-
-/* Electric Violet — spread the creative accent across the full identity */
-:root { --violet:#8B5CF6; --violet-light:#C4B5FD; }
-header { box-shadow:0 8px 34px rgba(139,92,246,.055); }
-#nav a:not(.red):hover,
-#nav a:not(.red):focus-visible {
-  color:var(--violet-light);
-  border-color:rgba(139,92,246,.72);
-  box-shadow:0 0 18px rgba(139,92,246,.2),inset 0 0 14px rgba(139,92,246,.08);
-}
-#nav a.red { box-shadow:0 0 18px rgba(239,28,37,.2); }
-#v-work > .w > h1,
-#v-services > .w > h1,
-#v-about h1,
-#v-contact h1 { text-shadow:0 0 34px rgba(139,92,246,.12); }
-#v-work .category-cover {
-  box-shadow:0 10px 34px rgba(0,0,0,.12);
-  transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s,border-color .4s;
-}
-#v-work .category-cover:hover {
-  border-color:var(--violet);
-  box-shadow:0 14px 42px rgba(139,92,246,.22),0 0 0 1px rgba(139,92,246,.22);
-}
-#filters .pill:not(.on):hover {
-  border-color:var(--violet);
-  color:var(--violet-light);
-  box-shadow:0 0 16px rgba(139,92,246,.17);
-}
-#filters .pill.on {
-  box-shadow:0 0 20px rgba(139,92,246,.25);
-}
-#v-work .card .art {
-  transition:border-color .45s,box-shadow .45s;
-}
-#v-work .card:hover .art {
-  border-color:var(--violet);
-  box-shadow:0 10px 34px rgba(139,92,246,.2),0 0 0 1px rgba(139,92,246,.16);
-}
-#v-work .card .cap b { color:var(--violet-light); }
-#v-services .row:hover {
-  background:linear-gradient(100deg,rgba(139,92,246,.22),rgba(239,28,37,.9));
-  box-shadow:inset 4px 0 0 var(--violet);
-}
-#v-services #svc-all { border-bottom-color:rgba(139,92,246,.55); }
-#v-services #extra .pill:hover {
-  border-color:var(--violet);
-  color:var(--violet-light);
-  box-shadow:0 0 18px rgba(139,92,246,.2);
-}
-#v-about .hero > .art {
-  border-color:rgba(139,92,246,.75);
-  box-shadow:0 18px 48px rgba(0,0,0,.16),0 0 30px rgba(139,92,246,.16);
-}
-#v-about .hero h2.d { text-shadow:0 0 22px rgba(139,92,246,.16); }
-.cta {
-  background:
-    radial-gradient(ellipse at 82% 30%,rgba(139,92,246,.34),transparent 42%),
-    linear-gradient(110deg,var(--red),#d91e35 62%,#8B5CF6 150%);
-  box-shadow:0 -12px 48px rgba(139,92,246,.09),0 12px 48px rgba(139,92,246,.1);
+/* Portrait and contact: controlled studio-style rim light */
+#v-about .hero > .art,
+#v-home .home-portrait {
+  box-shadow:0 18px 48px rgba(0,0,0,.18),0 0 24px rgba(139,92,246,.12);
 }
 .contact-panel {
-  border:1px solid rgba(139,92,246,.55);
-  box-shadow:0 12px 38px rgba(0,0,0,.2),0 0 28px rgba(139,92,246,.14),inset 0 0 28px rgba(139,92,246,.07);
-}
-.contact-links a:not(.primary):hover {
-  background:rgba(139,92,246,.2);
-  border-color:var(--violet);
-  box-shadow:0 0 20px rgba(139,92,246,.2);
+  box-shadow:0 14px 38px rgba(0,0,0,.24),0 0 26px rgba(139,92,246,.13),inset 0 1px 0 rgba(196,181,253,.14);
 }
 #v-contact form:focus-within {
-  border-color:var(--violet);
-  box-shadow:0 0 30px rgba(139,92,246,.13);
+  box-shadow:0 12px 32px rgba(0,0,0,.1),0 0 22px rgba(139,92,246,.12);
 }
 #v-contact input:focus,
 #v-contact select:focus,
 #v-contact textarea:focus {
-  outline:none;
-  border-color:var(--violet);
-  box-shadow:0 0 0 3px rgba(139,92,246,.17),0 0 18px rgba(139,92,246,.12);
+  box-shadow:0 0 0 3px rgba(139,92,246,.12),0 0 16px rgba(139,92,246,.1);
+}
+
+/* Red CTA and footer get a subtle cinematic bounce light */
+.cta {
+  box-shadow:0 -10px 34px rgba(139,92,246,.08),0 12px 38px rgba(239,28,37,.12);
 }
 footer {
-  background:
-    radial-gradient(ellipse at 88% 0%,rgba(139,92,246,.2),transparent 42%),
-    var(--k);
+  box-shadow:0 -12px 34px rgba(139,92,246,.09);
 }
-footer a:hover { color:var(--violet-light); text-shadow:0 0 14px rgba(139,92,246,.45); }
+
+@media(prefers-reduced-motion:no-preference) {
+  #v-home .hero-centerpiece::after { animation:cinematic-bloom 8s ease-in-out infinite alternate; }
+  @keyframes cinematic-bloom {
+    from { opacity:.62; transform:scale(.97); }
+    to { opacity:.9; transform:scale(1.035); }
+  }
+}
 @media(prefers-reduced-motion:reduce) {
+  #v-home .hero-centerpiece::after { animation:none; }
   #v-work .category-cover,
   #v-work .card .art { transition:none; }
 }
