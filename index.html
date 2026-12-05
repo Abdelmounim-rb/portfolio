@@ -335,6 +335,48 @@ nav .pill:hover{transform:translateY(-2px)}
   .category-cover { min-height: 205px; }
 }
 
+
+/* rb1 universal motion pass — desktop, tablet and mobile */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1);--motion-fast:220ms;--motion-normal:650ms}
+.reveal{
+ opacity:0;
+ transform:translate3d(0,30px,0);
+ transition:opacity var(--motion-normal) var(--motion-ease),transform var(--motion-normal) var(--motion-ease);
+ transition-delay:var(--reveal-delay,0ms);
+ backface-visibility:hidden;
+}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.selected-group-head.reveal{transform:translate3d(0,18px,0)}
+.card.reveal{transform:translate3d(0,28px,0) scale(.985)}
+.card.reveal.is-visible{transform:translate3d(0,0,0) scale(1)}
+.row.reveal{transform:translate3d(-18px,0,0)}
+.row.reveal.is-visible{transform:translate3d(0,0,0)}
+.category-cover.reveal{transform:translate3d(0,26px,0) scale(.985)}
+.category-cover.reveal.is-visible{transform:translate3d(0,0,0) scale(1)}
+.step.reveal{transform:translate3d(0,24px,0) scale(.98)}
+.step.reveal.is-visible{transform:translate3d(0,0,0) scale(1)}
+/* Smooth, visible feedback for touch and pointer interactions */
+.card,.category-cover,.step,.row,.pill,.contact-links a,button,input,select,textarea{
+ transition-timing-function:var(--motion-ease);
+}
+.card:active,.category-cover:active,.step:active{transform:scale(.985)}
+.contact-links a{transition:transform .3s var(--motion-ease),background .3s,border-color .3s,color .3s}
+.contact-links a:hover{transform:translateX(5px)}
+input,select,textarea{transition:border-color .25s,box-shadow .25s,transform .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(239,28,37,.12);transform:translateY(-1px);outline:none}
+footer a{transition:color .25s,opacity .25s}
+footer a:hover{color:var(--red)}
+/* Avoid hidden content if a browser cannot run motion observers */
+@supports not (backface-visibility:hidden){.reveal{opacity:1;transform:none}}
+@media(max-width:760px){
+ .reveal{transform:translate3d(0,22px,0);transition-duration:560ms}
+ .card.reveal{transform:translate3d(0,20px,0)}
+ .row.reveal{transform:translate3d(0,14px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal,.reveal.is-visible,.card.reveal,.row.reveal,.category-cover.reveal,.step.reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -438,14 +480,34 @@ function drawCovers(){
  var order=["YouTube","Social Media","Advertising","Music Covers"];var cats=order.filter(function(k){return PROJ.some(function(p){return p.k===k})});
  document.getElementById("category-covers").innerHTML=cats.map(categoryCover).join("");
 }
+var rb1RevealObserver=null;
 function revealVisible(){
  var root=document.getElementById("v-"+((location.hash||"#home").slice(1)));
  if(!root)return;
- var els=root.querySelectorAll(".sec,.head,.card,.step,.row,.category-cover,.contact-panel");
- if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(function(el){el.classList.add("is-visible")});return}
- els.forEach(function(el,i){el.classList.add("reveal");el.style.setProperty("--reveal-delay",Math.min(i%6,5)*75+"ms")});
- var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");io.unobserve(entry.target)}})},{threshold:.08,rootMargin:"0px 0px -35px 0px"});
- els.forEach(function(el){if(!el.classList.contains("is-visible"))io.observe(el)});
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var selector=".sec,.head,.selected-group-head,.card,.step,.row,.category-cover,.contact-panel,#v-contact form,.cta .w > *,footer .w > *,.chips > *,.contact-links a";
+ var els=root.querySelectorAll(selector);
+ if(reduce||!("IntersectionObserver" in window)){
+  els.forEach(function(el){el.classList.remove("reveal");el.classList.add("is-visible")});
+  return;
+ }
+ els.forEach(function(el,i){
+  if(!el.classList.contains("is-visible")){
+   el.classList.add("reveal");
+   el.style.setProperty("--reveal-delay",Math.min(i%5,4)*65+"ms");
+  }
+ });
+ if(!rb1RevealObserver){
+  rb1RevealObserver=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){
+     entry.target.classList.add("is-visible");
+     rb1RevealObserver.unobserve(entry.target);
+    }
+   });
+  },{threshold:.04,rootMargin:"0px 0px -24px 0px"});
+ }
+ els.forEach(function(el){if(el.classList.contains("reveal")&&!el.classList.contains("is-visible"))rb1RevealObserver.observe(el)});
 }
 var cur="All";function drawWork(){var list=PROJ.filter(function(p){return cur=="All"||p.k==cur});document.getElementById("g-work").innerHTML=list.map(function(p,i){return card(p,i+1)}).join("");
 document.getElementById("filters").innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k==k})})).map(function(k){return '<button class="pill'+(k==cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k==cur)+'">'+k+'</button>'}).join("")}
