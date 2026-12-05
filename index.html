@@ -1018,6 +1018,145 @@ footer {
 @media (max-width: 760px) {
   #v-home .hero-centerpiece .core-caption { display:none !important; }
 }
+
+/* Mobile hero: restore the full editorial orbit, labels, chips and cinematic light */
+@media (max-width:760px) {
+  #v-home .hero-centerpiece {
+    display:block !important;
+    position:relative;
+    width:min(100%,390px);
+    height:clamp(174px,48vw,204px);
+    min-height:174px;
+    margin:10px auto 16px;
+    aspect-ratio:auto;
+    isolation:isolate;
+    overflow:visible;
+  }
+  #v-home .hero-centerpiece > :not(.center-core) { display:block !important; }
+  #v-home .hero-centerpiece::before {
+    content:"";
+    position:absolute;
+    z-index:0;
+    width:72%;
+    height:82%;
+    left:14%;
+    top:9%;
+    border-radius:50%;
+    background:radial-gradient(ellipse,rgba(239,28,37,.19) 0%,rgba(139,92,246,.13) 38%,transparent 73%);
+    filter:blur(19px);
+    pointer-events:none;
+  }
+  #v-home .hero-centerpiece::after {
+    content:"";
+    position:absolute;
+    z-index:0;
+    width:52%;
+    aspect-ratio:1;
+    left:24%;
+    top:0;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%);
+    filter:blur(15px);
+    pointer-events:none;
+  }
+  #v-home .hero-centerpiece .center-orbit {
+    display:block !important;
+    position:absolute;
+    left:50%;
+    top:50%;
+    border:1px solid rgba(239,28,37,.58);
+    border-radius:50%;
+    transform:translate(-50%,-50%) rotate(-24deg);
+    pointer-events:none;
+  }
+  #v-home .hero-centerpiece .orbit-one { width:168px; height:168px; }
+  #v-home .hero-centerpiece .orbit-two {
+    width:124px;
+    height:124px;
+    border-color:rgba(139,92,246,.78);
+    box-shadow:0 0 20px rgba(139,92,246,.18);
+    transform:translate(-50%,-50%) rotate(38deg) scaleY(.72);
+  }
+  #v-home .hero-centerpiece .center-core {
+    position:absolute;
+    z-index:3;
+    left:50%;
+    top:50%;
+    inset:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:76px;
+    height:76px;
+    padding:10px;
+    transform:translate(-50%,-50%);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:22px;
+    background:linear-gradient(145deg,rgba(31,31,35,.94),rgba(8,8,10,.96));
+    box-shadow:0 12px 35px rgba(0,0,0,.38),0 0 28px rgba(139,92,246,.2),inset 0 0 22px rgba(239,28,37,.12);
+  }
+  #v-home .hero-centerpiece .core-logo {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,.16));
+  }
+  #v-home .hero-centerpiece .center-label,
+  #v-home .hero-centerpiece .center-chip,
+  #v-home .hero-centerpiece .center-cross,
+  #v-home .hero-centerpiece .center-dot { position:absolute; z-index:4; }
+  #v-home .hero-centerpiece .center-label {
+    font:500 7px 'DM Mono',monospace;
+    letter-spacing:.12em;
+    color:#eee;
+    white-space:nowrap;
+    text-shadow:0 0 12px rgba(139,92,246,.35);
+  }
+  #v-home .hero-centerpiece .label-top { top:4px; left:50%; transform:translateX(-50%); }
+  #v-home .hero-centerpiece .label-bottom { bottom:4px; left:50%; transform:translateX(-50%); color:var(--red); }
+  #v-home .hero-centerpiece .center-chip {
+    padding:5px 7px;
+    border:1px solid rgba(255,255,255,.32);
+    border-radius:99px;
+    background:rgba(13,13,16,.88);
+    color:#fff;
+    font:7px 'DM Mono',monospace;
+    letter-spacing:.05em;
+    box-shadow:0 5px 16px rgba(0,0,0,.24);
+    backdrop-filter:blur(8px);
+  }
+  #v-home .hero-centerpiece .chip-left { left:2%; top:43%; transform:rotate(-7deg); }
+  #v-home .hero-centerpiece .chip-right {
+    right:2%;
+    bottom:38%;
+    transform:rotate(7deg);
+    border-color:rgba(139,92,246,.7);
+    box-shadow:0 0 18px rgba(139,92,246,.15);
+  }
+  #v-home .hero-centerpiece .center-cross { font:18px/1 'DM Mono',monospace; color:var(--red); }
+  #v-home .hero-centerpiece .cross-top { right:15%; top:16%; }
+  #v-home .hero-centerpiece .cross-bottom { left:14%; bottom:15%; color:var(--violet); }
+  #v-home .hero-centerpiece .center-dot {
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    top:22%;
+    left:23%;
+    background:var(--violet);
+    box-shadow:0 0 18px rgba(139,92,246,.9);
+  }
+}
+@media (max-width:390px) {
+  #v-home .hero-centerpiece .orbit-one { width:150px; height:150px; }
+  #v-home .hero-centerpiece .orbit-two { width:110px; height:110px; }
+  #v-home .hero-centerpiece .center-chip { padding:4px 5px; font-size:6px; }
+  #v-home .hero-centerpiece .center-label { font-size:6px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #v-home .hero-centerpiece::before,
+  #v-home .hero-centerpiece::after { animation:none !important; }
+}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
