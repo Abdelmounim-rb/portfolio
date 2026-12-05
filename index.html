@@ -598,10 +598,12 @@ footer a:hover{color:var(--red)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .center-core { animation:core-float 5.5s ease-in-out infinite; }
+  .core-logo { transform-origin:50% 50%; animation:logo-drift 7s ease-in-out infinite; }
   .orbit-one { animation:orbit-spin 24s linear infinite; }
   .orbit-two { animation:orbit-spin 32s linear infinite reverse; }
   .center-dot { animation:dot-pulse 2.4s ease-in-out infinite; }
   @keyframes core-float { 0%,100%{translate:0 0} 50%{translate:0 -9px} }
+  @keyframes logo-drift { 0%,100%{transform:translateY(0) rotate(-3deg) scale(1)} 50%{transform:translateY(-5px) rotate(3deg) scale(1.045)} }
   @keyframes orbit-spin { to { rotate:360deg; } }
   @keyframes dot-pulse { 0%,100%{scale:1;opacity:.8} 50%{scale:1.7;opacity:1} }
 }
