@@ -377,6 +377,45 @@ footer a:hover{color:var(--red)}
  .reveal,.reveal.is-visible,.card.reveal,.row.reveal,.category-cover.reveal,.step.reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 
+
+/* Full-canvas desktop layout — use the available screen space */
+@media (min-width: 761px) {
+  :root { --page-width: 1480px; }
+  .w {
+    width: 100%;
+    max-width: var(--page-width);
+    padding-left: clamp(28px, 3.2vw, 58px);
+    padding-right: clamp(28px, 3.2vw, 58px);
+  }
+  #v-home .hero {
+    min-height: min(690px, calc(100vh - 68px));
+    align-content: center;
+    grid-template-columns: minmax(0,1.08fr) minmax(360px,.92fr);
+    gap: clamp(48px,6vw,100px);
+    padding-top: clamp(52px,7vh,90px);
+    padding-bottom: clamp(52px,7vh,90px);
+  }
+  #v-home .home-portrait { max-width: 460px; }
+  #v-work, #v-services, #v-about, #v-contact { min-height: calc(100vh - 68px); }
+  #v-work > .w, #v-services > .w, #v-about > .w, #v-contact > .w {
+    padding-top: clamp(54px,7vh,88px);
+    padding-bottom: clamp(58px,8vh,100px);
+  }
+  #v-work .category-covers { gap: clamp(20px,2vw,30px); }
+  #v-work .category-cover { min-height: clamp(245px,22vw,330px); }
+  #v-work #g-work { gap: clamp(22px,2vw,32px); }
+  #v-about .hero { min-height: min(690px, calc(100vh - 150px)); }
+  #v-contact .hero { min-height: min(690px, calc(100vh - 150px)); align-content: center; }
+}
+@media (min-width: 1400px) {
+  #v-work #g-work { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #v-home .selected-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .w { padding-left: 30px; padding-right: 30px; }
+  #v-home .hero { gap: 34px; grid-template-columns: minmax(0,1fr) minmax(280px,.82fr); }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
