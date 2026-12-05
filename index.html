@@ -921,6 +921,97 @@ footer a:hover{color:var(--red)}
   #v-home .hero-centerpiece::after { animation:none; }
 }
 
+
+/* Electric Violet — spread the creative accent across the full identity */
+:root { --violet:#8B5CF6; --violet-light:#C4B5FD; }
+header { box-shadow:0 8px 34px rgba(139,92,246,.055); }
+#nav a:not(.red):hover,
+#nav a:not(.red):focus-visible {
+  color:var(--violet-light);
+  border-color:rgba(139,92,246,.72);
+  box-shadow:0 0 18px rgba(139,92,246,.2),inset 0 0 14px rgba(139,92,246,.08);
+}
+#nav a.red { box-shadow:0 0 18px rgba(239,28,37,.2); }
+#v-work > .w > h1,
+#v-services > .w > h1,
+#v-about h1,
+#v-contact h1 { text-shadow:0 0 34px rgba(139,92,246,.12); }
+#v-work .category-cover {
+  box-shadow:0 10px 34px rgba(0,0,0,.12);
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s,border-color .4s;
+}
+#v-work .category-cover:hover {
+  border-color:var(--violet);
+  box-shadow:0 14px 42px rgba(139,92,246,.22),0 0 0 1px rgba(139,92,246,.22);
+}
+#filters .pill:not(.on):hover {
+  border-color:var(--violet);
+  color:var(--violet-light);
+  box-shadow:0 0 16px rgba(139,92,246,.17);
+}
+#filters .pill.on {
+  box-shadow:0 0 20px rgba(139,92,246,.25);
+}
+#v-work .card .art {
+  transition:border-color .45s,box-shadow .45s;
+}
+#v-work .card:hover .art {
+  border-color:var(--violet);
+  box-shadow:0 10px 34px rgba(139,92,246,.2),0 0 0 1px rgba(139,92,246,.16);
+}
+#v-work .card .cap b { color:var(--violet-light); }
+#v-services .row:hover {
+  background:linear-gradient(100deg,rgba(139,92,246,.22),rgba(239,28,37,.9));
+  box-shadow:inset 4px 0 0 var(--violet);
+}
+#v-services #svc-all { border-bottom-color:rgba(139,92,246,.55); }
+#v-services #extra .pill:hover {
+  border-color:var(--violet);
+  color:var(--violet-light);
+  box-shadow:0 0 18px rgba(139,92,246,.2);
+}
+#v-about .hero > .art {
+  border-color:rgba(139,92,246,.75);
+  box-shadow:0 18px 48px rgba(0,0,0,.16),0 0 30px rgba(139,92,246,.16);
+}
+#v-about .hero h2.d { text-shadow:0 0 22px rgba(139,92,246,.16); }
+.cta {
+  background:
+    radial-gradient(ellipse at 82% 30%,rgba(139,92,246,.34),transparent 42%),
+    linear-gradient(110deg,var(--red),#d91e35 62%,#8B5CF6 150%);
+  box-shadow:0 -12px 48px rgba(139,92,246,.09),0 12px 48px rgba(139,92,246,.1);
+}
+.contact-panel {
+  border:1px solid rgba(139,92,246,.55);
+  box-shadow:0 12px 38px rgba(0,0,0,.2),0 0 28px rgba(139,92,246,.14),inset 0 0 28px rgba(139,92,246,.07);
+}
+.contact-links a:not(.primary):hover {
+  background:rgba(139,92,246,.2);
+  border-color:var(--violet);
+  box-shadow:0 0 20px rgba(139,92,246,.2);
+}
+#v-contact form:focus-within {
+  border-color:var(--violet);
+  box-shadow:0 0 30px rgba(139,92,246,.13);
+}
+#v-contact input:focus,
+#v-contact select:focus,
+#v-contact textarea:focus {
+  outline:none;
+  border-color:var(--violet);
+  box-shadow:0 0 0 3px rgba(139,92,246,.17),0 0 18px rgba(139,92,246,.12);
+}
+footer {
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(139,92,246,.2),transparent 42%),
+    var(--k);
+}
+footer a:hover { color:var(--violet-light); text-shadow:0 0 14px rgba(139,92,246,.45); }
+@media(prefers-reduced-motion:reduce) {
+  #v-work .category-cover,
+  #v-work .card .art { transition:none; }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
