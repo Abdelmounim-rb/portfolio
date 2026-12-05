@@ -241,6 +241,100 @@ nav .pill:hover{transform:translateY(-2px)}
   h1.d { font-size: clamp(42px, 5.2vw, 58px); }
 }
 
+
+/* rb1 — final desktop art direction and layout system */
+@media (min-width: 761px) {
+  :root { --page-width: 1180px; }
+  body { font-size: 14px; line-height: 1.6; }
+  .w { max-width: var(--page-width); padding-inline: 42px; }
+  header { box-shadow: 0 5px 24px rgba(0,0,0,.10); }
+  header .w { min-height: 68px; padding-block: 9px; }
+  header img { height: 34px; }
+  nav { align-items: center; gap: 7px; }
+  nav .pill { min-height: 38px; padding: 6px 13px; font-size: 12px; letter-spacing: -.02em; }
+  .pg { padding-top: 54px; }
+  .hero { padding: 44px 0 58px; gap: 54px; }
+  #v-home .hero { grid-template-columns: minmax(0,1.05fr) minmax(320px,.8fr); gap: 64px; min-height: 510px; }
+  #v-home .hero > div:first-child { max-width: 590px; }
+  #v-home .hero h1 { font-size: clamp(58px,6vw,82px); letter-spacing: -.065em; }
+  #v-home .hero .lead { font-size: 15px; line-height: 1.75; max-width: 510px; margin: 23px 0 25px; }
+  #v-home .home-portrait { max-width: 390px; width: 100%; aspect-ratio: 4/4.7; justify-self: end; }
+  .band { margin-inline: 0; padding-block: 10px; }
+  .band div { font-size: 27px; }
+  .sec { padding-top: 76px; }
+  .head { margin-bottom: 28px; }
+  .head h2 { font-size: 52px; }
+  .selected-home { gap: 42px; }
+  .selected-group-head { grid-template-columns: 34px 1fr auto; margin-bottom: 18px; padding-bottom: 12px; }
+  .selected-group-head h3 { font-size: 31px; }
+  .selected-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .card { min-width: 0; }
+  .card .art { border-radius: 15px; border-width: 1px; }
+  .card .cap { font-size: 17px; margin-top: 12px; }
+  .card .project-desc { font-size: 11px; line-height: 1.7; max-width: 44ch; }
+  .category-covers { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 28px 0 36px; }
+  .category-cover { min-height: 245px; aspect-ratio: 1.65; border-radius: 18px; }
+  .category-cover .cover-title { font-size: clamp(28px,3vw,40px); }
+  .category-cover .cover-copy { left: 26px; bottom: 24px; }
+  .category-cover .cover-arrow { right: 20px; bottom: 16px; }
+  #v-work > .w > h1.d, #v-services > .w > h1.d { font-size: clamp(64px,7.5vw,96px) !important; letter-spacing: -.07em; margin-bottom: 12px; }
+  #v-work .lead { font-size: 14px; max-width: 570px; margin: 14px 0 24px; }
+  #filters { margin: 20px 0 28px !important; }
+  #filters .pill { min-height: 36px; padding: 6px 12px; font-size: 11px; }
+  #v-services #svc-all { margin: 34px 0 46px !important; }
+  .row { grid-template-columns: 44px minmax(220px,1fr) minmax(260px,1.2fr) 24px; gap: 20px; padding: 20px 12px; }
+  .row span.d { font-size: 26px !important; }
+  .row span:nth-child(3) { font-size: 12px; }
+  #v-services h2.d { font-size: 34px !important; }
+  #v-about .hero { grid-template-columns: minmax(300px,.82fr) minmax(0,1.18fr); align-items: center !important; gap: 62px; padding: 0 0 30px; }
+  #v-about .hero > .art { min-height: 0; height: auto; aspect-ratio: 4/5 !important; max-width: 440px; justify-self: end; }
+  #v-about .hero > div:last-child h1 { font-size: clamp(52px,5.4vw,76px) !important; line-height: .98; }
+  #v-about .hero > div:last-child > div { font-size: 14px !important; line-height: 1.8; margin: 22px 0 !important; }
+  #v-about .hero h2.d { font-size: 25px !important; margin: 25px 0 12px !important; }
+  #v-about .hero .chips { gap: 8px; }
+  #v-about .hero .chips .pill { min-height: 34px; padding: 5px 11px; font-size: 11px; }
+  #v-contact .hero { grid-template-columns: minmax(0,1fr) minmax(0,.92fr); gap: 36px; align-items: start !important; padding: 0 0 34px; }
+  #v-contact .hero > div:first-child h1 { font-size: clamp(58px,6.5vw,88px) !important; line-height: .94; }
+  #v-contact .hero > div:first-child > .lead { font-size: 14px; max-width: 470px; margin: 22px 0; }
+  .contact-panel { border-radius: 18px; padding: 26px; }
+  .contact-panel h2.d, #v-contact form h2.d { font-size: 27px !important; }
+  .contact-panel .lead { font-size: 12px; margin: 10px 0 18px; }
+  .contact-links { gap: 8px; margin-top: 18px; }
+  .contact-links a { min-height: 48px; padding: 11px 13px; font-size: 12px; }
+  #v-contact form { border-radius: 18px; padding: 26px; gap: 13px; }
+  #v-contact form > p { font-size: 12px; }
+  #v-contact label { font-size: 12px; }
+  #v-contact input, #v-contact select { min-height: 44px; padding: 9px 12px; font-size: 12px; border-width: 1px; }
+  #v-contact textarea { min-height: 112px; padding: 10px 12px; font-size: 12px; border-width: 1px; }
+  #v-contact form .pill { min-height: 46px; font-size: 13px !important; }
+  .blkbox { margin-top: 76px; padding: 58px 0; }
+  .blkbox h2.d { font-size: 44px !important; }
+  #proc { gap: 18px; }
+  .step { border-radius: 16px; padding: 22px; }
+  .step i { font-size: 44px; }
+  .step p.d { font-size: 22px !important; }
+  .step p:not(.d) { font-size: 12px; }
+  .cta { margin-top: 76px; padding: 58px 0; }
+  .cta h2.d { font-size: clamp(48px,5.5vw,72px) !important; }
+  .cta .lead { font-size: 14px; margin: 18px 0; }
+  footer { padding: 28px 0; }
+  footer img { height: 34px; }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .w { padding-inline: 28px; }
+  #v-home .hero { gap: 32px; grid-template-columns: minmax(0,1fr) minmax(270px,.82fr); }
+  #v-home .hero h1 { font-size: clamp(52px,6vw,66px); }
+  #v-home .home-portrait { max-width: 330px; }
+  #v-about .hero { gap: 34px; }
+  #v-about .hero > div:last-child h1 { font-size: 54px !important; }
+  #v-contact .hero { gap: 22px; }
+  .row { grid-template-columns: 34px minmax(180px,1fr) minmax(200px,1.1fr) 20px; gap: 12px; }
+  .row span.d { font-size: 22px !important; }
+  .grid, .selected-grid { gap: 16px; }
+  .category-cover { min-height: 205px; }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
