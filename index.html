@@ -652,6 +652,93 @@ footer a:hover{color:var(--red)}
 }
 
 
+
+/* Mobile creative direction: an editorial, art-directed process */
+@media(max-width:760px) {
+  #proc {
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  #proc .process-step {
+    min-height:0;
+    padding:22px 20px 20px;
+    border:1px solid rgba(255,255,255,.34);
+    border-radius:18px;
+    background:
+      radial-gradient(circle at 100% 0%,rgba(239,28,37,.17),transparent 42%),
+      linear-gradient(145deg,#171717,#090909);
+    isolation:isolate;
+  }
+  #proc .process-step::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    width:118px;
+    height:118px;
+    right:-42px;
+    top:34px;
+    border:1px solid rgba(239,28,37,.35);
+    border-radius:50%;
+    box-shadow:0 0 0 14px rgba(239,28,37,.035),0 0 0 30px rgba(239,28,37,.025);
+    pointer-events:none;
+  }
+  #proc .step-top { align-items:center; }
+  #proc .step-top i {
+    font-size:clamp(54px,15vw,72px);
+    line-height:.82;
+    letter-spacing:-.08em;
+  }
+  #proc .step-symbol {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border:1px solid rgba(239,28,37,.55);
+    border-radius:50%;
+    background:rgba(239,28,37,.08);
+    font-size:25px;
+  }
+  #proc .process-tag {
+    margin-top:22px;
+    font-size:9px;
+    letter-spacing:.18em;
+  }
+  #proc .process-name {
+    max-width:12ch;
+    font-size:clamp(29px,8vw,38px);
+    line-height:.94;
+    margin:10px 0 9px;
+  }
+  #proc .process-lead {
+    max-width:34ch;
+    font-size:13px;
+    line-height:1.65;
+  }
+  #proc .process-open {
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.16);
+    font-size:10px;
+  }
+  #proc .process-detail {
+    font-size:13px;
+    line-height:1.75;
+    margin-top:16px;
+    padding-top:16px;
+  }
+  #proc .process-step[aria-expanded="true"] {
+    border-color:var(--red);
+    background:
+      radial-gradient(circle at 100% 0%,rgba(239,28,37,.24),transparent 48%),
+      linear-gradient(145deg,#1d1112,#090909);
+  }
+}
+@media(max-width:380px) {
+  #proc .process-step { padding:19px 17px; }
+  #proc .process-name { font-size:28px; }
+  #proc .process-detail { font-size:12px; }
+}
+
 /* Ensure collapsed process explanations are truly hidden */
 #proc .process-detail[hidden] { display:none !important; }
 #proc .process-detail:not([hidden]) { display:flex !important; }
@@ -758,7 +845,7 @@ document.getElementById("extra").innerHTML=["Instagram reel covers","Instagram c
 document.getElementById("aud").innerHTML=["YouTubers","Rap artists","Influencers","Small businesses","Startups","Entrepreneurs"].map(function(t){return '<span class="pill">'+t+'</span>'}).join("");
 var processSteps=[
  {name:"Brief",lead:"Every strong visual starts with the right question.",detail:"First, we get to the heart of your project: what are you promoting, who needs to notice it, and what should they feel or do next? We define the audience, message, format and goal before opening the design tools.",output:"A clear creative brief",tag:"01 / DISCOVER",symbol:"↗"},
- {name:"Direction",lead:"Turn the message into a visual idea.",detail:"I explore the mood, references, composition, typography and colour. Then I shape a visual direction that fits your identity and gives the project its own personality—not a copy of what everyone else is doing.",output:"A focused visual concept",tag:"02 / EXPLORE",symbol:"◌"},
+ {name:"Creative Direction",lead:"Define the visual world before the design begins.",detail:"I build the visual language around your goal: references, mood, colour palette, typography, composition and image style. Every choice supports one clear concept and gives the project a recognisable personality.",output:"A clear art direction and visual concept",tag:"02 / ART DIRECTION",symbol:"◌"},
  {name:"Design",lead:"Make the idea impossible to scroll past.",detail:"The concept becomes a polished design. I build the composition, refine image treatment, balance typography and colour, and adjust the details until every element has a purpose and the message reads clearly.",output:"The final designed visual",tag:"03 / CREATE",symbol:"✳"},
  {name:"Delivery",lead:"Ready to publish. Ready to make an impact.",detail:"I prepare the approved design in the right dimensions and export format for your platform. Files are organised and checked so you can use them straight away without extra setup.",output:"Organised, platform-ready files",tag:"04 / DELIVER",symbol:"↓"}
 ];
