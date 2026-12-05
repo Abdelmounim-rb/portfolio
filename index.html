@@ -866,6 +866,61 @@ footer a:hover{color:var(--red)}
 #proc .process-detail[hidden] { display:none !important; }
 #proc .process-detail:not([hidden]) { display:flex !important; }
 #proc .process-step { pointer-events:auto; }
+
+/* Brighter Electric Violet lighting */
+#v-home .hero-centerpiece {
+  isolation:isolate;
+}
+#v-home .hero-centerpiece::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-9%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 72% 22%,rgba(139,92,246,.34),transparent 34%),
+    radial-gradient(ellipse at 18% 78%,rgba(139,92,246,.22),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.12),transparent 58%);
+  filter:blur(24px);
+  opacity:.9;
+}
+#v-home .hero-centerpiece .orbit-two {
+  border-color:rgba(167,139,250,.9);
+  box-shadow:0 0 18px rgba(139,92,246,.22),0 0 42px rgba(139,92,246,.13),inset 0 0 18px rgba(139,92,246,.08);
+}
+#v-home .hero-centerpiece .center-core {
+  box-shadow:0 0 22px rgba(139,92,246,.22),0 18px 55px rgba(0,0,0,.35),inset 0 0 42px rgba(139,92,246,.28);
+}
+#v-home .hero-centerpiece .center-dot {
+  box-shadow:0 0 12px rgba(196,181,253,.95),0 0 30px rgba(139,92,246,.9),0 0 58px rgba(139,92,246,.42);
+}
+#v-home .hero-centerpiece .chip-right {
+  background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(255,255,255,.045));
+  box-shadow:0 0 20px rgba(139,92,246,.18),0 5px 22px rgba(139,92,246,.12);
+}
+#proc .process-step {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(139,92,246,.13),transparent 48%),
+    linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.012));
+}
+#proc .process-step:nth-child(even) {
+  box-shadow:inset 0 0 34px rgba(139,92,246,.07),0 0 24px rgba(139,92,246,.07);
+}
+#proc .process-step:nth-child(even):hover,
+#proc .process-step:nth-child(even)[aria-expanded="true"] {
+  box-shadow:inset 0 0 42px rgba(139,92,246,.12),0 0 28px rgba(139,92,246,.2);
+}
+@media(prefers-reduced-motion:no-preference) {
+  #v-home .hero-centerpiece::after { animation:violet-aura 7s ease-in-out infinite alternate; }
+  @keyframes violet-aura {
+    from { opacity:.58; transform:scale(.96); }
+    to { opacity:1; transform:scale(1.04); }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #v-home .hero-centerpiece::after { animation:none; }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
