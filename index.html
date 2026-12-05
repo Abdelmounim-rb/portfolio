@@ -494,6 +494,37 @@ footer a:hover{color:var(--red)}
   }
 }
 
+
+
+/* Home hero: bring the visual into the centre and balance the composition */
+@media (min-width: 761px) {
+  #v-home .hero {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    gap: clamp(12px, 1.8vw, 28px) !important;
+  }
+  #v-home .hero > div:first-child {
+    max-width: 610px;
+    position: relative;
+    z-index: 2;
+  }
+  #v-home .home-portrait {
+    width: min(100%, 520px) !important;
+    max-width: 520px !important;
+    justify-self: start !important;
+    margin-left: clamp(-44px, -2.5vw, -18px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #v-home .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr) !important;
+    gap: 10px !important;
+  }
+  #v-home .home-portrait {
+    max-width: 400px !important;
+    margin-left: -12px;
+  }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
