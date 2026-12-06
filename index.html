@@ -2076,6 +2076,7 @@ function rb1PrepareCinematic(root){
   "#v-services .row .d","#v-home .selected-group-head h3"
  ].join(",");
  var nodes=root.querySelectorAll(selectors);
+ if(root.id==="v-home"){var cta=document.querySelector(".cta");if(cta)nodes=Array.prototype.slice.call(nodes).concat(Array.from(cta.querySelectorAll("h2,.lead")));}
  nodes.forEach(function(el){
   if(el.dataset.rb1Cinematic==="1")return;
   el.dataset.rb1Cinematic="1";
@@ -2113,6 +2114,7 @@ var rb1RevealObserver=null;
 function revealVisible(){
  var root=document.getElementById("v-"+((location.hash||"#home").slice(1)));
  if(!root)return;
+ rb1PrepareCinematic(root);
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  var selector=".sec,.head,.selected-group-head,.card,.step,.row,.category-cover,.contact-panel,#v-contact form,.cta .w > *,footer .w > *,.chips > *,.contact-links a";
  var els=root.querySelectorAll(selector);
