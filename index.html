@@ -1406,6 +1406,101 @@ body::before {
   box-shadow:0 16px 40px rgba(0,0,0,.32),0 0 30px rgba(139,92,246,.22),inset 0 1px 0 rgba(221,214,254,.14) !important;
 }
 
+
+
+/* rb1 — dynamic neon atmosphere */
+:root {
+  --rb1-red-neon: #ff3444;
+  --rb1-violet-neon: #9b6cff;
+  --rb1-blue-neon: #63cfff;
+}
+@keyframes rb1-neon-pulse {
+  0%,100% {
+    box-shadow:0 0 10px rgba(139,92,246,.12),0 0 24px rgba(139,92,246,.08);
+    filter:brightness(1);
+  }
+  50% {
+    box-shadow:0 0 18px rgba(139,92,246,.25),0 0 42px rgba(139,92,246,.16);
+    filter:brightness(1.045);
+  }
+}
+@keyframes rb1-neon-flow {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes rb1-neon-scan {
+  0% { transform:translateX(-130%) skewX(-18deg); opacity:0; }
+  18% { opacity:.55; }
+  55% { opacity:.22; }
+  100% { transform:translateX(230%) skewX(-18deg); opacity:0; }
+}
+@keyframes rb1-neon-float {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  50% { transform:translate3d(0,-5px,0) scale(1.025); }
+}
+.hero-centerpiece {
+  animation:rb1-neon-float 6s ease-in-out infinite;
+  filter:drop-shadow(0 0 16px rgba(255,52,68,.18)) drop-shadow(0 0 28px rgba(139,92,246,.16));
+}
+.hero-centerpiece::before {
+  animation:rb1-neon-breathe 5s ease-in-out infinite alternate,rb1-neon-pulse 4.5s ease-in-out infinite;
+}
+.hero-centerpiece .orbit,
+.hero-centerpiece .orbit-ring,
+.hero-centerpiece .ring {
+  filter:drop-shadow(0 0 7px rgba(255,52,68,.55)) drop-shadow(0 0 17px rgba(139,92,246,.38)) drop-shadow(0 0 28px rgba(99,207,255,.12));
+}
+.hero-centerpiece .core,
+.hero-centerpiece .logo-core,
+.hero-centerpiece .core-logo {
+  animation:rb1-neon-pulse 4s ease-in-out infinite;
+}
+#proc .process-step:nth-child(2),
+#proc .process-step:nth-child(4) {
+  background-size:180% 180% !important;
+  animation:rb1-neon-flow 12s ease-in-out infinite,rb1-neon-pulse 5s ease-in-out infinite;
+}
+#proc .process-step:nth-child(2):hover,
+#proc .process-step:nth-child(4):hover,
+#proc .process-step:nth-child(2)[aria-expanded="true"],
+#proc .process-step:nth-child(4)[aria-expanded="true"] {
+  animation-duration:5s,2.4s;
+  box-shadow:0 0 0 1px rgba(196,181,253,.42),0 0 22px rgba(139,92,246,.34),0 0 48px rgba(139,92,246,.22),inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.category-cover, .card, .contact-panel {
+  transition:filter .45s ease,box-shadow .45s ease,border-color .45s ease,transform .45s ease;
+}
+.category-cover:hover, .card:hover {
+  filter:drop-shadow(0 0 10px rgba(255,52,68,.20)) drop-shadow(0 0 22px rgba(139,92,246,.22));
+}
+#nav a:hover, #nav a:focus-visible,
+footer a:hover, .contact-links a:hover {
+  text-shadow:0 0 8px rgba(255,52,68,.55),0 0 18px rgba(139,92,246,.42);
+}
+.primary:hover, .cta a:hover, .cta button:hover {
+  box-shadow:0 0 12px rgba(255,52,68,.34),0 0 30px rgba(255,52,68,.22),0 0 52px rgba(139,92,246,.20) !important;
+}
+#v-contact input:focus, #v-contact textarea:focus, #v-contact select:focus {
+  border-color:rgba(167,139,250,.82) !important;
+  box-shadow:0 0 0 1px rgba(139,92,246,.38),0 0 16px rgba(139,92,246,.18),0 0 30px rgba(99,207,255,.08) !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .category-cover:hover, .card:hover { transform:translateY(-4px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-centerpiece,
+  .hero-centerpiece::before,
+  .hero-centerpiece .core,
+  .hero-centerpiece .logo-core,
+  .hero-centerpiece .core-logo,
+  #proc .process-step:nth-child(2),
+  #proc .process-step:nth-child(4) {
+    animation:none !important;
+  }
+  .category-cover, .card, .contact-panel { transition:none !important; }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
