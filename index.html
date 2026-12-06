@@ -1550,6 +1550,8 @@ footer a:hover, .contact-links a:hover {
   transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1);
   backdrop-filter:blur(5px);
 }
+#rb1-neon-cursor.is-image .cursor-aura{opacity:1;filter:blur(6px)}
+#rb1-neon-cursor.is-image .cursor-orb{box-shadow:0 0 6px #fff,0 0 15px rgba(192,132,252,.95),0 0 29px rgba(168,85,247,.72)}
 #rb1-neon-cursor.is-link .cursor-orb{width:13px;height:13px;box-shadow:0 0 7px #fff,0 0 16px rgba(192,132,252,1),0 0 31px rgba(168,85,247,.8)}
 #rb1-neon-cursor.is-project .cursor-orb{width:43px;height:43px;background:rgba(168,85,247,.13);border:1px solid rgba(216,180,254,.8);box-shadow:0 0 15px rgba(168,85,247,.38),inset 0 0 16px rgba(168,85,247,.14)}
 #rb1-neon-cursor.is-project .cursor-aura{opacity:1}
@@ -1763,14 +1765,15 @@ addEventListener("hashchange",route);route();
     trail.style.transform="translate3d("+ax+"px,"+ay+"px,0) translate(-50%,-50%)";
     aura.style.transform="translate3d("+(ax- x)*.12+"px,"+(ay-y)*.12+"px,0) translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
     label.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
-    if(visible||Math.abs(tx-x)>.15||Math.abs(ty-y)>.15){frame=requestAnimationFrame(tick);}else{frame=0;}
+    if(Math.abs(tx-x)>.15||Math.abs(ty-y)>.15){frame=requestAnimationFrame(tick);}else{frame=0;}
   }
   function start(){if(!frame)frame=requestAnimationFrame(tick);}
-  function move(e){tx=e.clientX;ty=e.clientY;if(!visible){visible=true;root.classList.add("is-visible");}start();}
+  function move(e){var px=e.clientX,py=e.clientY;if(project&&hovered){var r=hovered.getBoundingClientRect();px+=(r.left+r.width/2-px)*.055;py+=(r.top+r.height/2-py)*.055;}tx=px;ty=py;if(!visible){visible=true;root.classList.add("is-visible");}start();}
   function setState(target){
     hovered=target;
     project=!!(target&&target.closest(".card,.category-cover,[data-i]"));
     root.classList.toggle("is-project",project);
+    root.classList.toggle("is-image",!!(target&&target.closest("img")));
     root.classList.toggle("is-link",!!(target&&target.closest("a,button,[role='button'],input,textarea,select")));
   }
   listen(document,"pointermove",move,{passive:true});
