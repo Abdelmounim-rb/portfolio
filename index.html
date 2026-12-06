@@ -1646,6 +1646,11 @@ footer a:hover, .contact-links a:hover {
   transform:perspective(850px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateY(-2px);
   filter:drop-shadow(0 0 10px rgba(168,85,247,.22));
 }
+/* Standalone icons rise in 3D as well as icons inside interactive controls */
+.rb1-neon-tilt.rb1-ui-active:is(svg.icon,i.icon,.step-symbol,.process-open b,.cover-arrow){
+  transform:perspective(650px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateZ(24px) scale(1.16);
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.42)) drop-shadow(0 0 13px rgba(168,85,247,.88));
+}
 .rb1-neon-tilt.rb1-ui-active svg,
 .rb1-neon-tilt.rb1-ui-active i,
 .rb1-neon-tilt.rb1-ui-active .step-symbol,
@@ -1667,6 +1672,7 @@ footer a:hover, .contact-links a:hover {
 }
 @media (max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
   .rb1-neon-tilt,.rb1-neon-tilt.rb1-ui-active{transform:none!important;filter:none!important;will-change:auto}
+  .rb1-neon-tilt.rb1-ui-active:is(svg.icon,i.icon,.step-symbol,.process-open b,.cover-arrow){transform:none!important;filter:none!important}
   .rb1-neon-tilt.rb1-ui-active svg,.rb1-neon-tilt.rb1-ui-active i,
   .rb1-neon-tilt.rb1-ui-active .step-symbol,.rb1-neon-tilt.rb1-ui-active .process-open b,
   .rb1-neon-tilt.rb1-ui-active .cover-arrow{transform:none!important;filter:none!important}
