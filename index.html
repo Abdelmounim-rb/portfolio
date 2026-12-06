@@ -1633,6 +1633,45 @@ footer a:hover, .contact-links a:hover {
   #v-work .card .art,#v-work .card .art img,#v-work .card .cap,#v-work .card .project-desc{transform:none!important}
 }
 
+
+
+/* RB1 universal neon interaction — icons and interface elements */
+.rb1-neon-tilt{
+  --rb1-ui-x:0deg;--rb1-ui-y:0deg;--rb1-ui-glow:0;
+  transform-style:preserve-3d;
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s ease,filter .38s ease;
+  will-change:transform;
+}
+.rb1-neon-tilt.rb1-ui-active{
+  transform:perspective(850px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateY(-2px);
+  filter:drop-shadow(0 0 10px rgba(168,85,247,.22));
+}
+.rb1-neon-tilt.rb1-ui-active svg,
+.rb1-neon-tilt.rb1-ui-active i,
+.rb1-neon-tilt.rb1-ui-active .step-symbol,
+.rb1-neon-tilt.rb1-ui-active .process-open b,
+.rb1-neon-tilt.rb1-ui-active .cover-arrow{
+  transform:translateZ(18px) scale(1.08);
+  filter:drop-shadow(0 0 8px rgba(192,132,252,.72));
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),filter .38s ease;
+}
+.rb1-neon-tilt.rb1-ui-active a,
+.rb1-neon-tilt.rb1-ui-active span,
+.rb1-neon-tilt.rb1-ui-active strong{
+  text-shadow:0 0 14px rgba(168,85,247,.16);
+}
+@media (hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .rb1-neon-tilt.rb1-ui-active{
+    box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 1px rgba(192,132,252,.24),0 0 22px rgba(139,92,246,.17);
+  }
+}
+@media (max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .rb1-neon-tilt,.rb1-neon-tilt.rb1-ui-active{transform:none!important;filter:none!important;will-change:auto}
+  .rb1-neon-tilt.rb1-ui-active svg,.rb1-neon-tilt.rb1-ui-active i,
+  .rb1-neon-tilt.rb1-ui-active .step-symbol,.rb1-neon-tilt.rb1-ui-active .process-open b,
+  .rb1-neon-tilt.rb1-ui-active .cover-arrow{transform:none!important;filter:none!important}
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1926,6 +1965,56 @@ addEventListener("hashchange",route);route();
   listen(document,"pointerenter",function(){visible=true;root.classList.add("is-visible");});
   listen(window,"blur",function(){visible=false;root.classList.remove("is-visible");setState(null);});
   listen(window,"pagehide",function(){if(frame)cancelAnimationFrame(frame);cleanups.forEach(function(fn){fn();});root.remove();});
+})();
+
+
+
+/* RB1 universal 3D neon response for interface, icons and controls */
+(function(){
+  var media=window.matchMedia("(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce)");
+  if(media.matches)return;
+  var selector=".process-step,.category-cover,.contact-panel,.contact-links a,.row,.step,.pill,header a,footer a,.cta a,.cta button,.blkbox a,#v-services .row,#v-contact form button,.hero-centerpiece .center-core,.hero-centerpiece .chip-left,.hero-centerpiece .chip-right,.hero-centerpiece .center-dot,.hero-centerpiece .center-cross,svg.icon,i.icon,.step-symbol,.process-open b,.cover-arrow";
+  var active=null,frame=0,px=0,py=0,rx=0,ry=0;
+  function find(node){
+    if(!node||!node.closest)return null;
+    var el=node.closest(selector);
+    if(el&&el.closest("#v-work .card"))return null;
+    if(el&&el.closest(".rb1-neon-tilt")!==el)return el.closest(".rb1-neon-tilt");
+    return el;
+  }
+  function enter(el,e){
+    if(active&&active!==el)reset();
+    active=el;active.classList.add("rb1-neon-tilt","rb1-ui-active");
+    move(e);
+  }
+  function move(e){
+    if(!active)return;
+    var r=active.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    var nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+    px=Math.max(-1,Math.min(1,nx));py=Math.max(-1,Math.min(1,ny));
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
+  function tick(){
+    rx+=(py* -5.5-rx)*.22;ry+=(px*7-ry)*.22;
+    if(active){
+      active.style.setProperty("--rb1-ui-x",rx.toFixed(2)+"deg");
+      active.style.setProperty("--rb1-ui-y",ry.toFixed(2)+"deg");
+    }
+    if(Math.abs(py* -5.5-rx)>.035||Math.abs(px*7-ry)>.035)frame=requestAnimationFrame(tick);
+    else frame=0;
+  }
+  function reset(){
+    if(!active)return;
+    var old=active;active=null;px=py=rx=ry=0;
+    old.classList.remove("rb1-ui-active","rb1-neon-tilt");
+    old.style.removeProperty("--rb1-ui-x");old.style.removeProperty("--rb1-ui-y");
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+  }
+  document.addEventListener("pointerover",function(e){var el=find(e.target);if(el&&el!==active)enter(el,e);},{passive:true});
+  document.addEventListener("pointermove",function(e){if(active)move(e);},{passive:true});
+  document.addEventListener("pointerout",function(e){if(active&&(!e.relatedTarget||!active.contains(e.relatedTarget)))reset();},{passive:true});
+  window.addEventListener("blur",reset);window.addEventListener("pagehide",reset);
 })();
 
 </script></body></html>
