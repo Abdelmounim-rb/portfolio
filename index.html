@@ -1503,32 +1503,37 @@ footer a:hover, .contact-links a:hover {
 
 
 
-/* rb1 — refined, editorial cursor ambience */
+/* rb1 — interactive purple spotlight */
 #rb1-mouse-neon {
   position:fixed;
-  z-index:1;
+  z-index:5;
   left:0;
   top:0;
-  width:360px;
-  height:360px;
+  width:520px;
+  height:520px;
   border-radius:50%;
   pointer-events:none;
   opacity:0;
   transform:translate3d(-999px,-999px,0);
-  background:radial-gradient(circle,rgba(139,92,246,.105) 0%,rgba(139,92,246,.075) 24%,rgba(139,92,246,.035) 48%,transparent 72%);
-  filter:blur(22px);
+  background:radial-gradient( circle,
+    rgba(178,139,255,.19) 0%,
+    rgba(139,92,246,.145) 16%,
+    rgba(139,92,246,.085) 34%,
+    rgba(111,67,210,.045) 52%,
+    transparent 72%);
+  filter:blur(20px);
   mix-blend-mode:screen;
   will-change:transform,opacity;
-  transition:opacity .45s ease;
+  transition:opacity .38s ease;
 }
-#rb1-mouse-neon.is-active { opacity:.82; }
+#rb1-mouse-neon.is-active { opacity:.9; }
 #rb1-mouse-neon::after {
   content:"";
   position:absolute;
-  inset:27%;
+  inset:19%;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(196,167,255,.10),rgba(139,92,246,.035) 48%,transparent 74%);
-  filter:blur(18px);
+  background:radial-gradient(circle,rgba(221,204,255,.13),rgba(167,139,250,.07) 38%,transparent 72%);
+  filter:blur(24px);
 }
 @media (max-width:900px), (hover:none), (pointer:coarse) {
   #rb1-mouse-neon { display:none !important; }
@@ -1716,19 +1721,19 @@ requestAnimationFrame(revealVisible);
 document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
 addEventListener("hashchange",route);route();
 
-/* Refined cursor ambience — smooth, restrained and desktop-only */
+/* Interactive cursor spotlight — eased movement, desktop only */
 (function(){
   if(window.matchMedia("(max-width:900px), (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce)").matches)return;
   var light=document.createElement("div");
   light.id="rb1-mouse-neon";
   light.setAttribute("aria-hidden","true");
   document.body.appendChild(light);
-  var targetX=-500,targetY=-500,currentX=targetX,currentY=targetY,frame=0,active=false;
+  var targetX=-700,targetY=-700,currentX=targetX,currentY=targetY,frame=0,active=false;
   function animate(){
-    currentX+=(targetX-currentX)*.12;
-    currentY+=(targetY-currentY)*.12;
-    light.style.transform="translate3d("+(currentX-180)+"px,"+(currentY-180)+"px,0)";
-    if(Math.abs(targetX-currentX)>.35||Math.abs(targetY-currentY)>.35){
+    currentX+=(targetX-currentX)*.15;
+    currentY+=(targetY-currentY)*.15;
+    light.style.transform="translate3d("+(currentX-260)+"px,"+(currentY-260)+"px,0)";
+    if(Math.abs(targetX-currentX)>.25||Math.abs(targetY-currentY)>.25){
       frame=requestAnimationFrame(animate);
     }else{frame=0;}
   }
