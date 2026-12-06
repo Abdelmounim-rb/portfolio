@@ -1353,6 +1353,59 @@ body::before {
   .hero-centerpiece::before { animation:none !important; }
   .primary, .cta a, .cta button { transition:none !important; }
 }
+
+
+/* Creative Direction 02 & 04 — deep, coordinated purple */
+#proc .process-step:nth-child(2),
+#proc .process-step:nth-child(4) {
+  color:#F8F5FF !important;
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(139,92,246,.20),transparent 54%),
+    linear-gradient(145deg,#241632 0%,#1A1028 54%,#100C19 100%) !important;
+  border:1px solid rgba(167,139,250,.48) !important;
+  box-shadow:
+    0 12px 34px rgba(0,0,0,.28),
+    0 0 22px rgba(109,40,217,.16),
+    inset 0 1px 0 rgba(221,214,254,.10) !important;
+}
+#proc .process-step:nth-child(2) .process-name,
+#proc .process-step:nth-child(4) .process-name,
+#proc .process-step:nth-child(2) .process-lead,
+#proc .process-step:nth-child(4) .process-lead,
+#proc .process-step:nth-child(2) .process-open,
+#proc .process-step:nth-child(4) .process-open,
+#proc .process-step:nth-child(2) .process-detail,
+#proc .process-step:nth-child(4) .process-detail { color:#F3ECFF !important; }
+#proc .process-step:nth-child(2) .step-top i,
+#proc .process-step:nth-child(4) .step-top i { color:#C4A7FF !important; }
+#proc .process-step:nth-child(2) .process-tag,
+#proc .process-step:nth-child(4) .process-tag,
+#proc .process-step:nth-child(2) .step-symbol,
+#proc .process-step:nth-child(4) .step-symbol,
+#proc .process-step:nth-child(2) .process-open b,
+#proc .process-step:nth-child(4) .process-open b,
+#proc .process-step:nth-child(2) .process-detail strong,
+#proc .process-step:nth-child(4) .process-detail strong { color:#B99AFF !important; }
+#proc .process-step:nth-child(2) .step-symbol,
+#proc .process-step:nth-child(4) .step-symbol {
+  background:rgba(139,92,246,.13) !important;
+  border-color:rgba(196,181,253,.42) !important;
+}
+#proc .process-step:nth-child(2) .process-open,
+#proc .process-step:nth-child(4) .process-open,
+#proc .process-step:nth-child(2) .process-detail,
+#proc .process-step:nth-child(4) .process-detail { border-color:rgba(196,181,253,.24) !important; }
+#proc .process-step:nth-child(2):hover,
+#proc .process-step:nth-child(4):hover,
+#proc .process-step:nth-child(2)[aria-expanded="true"],
+#proc .process-step:nth-child(4)[aria-expanded="true"] {
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(139,92,246,.27),transparent 58%),
+    linear-gradient(145deg,#302044 0%,#20132F 54%,#120D1D 100%) !important;
+  border-color:rgba(196,181,253,.68) !important;
+  box-shadow:0 16px 40px rgba(0,0,0,.32),0 0 30px rgba(139,92,246,.22),inset 0 1px 0 rgba(221,214,254,.14) !important;
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
