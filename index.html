@@ -62,7 +62,7 @@ footer{background:var(--k);color:#fff;padding:36px 0 calc(36px + env(safe-area-i
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
 footer img{height:42px;margin-bottom:10px}
 footer a{text-decoration:underline}
-dialog{border:2px solid var(--fg);border-radius:24px;padding:0;max-width:min(720px,92vw);width:100%;background:var(--bg);color:var(--fg)}
+dialog{position:fixed;margin:0;top:16px;left:16px;max-height:88vh;overflow:auto;border:2px solid var(--fg);border-radius:24px;padding:0;max-width:min(720px,92vw);width:100%;background:var(--bg);color:var(--fg)}
 dialog::backdrop{background:rgba(0,0,0,.75)}
 .dl{padding:24px}#da .art img{width:100%;height:100%;max-height:62vh;max-width:100%;object-fit:contain;object-position:center;margin:0 auto}#da .art{display:flex;justify-content:center;max-height:62vh}
 .ov{overflow-x:auto}
@@ -1720,13 +1720,20 @@ drawWork();drawCovers();
 document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();revealVisible();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork();revealVisible()}});
 var dlg=document.getElementById("dlg");
-document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;e.preventDefault();var p=PROJ[c.dataset.i];if(!p)return;var m=KINDS[p.k],scrollY=window.scrollY;
+document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;e.preventDefault();var p=PROJ[c.dataset.i];if(!p)return;var m=KINDS[p.k],anchor=c.getBoundingClientRect();
 document.getElementById("da").innerHTML=media(p);document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=projectDescription(p);
 if(!dlg.open)dlg.showModal();
-dlg.focus({preventScroll:true});window.scrollTo({top:scrollY,left:0,behavior:"instant"});requestAnimationFrame(function(){window.scrollTo({top:scrollY,left:0,behavior:"instant"});});});
-document.getElementById("dx").onclick=function(){dlg.close()};
+dlg.style.visibility="hidden";dlg.style.left="16px";dlg.style.top="16px";
+requestAnimationFrame(function(){
+ var w=dlg.offsetWidth,h=dlg.offsetHeight;
+ var left=Math.max(16,Math.min(anchor.left,window.innerWidth-w-16));
+ var top=Math.max(16,Math.min(anchor.top,window.innerHeight-h-16));
+ dlg.style.left=left+"px";dlg.style.top=top+"px";dlg.style.visibility="visible";
+});
+dlg.focus({preventScroll:true});});
+document.getElementById("dx").onclick=function(){dlg.close();dlg.style.left="";dlg.style.top="";dlg.style.visibility=""};
 document.getElementById("dgo").onclick=function(){dlg.close();location.hash="contact"};
-dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg){dlg.close();dlg.style.left="";dlg.style.top="";dlg.style.visibility=""}});
 var d=[];
 d.push('<a class="primary" href="https://www.behance.net/080264b1" target="_blank" rel="noopener"><span>Behance portfolio</span><span aria-hidden="true">↗</span></a>');
 if(CFG.whatsapp)d.push('<a href="https://wa.me/'+CFG.whatsapp+'" target="_blank" rel="noopener"><span>WhatsApp</span><span aria-hidden="true">↗</span></a>');
