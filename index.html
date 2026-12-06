@@ -1643,13 +1643,13 @@ footer a:hover, .contact-links a:hover {
   will-change:transform;
 }
 .rb1-neon-tilt.rb1-ui-active{
-  transform:perspective(850px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateY(-2px);
-  filter:drop-shadow(0 0 10px rgba(168,85,247,.22));
+  transform:perspective(650px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateY(-4px);
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.24)) drop-shadow(0 0 15px rgba(168,85,247,.35));
 }
-/* Standalone icons rise in 3D as well as icons inside interactive controls */
+/* Stronger sculpted 3D motion for standalone icons */
 .rb1-neon-tilt.rb1-ui-active:is(svg.icon,i.icon,.step-symbol,.process-open b,.cover-arrow){
-  transform:perspective(650px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateZ(24px) scale(1.16);
-  filter:drop-shadow(0 0 5px rgba(255,255,255,.42)) drop-shadow(0 0 13px rgba(168,85,247,.88));
+  transform:perspective(420px) rotateX(var(--rb1-ui-x)) rotateY(var(--rb1-ui-y)) translateZ(52px) scale(1.34) rotate(-3deg);
+  filter:drop-shadow(0 5px 2px rgba(0,0,0,.32)) drop-shadow(0 0 7px rgba(255,255,255,.62)) drop-shadow(0 0 20px rgba(168,85,247,.98));
 }
 .rb1-neon-tilt.rb1-ui-active svg,
 .rb1-neon-tilt.rb1-ui-active i,
@@ -2002,12 +2002,12 @@ addEventListener("hashchange",route);route();
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function tick(){
-    rx+=(py* -5.5-rx)*.22;ry+=(px*7-ry)*.22;
+    rx+=(py* -17-rx)*.20;ry+=(px*21-ry)*.20;
     if(active){
       active.style.setProperty("--rb1-ui-x",rx.toFixed(2)+"deg");
       active.style.setProperty("--rb1-ui-y",ry.toFixed(2)+"deg");
     }
-    if(Math.abs(py* -5.5-rx)>.035||Math.abs(px*7-ry)>.035)frame=requestAnimationFrame(tick);
+    if(Math.abs(py* -17-rx)>.035||Math.abs(px*21-ry)>.035)frame=requestAnimationFrame(tick);
     else frame=0;
   }
   function reset(){
