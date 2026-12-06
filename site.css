@@ -1897,26 +1897,9 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
 
 
 /* Performance only: keep all existing colors, layout, artwork and effects. */
-.rb1-cine .rb1-word{will-change:auto;filter:none;transition-property:transform,opacity}
+.rb1-cine .rb1-word{will-change:auto}
 .view.show{will-change:auto}
 .card:not(.rb1-tilt-active),.rb1-neon-tilt:not(.rb1-ui-active){will-change:auto}
 .rb1-offscreen,.rb1-offscreen *, .rb1-offscreen::before,.rb1-offscreen::after,.rb1-offscreen *::before,.rb1-offscreen *::after{animation-play-state:paused!important}
 html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* Smooth mode: preserve the original visual composition and static glow.
-   Remove continuous GPU-heavy effects and keep simple CSS hover feedback. */
-#rb1-ambient .ambient-orb,#rb1-ambient .ambient-aurora{animation:none!important;will-change:auto;mix-blend-mode:normal}
-#rb1-ambient .ambient-mouse{display:none}
-#rb1-ambient .ambient-aurora{filter:none!important}
-#v-home .hero-centerpiece::before,#v-home .hero-centerpiece::after,
-#v-home .hero-centerpiece *,#v-home .home-portrait img{animation:none!important;will-change:auto}
-.hero-centerpiece .center-chip{backdrop-filter:none}
-.view.show{animation:none!important;will-change:auto}
-.hero>div:first-child,.hero .coll,.hero h1 span,.hero .lead,.hero .chips{animation:none!important}
-.reveal,.rb1-cine .rb1-word{opacity:1!important;transform:none!important;filter:none!important}
-.card .art,.card .art img,.category-cover .cover-img{clip-path:none!important}
-#v-work .card,#v-home .selected-grid .card{will-change:auto}
-#rb1-neon-cursor{display:none!important}
-@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px)!important}.card:hover .art img{transform:scale(1.025)!important}}
-@media(max-width:900px),(pointer:coarse){.rb1-marquee-track{animation:none!important;will-change:auto}.card:hover,.category-cover:hover{transform:none!important}}
