@@ -1568,7 +1568,7 @@ footer a:hover, .contact-links a:hover {
 
 
 /* RB1 premium 3D project-card interaction */
-#v-work .card{
+#v-work .card, #v-home .selected-grid .card{
   position:relative;
   isolation:isolate;
   transform-style:preserve-3d;
@@ -1579,7 +1579,7 @@ footer a:hover, .contact-links a:hover {
   --rb1-depth-y:0px;
   will-change:transform;
 }
-#v-work .card::before{
+#v-work .card, #v-home .selected-grid .card::before{
   content:"";
   position:absolute;
   inset:-1px;
@@ -1591,46 +1591,46 @@ footer a:hover, .contact-links a:hover {
   mix-blend-mode:screen;
   transition:opacity .35s ease;
 }
-#v-work .card .art{
+#v-work .card, #v-home .selected-grid .card .art{
   position:relative;
   transform:translate3d(var(--rb1-depth-x),var(--rb1-depth-y),0) translateZ(22px);
   transform-style:preserve-3d;
   transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease;
 }
-#v-work .card .art img{
+#v-work .card, #v-home .selected-grid .card .art img{
   backface-visibility:hidden;
   transform:translateZ(12px);
   transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s ease;
 }
-#v-work .card .cap,
-#v-work .card .project-desc{
+#v-work .card, #v-home .selected-grid .card .cap,
+#v-work .card, #v-home .selected-grid .card .project-desc{
   position:relative;
   transform:translateZ(13px);
   transition:color .3s ease,text-shadow .3s ease;
 }
 @media (hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
-  #v-work .card.rb1-tilt-active,
-  #v-work .card.reveal.rb1-tilt-active,
-  #v-work .card.reveal.is-visible.rb1-tilt-active{
+  #v-work .card, #v-home .selected-grid .card.rb1-tilt-active,
+  #v-work .card, #v-home .selected-grid .card.reveal.rb1-tilt-active,
+  #v-work .card, #v-home .selected-grid .card.reveal.is-visible.rb1-tilt-active{
     transform:perspective(1050px) rotateX(var(--rb1-rotate-x,0deg)) rotateY(var(--rb1-rotate-y,0deg)) translateY(-5px) scale(1.018);
     transition:box-shadow .35s ease,filter .35s ease;
     box-shadow:0 22px 48px rgba(0,0,0,.22),0 0 0 1px rgba(192,132,252,.36),0 0 24px rgba(139,92,246,.2);
   }
-  #v-work .card.rb1-tilt-active::before{opacity:1}
-  #v-work .card.rb1-tilt-active .art{
+  #v-work .card, #v-home .selected-grid .card.rb1-tilt-active::before{opacity:1}
+  #v-work .card, #v-home .selected-grid .card.rb1-tilt-active .art{
     transform:translate3d(var(--rb1-depth-x),var(--rb1-depth-y),0) translateZ(30px);
     box-shadow:0 18px 38px rgba(0,0,0,.2),0 0 22px rgba(139,92,246,.12);
   }
-  #v-work .card.rb1-tilt-active .art img{
+  #v-work .card, #v-home .selected-grid .card.rb1-tilt-active .art img{
     transform:translate3d(calc(var(--rb1-depth-x) * -.22),calc(var(--rb1-depth-y) * -.22),12px) scale(1.012);
     filter:drop-shadow(0 0 8px rgba(168,85,247,.13));
   }
-  #v-work .card.rb1-tilt-active .cap{text-shadow:0 0 18px rgba(168,85,247,.16)}
+  #v-work .card, #v-home .selected-grid .card.rb1-tilt-active .cap{text-shadow:0 0 18px rgba(168,85,247,.16)}
 }
 @media (max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
-  #v-work .card{transform:none!important;transform-style:flat;will-change:auto}
-  #v-work .card::before{display:none}
-  #v-work .card .art,#v-work .card .art img,#v-work .card .cap,#v-work .card .project-desc{transform:none!important}
+  #v-work .card, #v-home .selected-grid .card{transform:none!important;transform-style:flat;will-change:auto}
+  #v-work .card, #v-home .selected-grid .card::before{display:none}
+  #v-work .card, #v-home .selected-grid .card .art,#v-work .card, #v-home .selected-grid .card .art img,#v-work .card, #v-home .selected-grid .card .cap,#v-work .card, #v-home .selected-grid .card .project-desc{transform:none!important}
 }
 
 
@@ -1869,7 +1869,7 @@ addEventListener("hashchange",route);route();
   var media=window.matchMedia("(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce)");
   if(media.matches)return;
   var active=null,px=0,py=0,rx=0,ry=0,frame=0;
-  function cardFrom(node){return node&&node.closest?node.closest("#v-work .card"):null;}
+  function cardFrom(node){return node&&node.closest?node.closest("#v-work .card, #v-home .selected-grid .card"):null;}
   function enter(card,e){
     if(active&&active!==card)reset();
     active=card;
