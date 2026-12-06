@@ -1783,6 +1783,53 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
   #rb1-ambient .ambient-orb,#rb1-ambient .ambient-aurora{animation:none!important;will-change:auto}
   #rb1-ambient .ambient-orb{transform:none!important}
 }
+
+/* RB1 signature editorial marquee — two seamless, opposing typography lanes */
+@property --rb1-marquee-duration{syntax:"<time>";inherits:false;initial-value:34s}
+.rb1-marquee{
+  --rb1-marquee-ink:#f7f5fa;position:relative;z-index:1;isolation:isolate;
+  overflow:hidden;width:calc(100% + 40px);margin:8px -20px 4px;padding:21px 0 23px;
+  background:linear-gradient(105deg,#09090b 0%,#100d16 48%,#09090b 100%);
+  border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);
+  transform:rotate(-1.1deg);box-shadow:0 18px 55px rgba(0,0,0,.16);
+}
+.rb1-marquee::before,.rb1-marquee::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(139,92,246,.42),rgba(239,28,37,.25),transparent)}
+.rb1-marquee::before{top:5px}.rb1-marquee::after{bottom:5px}
+.rb1-marquee-row{display:flex;overflow:hidden;white-space:nowrap;user-select:none}
+.rb1-marquee-row+.rb1-marquee-row{margin-top:9px}
+.rb1-marquee-track{display:flex;flex:none;width:max-content;will-change:transform;animation:rb1MarqueeLeft var(--rb1-marquee-duration,34s) linear infinite}
+.rb1-marquee-secondary .rb1-marquee-track{animation-name:rb1MarqueeRight;--rb1-marquee-duration:43s}
+.rb1-marquee-group{display:flex;flex:none;align-items:center;gap:clamp(24px,3.7vw,58px);padding-right:clamp(24px,3.7vw,58px)}
+.rb1-marquee-group span{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(27px,4.2vw,58px);font-weight:800;line-height:1.12;letter-spacing:-.055em}
+.rb1-marquee-primary .rb1-marquee-group span{font-size:clamp(30px,4.7vw,66px)}
+.rb1-marquee-solid{color:var(--rb1-marquee-ink)}
+.rb1-marquee-outline{color:transparent;-webkit-text-stroke:1px rgba(247,245,250,.72);text-stroke:1px rgba(247,245,250,.72)}
+.rb1-marquee-group em{font-style:normal;color:var(--violet);-webkit-text-stroke:0;text-shadow:0 0 18px rgba(139,92,246,.18)}
+.rb1-marquee-star,.rb1-marquee-plus{font-family:'DM Mono',monospace;font-size:clamp(20px,2.5vw,32px);font-style:normal;font-weight:400;color:var(--red);line-height:1}
+.rb1-marquee-plus{color:#a78bfa;text-shadow:0 0 13px rgba(139,92,246,.62)}
+.rb1-marquee-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#a78bfa;box-shadow:0 0 7px rgba(139,92,246,.9),0 0 18px rgba(139,92,246,.45)}
+@keyframes rb1MarqueeLeft{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes rb1MarqueeRight{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .rb1-marquee:hover .rb1-marquee-track{--rb1-marquee-duration:58s}
+ .rb1-marquee-secondary:hover .rb1-marquee-track{--rb1-marquee-duration:68s}
+}
+@media(max-width:760px){
+ .rb1-marquee{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;padding:16px 0 18px;transform:rotate(-.7deg)}
+ .rb1-marquee-group{gap:24px;padding-right:24px}
+ .rb1-marquee-group span{font-size:clamp(24px,7vw,36px)}
+ .rb1-marquee-primary .rb1-marquee-group span{font-size:clamp(27px,7.5vw,40px)}
+ .rb1-marquee-row+.rb1-marquee-row{margin-top:7px}
+ .rb1-marquee-dot{width:6px;height:6px;flex-basis:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rb1-marquee{transform:none;overflow:hidden}
+ .rb1-marquee-track{animation:none!important;transform:none!important;width:100%;justify-content:center;flex-wrap:wrap;gap:8px}
+ .rb1-marquee-group{display:none}
+ .rb1-marquee-group:first-child{display:flex;flex-wrap:wrap;justify-content:center;white-space:normal;padding:0 14px;gap:10px 16px}
+ .rb1-marquee-group span,.rb1-marquee-primary .rb1-marquee-group span{font-size:clamp(18px,4vw,28px)}
+ .rb1-marquee-secondary{display:none}
+}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1808,7 +1855,48 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
   <span class="center-dot"></span>
 </div>
 <div class="coll home-portrait" aria-label="Portrait of the designer behind rb1"><div class="home-portrait-red"></div><img src="WhatsApp%20Image%202026-12-02%20at%2000.27.44.jpeg" alt="Portrait of the designer behind rb1"></div></div></div></div>
-<div class="band" aria-hidden="true"><div class="d" id="mq"></div></div>
+<section class="rb1-marquee" aria-label="RB1 creative philosophy">
+  <div class="rb1-marquee-row rb1-marquee-primary">
+    <div class="rb1-marquee-track">
+      <div class="rb1-marquee-group">
+        <span class="rb1-marquee-solid">CREATIVE DESIGN</span><i class="rb1-marquee-star" aria-hidden="true">*</i>
+        <span class="rb1-marquee-outline">VISUAL <em>STORYTELLING</em></span><b class="rb1-marquee-plus" aria-hidden="true">+</b>
+        <span class="rb1-marquee-solid">DIGITAL <em>EXPERIENCES</em></span><i class="rb1-marquee-dot" aria-hidden="true"></i>
+        <span class="rb1-marquee-outline">RB1 CREATIVE STUDIO</span><b class="rb1-marquee-plus" aria-hidden="true">+</b>
+        <span class="rb1-marquee-solid">DESIGN <em>WITH PURPOSE</em></span><i class="rb1-marquee-star" aria-hidden="true">*</i>
+        <span class="rb1-marquee-outline">VISUAL IMPACT</span><i class="rb1-marquee-dot" aria-hidden="true"></i>
+      </div>
+      <div class="rb1-marquee-group" aria-hidden="true">
+        <span class="rb1-marquee-solid">CREATIVE DESIGN</span><i class="rb1-marquee-star">*</i>
+        <span class="rb1-marquee-outline">VISUAL <em>STORYTELLING</em></span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-solid">DIGITAL <em>EXPERIENCES</em></span><i class="rb1-marquee-dot"></i>
+        <span class="rb1-marquee-outline">RB1 CREATIVE STUDIO</span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-solid">DESIGN <em>WITH PURPOSE</em></span><i class="rb1-marquee-star">*</i>
+        <span class="rb1-marquee-outline">VISUAL IMPACT</span><i class="rb1-marquee-dot"></i>
+      </div>
+    </div>
+  </div>
+  <div class="rb1-marquee-row rb1-marquee-secondary" aria-hidden="true">
+    <div class="rb1-marquee-track">
+      <div class="rb1-marquee-group">
+        <span class="rb1-marquee-outline">DIGITAL EXPERIENCES</span><i class="rb1-marquee-dot"></i>
+        <span class="rb1-marquee-solid">VISUAL <em>IMPACT</em></span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-outline">DESIGN WITH PURPOSE</span><i class="rb1-marquee-star">*</i>
+        <span class="rb1-marquee-solid">RB1 <em>CREATIVE STUDIO</em></span><i class="rb1-marquee-dot"></i>
+        <span class="rb1-marquee-outline">CREATIVE DESIGN</span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-solid">VISUAL STORYTELLING</span><i class="rb1-marquee-star">*</i>
+      </div>
+      <div class="rb1-marquee-group">
+        <span class="rb1-marquee-outline">DIGITAL EXPERIENCES</span><i class="rb1-marquee-dot"></i>
+        <span class="rb1-marquee-solid">VISUAL <em>IMPACT</em></span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-outline">DESIGN WITH PURPOSE</span><i class="rb1-marquee-star">*</i>
+        <span class="rb1-marquee-solid">RB1 <em>CREATIVE STUDIO</em></span><i class="rb1-marquee-dot"></i>
+        <span class="rb1-marquee-outline">CREATIVE DESIGN</span><b class="rb1-marquee-plus">+</b>
+        <span class="rb1-marquee-solid">VISUAL STORYTELLING</span><i class="rb1-marquee-star">*</i>
+      </div>
+    </div>
+  </div>
+</section>
 <div class="w"><div class="sec"><div class="head"><h2 class="d">Selected<br>work</h2><a class="pill" href="#work">All projects →</a></div><div id="selected-home" class="selected-home" aria-label="Selected projects"></div></div>
 <div class="sec"><h2 class="d" style="margin-bottom:36px">What I make</h2><div id="svc-home" style="border-bottom:2px solid var(--fg)"></div></div>
 <div class="sec"><h2 class="d" style="font-size:44px;margin-bottom:20px">Made for</h2><div class="chips" id="aud"></div></div></div>
@@ -1892,7 +1980,7 @@ var processSteps=[
 ];
 document.getElementById("proc").innerHTML=processSteps.map(function(step,i){return '<button class="step process-step" type="button" aria-expanded="false" aria-controls="process-detail-'+i+'" data-process="'+i+'"><span class="step-top"><i>0'+(i+1)+'</i><span class="step-symbol" aria-hidden="true">'+step.symbol+'</span></span><span class="process-tag">'+step.tag+'</span><span class="d process-name">'+step.name+'</span><span class="process-lead">'+step.lead+'</span><span class="process-open">Explore step <b aria-hidden="true">＋</b></span><span class="process-detail" id="process-detail-'+i+'" hidden><span>'+step.detail+'</span><strong>THE OUTPUT</strong><em>'+step.output+'</em></span></button>'}).join("");
 document.getElementById("proc").addEventListener("click",function(event){var button=event.target.closest(".process-step");if(!button)return;var wasOpen=button.getAttribute("aria-expanded")==="true";this.querySelectorAll(".process-step").forEach(function(item){item.setAttribute("aria-expanded","false");var detail=item.querySelector(".process-detail");if(detail)detail.hidden=true;var plus=item.querySelector(".process-open b");if(plus)plus.textContent="＋"});if(!wasOpen){button.setAttribute("aria-expanded","true");var detail=button.querySelector(".process-detail");if(detail)detail.hidden=false;var plus=button.querySelector(".process-open b");if(plus)plus.textContent="－"}});
-var mq="YouTube Thumbnails / Social Media / Music Cover Art / Brand Identity / Advertising / Motion Graphics / ";document.getElementById("mq").textContent=mq+mq+mq+mq;
+
 function categoryCover(k,i){
  var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
  var pics=m.map(function(p,j){return '<img class="cover-img '+['one','two','three'][j]+'" src="'+p.s+'" alt="" loading="lazy" decoding="async">' }).join("");
