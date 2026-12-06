@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const lang=document.documentElement.lang;
-try{localStorage.setItem('rb1-language',lang)}catch{}
+try{const saved=localStorage.getItem('rb1-language');if(location.pathname==='/'&&!location.hash&&['fr','ar'].includes(saved)&&!document.referrer.startsWith(location.origin+'/')){location.replace('/'+saved+'/')}else{localStorage.setItem('rb1-language',lang)}}catch{}
 const menu=$('#menu'),nav=$('#nav');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){menu.click();menu.focus()}});

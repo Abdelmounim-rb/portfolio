@@ -28,7 +28,7 @@ const field=(label,content)=>'<label class="field"><span>'+esc(label)+'</span>'+
 const option=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>';
 function form(l,t){
  const attrs={email:data.email,sending:t.sending,sent:t.sent,error:t.error,fallback:t.fallback,copied:t.copied,'copy-error':t.copyError};
- return '<form id="inquiry" class="panel" '+Object.entries(attrs).map(([k,v])=>'data-'+k+'="'+esc(v)+'"').join(' ')+'>'+
+ return '<form id="inquiry" method="post" action="/api/inquiry" class="panel" '+Object.entries(attrs).map(([k,v])=>'data-'+k+'="'+esc(v)+'"').join(' ')+'>'+
  field(t.name,'<input name="name" required maxlength="100" autocomplete="name">')+
  field(t.email,'<input name="email" type="email" required maxlength="254" autocomplete="email">')+
  field(t.service,'<select name="service" required>'+data.services.map((k,i)=>option(k,t.cats[i])).join('')+'</select>')+
@@ -52,7 +52,7 @@ function render(l,p){
  }else if(p==='404'){label=t.missing;body=section(heading(t.missing,t.missingText)+button(url(l),t.nav[0],true));
  }else {const key=p==='service-terms'?'serviceTerms':p;label=t[key];body=section('<div class="legal">'+heading(label,t.legalNote)+'<p>'+esc(p==='privacy'?t.privacyText:p==='cookies'?t.cookieText:t.termsText)+'</p>'+button(contact(l),t.direct)+'</div>')}
  const canonical=site+url(l,p),pageTitle=(p?label+' | rb1': 'rb1 | '+t.meta.split('.')[0]);
- const alternates=langs.map(x=>'<link rel="alternate" hreflang="'+x+'" href="'+esc(site+url(x,p))+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+esc(site+url('en',p))+'">';
+ const alternates=langs.map(x=>'<link rel="alternate" hreflang="'+x+'" href="'+esc(site+url(x,p==='404'?'':p))+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+esc(site+url('en',p==='404'?'':p))+'">';
  const logo='<a class="logo" href="'+url(l)+'" aria-label="rb1"><img src="'+asset(data.logo)+'" alt="rb1" width="76" height="48"></a>';
  const active=p.startsWith('work/')?'work':p;
  const nav=pages.slice(0,5).map((x,i)=>'<a href="'+url(l,x)+'"'+(active===x?' aria-current="page"':'')+'>'+esc(t.nav[i])+'</a>').join('');
