@@ -1602,11 +1602,15 @@ footer a:hover, .contact-links a:hover {
   transition:transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease;
   backface-visibility:hidden;
 }
+/* Keep source artwork at native rendering quality: depth is carried by
+   the art frame/card, never by scaling or filtering the image texture. */
 #v-work .card .art img,
 #v-home .selected-grid .card .art img{
-  transform:translateZ(16px);
-  backface-visibility:hidden;
-  transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s ease;
+  transform:none !important;
+  filter:none !important;
+  backface-visibility:visible;
+  image-rendering:auto;
+  transition:none;
 }
 #v-work .card .cap,
 #v-work .card .project-desc,
@@ -1631,8 +1635,8 @@ footer a:hover, .contact-links a:hover {
   }
   #v-work .card.rb1-tilt-active .art img,
   #v-home .selected-grid .card.rb1-tilt-active .art img{
-    transform:translate3d(calc(var(--rb1-depth-x)*-.35),calc(var(--rb1-depth-y)*-.35),22px) scale(1.035);
-    filter:drop-shadow(0 0 12px rgba(168,85,247,.22));
+    transform:none !important;
+    filter:none !important;
   }
   #v-work .card.rb1-tilt-active .cap,
   #v-work .card.rb1-tilt-active .project-desc,
