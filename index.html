@@ -1830,6 +1830,56 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
  .rb1-marquee-group span,.rb1-marquee-primary .rb1-marquee-group span{font-size:clamp(18px,4vw,28px)}
  .rb1-marquee-secondary{display:none}
 }
+
+
+/* RB1 cinematic typography system */
+:root{
+ --rb1-cine-ease:cubic-bezier(.22,1,.36,1);
+ --rb1-cine-duration:780ms;
+}
+.rb1-cine{
+ visibility:visible;
+}
+.rb1-cine .rb1-word-mask{
+ display:inline-block;
+ overflow:hidden;
+ vertical-align:baseline;
+ padding:0 .025em .10em;
+ margin:0 -.025em -.10em;
+}
+.rb1-cine .rb1-word{
+ display:inline-block;
+ opacity:0;
+ transform:translate3d(0,112%,0);
+ filter:blur(3px);
+ transition:
+  transform var(--rb1-cine-duration) var(--rb1-cine-ease),
+  opacity 620ms var(--rb1-cine-ease),
+  filter 760ms var(--rb1-cine-ease);
+ transition-delay:var(--rb1-word-delay,0ms);
+ will-change:transform,opacity;
+}
+.rb1-cine.rb1-cine-visible .rb1-word{
+ opacity:1;
+ transform:translate3d(0,0,0);
+ filter:blur(0);
+}
+.rb1-cine.rb1-cine-copy .rb1-word{
+ transition-duration:680ms,560ms,680ms;
+}
+.rb1-cine.rb1-cine-hero .rb1-word{transition-duration:860ms,700ms,820ms}
+.rb1-cine.rb1-cine-hero .rb1-word-mask{padding-bottom:.13em;margin-bottom:-.13em}
+.rb1-cine.rb1-cine-cta .rb1-word{transition-duration:820ms,650ms,760ms}
+@media(max-width:700px){
+ .rb1-cine .rb1-word{filter:none;transition-duration:680ms,560ms,680ms}
+ .rb1-cine.rb1-cine-hero .rb1-word{transition-duration:760ms,620ms,720ms}
+}
+@media(prefers-reduced-motion:reduce){
+ .rb1-cine .rb1-word,.rb1-cine.rb1-cine-visible .rb1-word{
+  opacity:1!important;transform:none!important;filter:none!important;transition:none!important;
+ }
+}
+
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1991,6 +2041,74 @@ function drawCovers(){
  var order=["YouTube","Social Media","Advertising","Music Covers"];var cats=order.filter(function(k){return PROJ.some(function(p){return p.k===k})});
  document.getElementById("category-covers").innerHTML=cats.map(categoryCover).join("");
 }
+
+/* RB1 cinematic word reveal — progressive enhancement, semantic text stays selectable */
+var rb1CinematicObserver=null;
+function rb1WrapWords(node){
+ if(node.nodeType===Node.TEXT_NODE){
+  var value=node.nodeValue;
+  if(!value||!value.trim())return;
+  var frag=document.createDocumentFragment();
+  value.split(/(\\s+)/).forEach(function(part){
+   if(!part)return;
+   if(/^\\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+   var mask=document.createElement("span"),word=document.createElement("span");
+   mask.className="rb1-word-mask";word.className="rb1-word";
+   word.textContent=part;mask.appendChild(word);frag.appendChild(mask);
+  });
+  node.parentNode.replaceChild(frag,node);
+  return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE)return;
+ if(/^(SCRIPT|STYLE|SVG|BUTTON|INPUT|TEXTAREA|SELECT)$/.test(node.tagName)||node.classList.contains("rb1-word-mask"))return;
+ Array.from(node.childNodes).forEach(rb1WrapWords);
+}
+function rb1PrepareCinematic(root){
+ if(!root)return;
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)return;
+ var selectors=[
+  "#v-home .hero h1","#v-work h1","#v-services h1","#v-about .hero h1","#v-contact .hero h1",
+  "#v-home .head h2","#v-home .sec > h2","#v-home .blkbox h2",
+  "#v-about h2","#v-contact h2","#v-work h2","#v-services h2",
+  "#v-home .hero .lead","#v-work > .w > .lead","#v-about .hero > div > div p",
+  "#v-contact .hero > div > .lead",".cta h2",".cta .lead",
+  "#v-services .row .d","#v-home .selected-group-head h3"
+ ].join(",");
+ var nodes=root.querySelectorAll(selectors);
+ nodes.forEach(function(el){
+  if(el.dataset.rb1Cinematic==="1")return;
+  el.dataset.rb1Cinematic="1";
+  var hero=el.matches("#v-home .hero h1");
+  var copy=el.matches("p,.lead");
+  var cta=el.closest(".cta");
+  el.classList.add("rb1-cine",hero?"rb1-cine-hero":copy?"rb1-cine-copy":cta?"rb1-cine-cta":"rb1-cine-heading");
+  rb1WrapWords(el);
+  var words=el.querySelectorAll(".rb1-word");
+  words.forEach(function(word,i){word.style.setProperty("--rb1-word-delay",Math.min(i,hero?12:10)*(hero?72:48)+"ms")});
+ });
+ if(!("IntersectionObserver" in window)){
+  nodes.forEach(function(el){el.classList.add("rb1-cine-visible")});
+  return;
+ }
+ if(!rb1CinematicObserver){
+  rb1CinematicObserver=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){
+     entry.target.classList.add("rb1-cine-visible");
+     rb1CinematicObserver.unobserve(entry.target);
+    }
+   });
+  },{threshold:.12,rootMargin:"0px 0px -7% 0px"});
+ }
+ nodes.forEach(function(el){
+  if(el.classList.contains("rb1-cine-visible"))return;
+  if(el.matches("#v-home .hero h1")){
+   requestAnimationFrame(function(){el.classList.add("rb1-cine-visible")});
+  }else rb1CinematicObserver.observe(el);
+ });
+}
+
 var rb1RevealObserver=null;
 function revealVisible(){
  var root=document.getElementById("v-"+((location.hash||"#home").slice(1)));
