@@ -1503,33 +1503,32 @@ footer a:hover, .contact-links a:hover {
 
 
 
-/* rb1 — visible purple neon pointer light */
+/* rb1 — refined, editorial cursor ambience */
 #rb1-mouse-neon {
   position:fixed;
-  z-index:20;
+  z-index:1;
   left:0;
   top:0;
-  width:460px;
-  height:460px;
+  width:360px;
+  height:360px;
   border-radius:50%;
   pointer-events:none;
   opacity:0;
-  transform:translate3d(-50%,-50%,0);
-  background:
-    radial-gradient(circle at center,rgba(190,145,255,.25) 0%,rgba(155,108,255,.18) 17%,rgba(139,92,246,.12) 34%,rgba(110,65,220,.065) 52%,transparent 72%);
-  filter:blur(13px);
+  transform:translate3d(-999px,-999px,0);
+  background:radial-gradient(circle,rgba(139,92,246,.105) 0%,rgba(139,92,246,.075) 24%,rgba(139,92,246,.035) 48%,transparent 72%);
+  filter:blur(22px);
   mix-blend-mode:screen;
   will-change:transform,opacity;
-  transition:opacity .28s ease;
+  transition:opacity .45s ease;
 }
-#rb1-mouse-neon.is-active { opacity:1; }
+#rb1-mouse-neon.is-active { opacity:.82; }
 #rb1-mouse-neon::after {
   content:"";
   position:absolute;
-  inset:31%;
+  inset:27%;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(210,180,255,.20),rgba(155,108,255,.09) 42%,transparent 72%);
-  filter:blur(12px);
+  background:radial-gradient(circle,rgba(196,167,255,.10),rgba(139,92,246,.035) 48%,transparent 74%);
+  filter:blur(18px);
 }
 @media (max-width:900px), (hover:none), (pointer:coarse) {
   #rb1-mouse-neon { display:none !important; }
@@ -1717,26 +1716,30 @@ requestAnimationFrame(revealVisible);
 document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
 addEventListener("hashchange",route);route();
 
-/* Purple neon light that follows the mouse on desktop */
+/* Refined cursor ambience — smooth, restrained and desktop-only */
 (function(){
   if(window.matchMedia("(max-width:900px), (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce)").matches)return;
   var light=document.createElement("div");
   light.id="rb1-mouse-neon";
   light.setAttribute("aria-hidden","true");
   document.body.appendChild(light);
-  var frame=0,x=window.innerWidth/2,y=window.innerHeight/2;
-  function move(e){
-    x=e.clientX;y=e.clientY;
-    if(frame)return;
-    frame=requestAnimationFrame(function(){
-      light.style.transform="translate3d("+(x-230)+"px,"+(y-230)+"px,0)";
-      light.classList.add("is-active");
-      frame=0;
-    });
+  var targetX=-500,targetY=-500,currentX=targetX,currentY=targetY,frame=0,active=false;
+  function animate(){
+    currentX+=(targetX-currentX)*.12;
+    currentY+=(targetY-currentY)*.12;
+    light.style.transform="translate3d("+(currentX-180)+"px,"+(currentY-180)+"px,0)";
+    if(Math.abs(targetX-currentX)>.35||Math.abs(targetY-currentY)>.35){
+      frame=requestAnimationFrame(animate);
+    }else{frame=0;}
   }
-  document.addEventListener("pointermove",move,{passive:true});
-  document.addEventListener("pointerleave",function(){light.classList.remove("is-active")});
-  document.addEventListener("pointerenter",function(){light.classList.add("is-active")});
+  document.addEventListener("pointermove",function(e){
+    targetX=e.clientX;targetY=e.clientY;
+    if(!active){active=true;light.classList.add("is-active");}
+    if(!frame)frame=requestAnimationFrame(animate);
+  },{passive:true});
+  document.addEventListener("pointerleave",function(){
+    active=false;light.classList.remove("is-active");
+  });
 })();
 
 </script></body></html>
