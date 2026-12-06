@@ -1704,25 +1704,25 @@ body{isolation:isolate;overflow-x:clip}
 #rb1-ambient .orb-a{
   width:min(68vw,820px);aspect-ratio:1;left:-22%;top:-32%;
   background:radial-gradient(circle,rgba(139,92,246,.17) 0%,rgba(139,92,246,.075) 34%,transparent 70%);
-  opacity:calc(var(--rb1-ambient-strength)*var(--ambient-home));
+  opacity:.38;
   animation:rb1AmbientDriftA 34s ease-in-out infinite alternate;
 }
 #rb1-ambient .orb-b{
   width:min(58vw,720px);aspect-ratio:1;right:-23%;top:17%;
   background:radial-gradient(circle,rgba(167,139,250,.14) 0%,rgba(139,92,246,.055) 38%,transparent 72%);
-  opacity:calc(var(--rb1-ambient-strength)*.72);
+  opacity:.30;
   animation:rb1AmbientDriftB 43s ease-in-out infinite alternate;
 }
 #rb1-ambient .orb-c{
   width:min(48vw,610px);aspect-ratio:1;left:28%;bottom:-42%;
   background:radial-gradient(circle,rgba(124,58,237,.13) 0%,rgba(139,92,246,.045) 40%,transparent 72%);
-  opacity:calc(var(--rb1-ambient-strength)*.62);
+  opacity:.26;
   animation:rb1AmbientDriftC 51s ease-in-out infinite alternate;
 }
 #rb1-ambient .ambient-aurora{
   position:absolute;inset:-18% -12%;
   background:radial-gradient(ellipse at 24% 26%,rgba(124,58,237,.075),transparent 38%),radial-gradient(ellipse at 78% 54%,rgba(139,92,246,.065),transparent 42%),radial-gradient(ellipse at 52% 88%,rgba(91,33,182,.045),transparent 42%);
-  opacity:calc(var(--rb1-ambient-strength)*.72);
+  opacity:.30;
   transform:translate3d(calc(var(--rb1-ambient-x)*.24),calc(var(--rb1-ambient-y)*.24),0);
   animation:rb1AuroraBreath 22s ease-in-out infinite alternate;
 }
@@ -1744,18 +1744,18 @@ main,.cta,footer,.mobile-contact{position:relative;z-index:1}
 #v-contact{--section-light:.84}
 #v-home::after,#v-work::after,#v-about::after,#v-services::after,#v-contact::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 8%,rgba(139,92,246,calc(var(--section-light)*.105)),transparent 58%);
+  background:radial-gradient(ellipse at 50% 8%,rgba(139,92,246,.065),transparent 58%);
 }
-body[data-ambient-section="work"] #rb1-ambient .ambient-orb{opacity:calc(var(--rb1-ambient-strength)*.22)}
-body[data-ambient-section="services"] #rb1-ambient .ambient-orb{opacity:calc(var(--rb1-ambient-strength)*.3)}
-body[data-ambient-section="about"] #rb1-ambient .ambient-orb{opacity:calc(var(--rb1-ambient-strength)*.62)}
-body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:calc(var(--rb1-ambient-strength)*.82)}
+body[data-ambient-section="work"] #rb1-ambient .ambient-orb{opacity:.085}
+body[data-ambient-section="services"] #rb1-ambient .ambient-orb{opacity:.12}
+body[data-ambient-section="about"] #rb1-ambient .ambient-orb{opacity:.25}
+body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
 @media(max-width:760px){
-  #rb1-ambient .orb-a{width:105vw;left:-48%;top:-18%;opacity:calc(var(--rb1-ambient-strength)*.48)}
-  #rb1-ambient .orb-b{width:82vw;right:-42%;top:36%;opacity:calc(var(--rb1-ambient-strength)*.38)}
+  #rb1-ambient .orb-a{width:105vw;left:-48%;top:-18%;opacity:.20}
+  #rb1-ambient .orb-b{width:82vw;right:-42%;top:36%;opacity:.16}
   #rb1-ambient .orb-c{display:none}
   #rb1-ambient .ambient-mouse{display:none}
-  #rb1-ambient .ambient-aurora{inset:-8%;opacity:calc(var(--rb1-ambient-strength)*.42)}
+  #rb1-ambient .ambient-aurora{inset:-8%;opacity:.18}
 }
 @media(prefers-reduced-motion:reduce){
   #rb1-ambient .ambient-orb,#rb1-ambient .ambient-aurora{animation:none!important;will-change:auto}
