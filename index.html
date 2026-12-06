@@ -1509,31 +1509,31 @@ footer a:hover, .contact-links a:hover {
   z-index:5;
   left:0;
   top:0;
-  width:520px;
-  height:520px;
+  width:280px;
+  height:280px;
   border-radius:50%;
   pointer-events:none;
   opacity:0;
   transform:translate3d(-999px,-999px,0);
-  background:radial-gradient( circle,
-    rgba(178,139,255,.19) 0%,
-    rgba(139,92,246,.145) 16%,
-    rgba(139,92,246,.085) 34%,
-    rgba(111,67,210,.045) 52%,
+  background:radial-gradient(circle,
+    rgba(221,190,255,.42) 0%,
+    rgba(177,119,255,.34) 13%,
+    rgba(139,92,246,.24) 30%,
+    rgba(111,67,210,.12) 49%,
     transparent 72%);
-  filter:blur(20px);
+  filter:blur(11px);
   mix-blend-mode:screen;
   will-change:transform,opacity;
-  transition:opacity .38s ease;
+  transition:opacity .22s ease;
 }
-#rb1-mouse-neon.is-active { opacity:.9; }
+#rb1-mouse-neon.is-active { opacity:1; }
 #rb1-mouse-neon::after {
   content:"";
   position:absolute;
-  inset:19%;
+  inset:20%;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(221,204,255,.13),rgba(167,139,250,.07) 38%,transparent 72%);
-  filter:blur(24px);
+  background:radial-gradient(circle,rgba(238,220,255,.28),rgba(190,150,255,.16) 38%,transparent 72%);
+  filter:blur(13px);
 }
 @media (max-width:900px), (hover:none), (pointer:coarse) {
   #rb1-mouse-neon { display:none !important; }
@@ -1732,7 +1732,7 @@ addEventListener("hashchange",route);route();
   function animate(){
     currentX+=(targetX-currentX)*.15;
     currentY+=(targetY-currentY)*.15;
-    light.style.transform="translate3d("+(currentX-260)+"px,"+(currentY-260)+"px,0)";
+    light.style.transform="translate3d("+(currentX-140)+"px,"+(currentY-140)+"px,0)";
     if(Math.abs(targetX-currentX)>.25||Math.abs(targetY-currentY)>.25){
       frame=requestAnimationFrame(animate);
     }else{frame=0;}
