@@ -2191,19 +2191,26 @@ addEventListener("hashchange",route);route();
   var active=null,px=0,py=0,rx=0,ry=0,frame=0;
   function cardFrom(node){return node&&node.closest?node.closest("#v-work .card, #v-home .selected-grid .card"):null;}
   function enter(card,e){
+    if(!e||e.pointerType!=="mouse")return;
     if(active&&active!==card)reset();
     active=card;
     var r=card.getBoundingClientRect();
-    px=((e.clientX-r.left)/r.width-.5)*2;
-    py=((e.clientY-r.top)/r.height-.5)*2;
+    if(!r.width||!r.height)return;
+    px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+    py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+    /* Place the spotlight at the real entry point to avoid a center flash. */
+    card.style.setProperty("--rb1-spot-x",(e.clientX-r.left)+"px");
+    card.style.setProperty("--rb1-spot-y",(e.clientY-r.top)+"px");
     card.classList.add("rb1-tilt-active");
     card.style.setProperty("--rb1-spot-alpha",".92");
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function move(e){
+    if(!e||e.pointerType!=="mouse")return;
     var card=cardFrom(e.target);
     if(!card||card!==active)return;
     var r=card.getBoundingClientRect();
+    if(!r.width||!r.height)return;
     px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
     py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
     card.style.setProperty("--rb1-spot-x",(e.clientX-r.left)+"px");
