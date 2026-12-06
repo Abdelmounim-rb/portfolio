@@ -1888,7 +1888,7 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
 @keyframes rb1-page-wipe{0%{opacity:0;clip-path:inset(0 0 100% 0)}18%{opacity:1;clip-path:inset(0)}58%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(100% 0 0)}}
 .view{animation:none}
 .view.show{animation:rb1-scene-in 760ms var(--rb1-cine-ease) both}
-@keyframes rb1-scene-in{0%{opacity:0;transform:translate3d(0,16px,0);filter:blur(4px)}38%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes rb1-scene-in{0%{opacity:0}100%{opacity:1}}
 /* Artwork-only masks: the source image itself is never resized or distorted. */
 .card.reveal:not(.is-visible) .art{clip-path:inset(0 0 100% 0 round 18px)}
 .card.reveal.is-visible .art{clip-path:inset(0 0 0 0 round 18px)}
@@ -1899,7 +1899,7 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
 .rb1-cine .rb1-word{filter:blur(2px);transition:transform 700ms var(--rb1-cine-ease),opacity 700ms var(--rb1-cine-ease),filter 700ms var(--rb1-cine-ease)}
 .rb1-cine.rb1-cine-visible .rb1-word{filter:blur(0)}
 @media(max-width:760px){.view.show{animation-duration:560ms}.rb1-page-transition.is-active{animation-duration:560ms}.card.reveal:not(.is-visible) .art,.category-cover.reveal:not(.is-visible) .cover-img{clip-path:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.rb1-page-transition{display:none!important}.view,.view.show{animation:none!important;filter:none!important;transform:none!important}.card.reveal:not(.is-visible) .art,.category-cover.reveal:not(.is-visible) .cover-img{clip-path:none!important;opacity:1!important}.rb1-cine .rb1-word{filter:none!important}}
+@media(prefers-reduced-motion:reduce){.rb1-page-transition{display:none!important}.view,.view.show{animation:none!important;filter:none!important}.card.reveal:not(.is-visible) .art,.category-cover.reveal:not(.is-visible) .cover-img{clip-path:none!important;opacity:1!important}.rb1-cine .rb1-word{filter:none!important}}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
