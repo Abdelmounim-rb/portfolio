@@ -1288,7 +1288,7 @@ body::before {
     radial-gradient(ellipse 38% 30% at 92% 78%,rgba(139,92,246,.12),transparent 74%);
   mix-blend-mode:screen;
 }
-.view, header, footer, dialog { position:relative; }
+.view, header, footer { position:relative; }
 .view > * { position:relative; }
 .hero-centerpiece {
   isolation:isolate;
@@ -1720,14 +1720,17 @@ drawWork();drawCovers();
 document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();revealVisible();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork();revealVisible()}});
 var dlg=document.getElementById("dlg");
-document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;e.preventDefault();var p=PROJ[c.dataset.i];if(!p)return;var m=KINDS[p.k],anchor=c.getBoundingClientRect();
+document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;e.preventDefault();var p=PROJ[c.dataset.i];if(!p)return;var m=KINDS[p.k],clickX=e.clientX,clickY=e.clientY;
 document.getElementById("da").innerHTML=media(p);document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=projectDescription(p);
 if(!dlg.open)dlg.showModal();
 dlg.style.visibility="hidden";dlg.style.left="16px";dlg.style.top="16px";
 requestAnimationFrame(function(){
- var w=dlg.offsetWidth,h=dlg.offsetHeight;
- var left=Math.max(16,Math.min(anchor.left,window.innerWidth-w-16));
- var top=Math.max(16,Math.min(anchor.top,window.innerHeight-h-16));
+ var w=dlg.offsetWidth,h=dlg.offsetHeight,gap=18;
+ var left=clickX+gap,top=clickY+gap;
+ if(left+w>window.innerWidth-16)left=clickX-w-gap;
+ if(top+h>window.innerHeight-16)top=clickY-h-gap;
+ left=Math.max(16,Math.min(left,window.innerWidth-w-16));
+ top=Math.max(16,Math.min(top,window.innerHeight-h-16));
  dlg.style.left=left+"px";dlg.style.top=top+"px";dlg.style.visibility="visible";
 });
 dlg.focus({preventScroll:true});});
