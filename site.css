@@ -1745,9 +1745,11 @@ body{isolation:isolate;overflow-x:clip}
   animation:rb1AuroraBreath 22s ease-in-out infinite alternate;
 }
 #rb1-ambient .ambient-mouse{
-  position:absolute;inset:0;
-  background:radial-gradient(480px circle at calc(50% + var(--rb1-ambient-x)) calc(50% + var(--rb1-ambient-y)),rgba(139,92,246,.075),transparent 72%);
+  position:absolute;inset:-50px;
+  background:radial-gradient(480px circle at 50% 50%,rgba(139,92,246,.075),transparent 72%);
   opacity:.52;
+  transform:translate3d(var(--rb1-ambient-x),var(--rb1-ambient-y),0);
+  will-change:transform;
 }
 @keyframes rb1AmbientDriftA{0%{transform:translate3d(calc(var(--rb1-ambient-x)*.10),0,0) scale(.96)}100%{transform:translate3d(15vw,12vh,0) scale(1.08)}}
 @keyframes rb1AmbientDriftB{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-13vw,10vh,0) scale(1.12)}}
