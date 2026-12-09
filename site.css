@@ -1905,3 +1905,33 @@ body[data-ambient-section="contact"] #rb1-ambient .ambient-orb{opacity:.34}
 .rb1-offscreen,.rb1-offscreen *, .rb1-offscreen::before,.rb1-offscreen::after,.rb1-offscreen *::before,.rb1-offscreen *::after{animation-play-state:paused!important}
 html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Mobile performance: keep the same visual styling, pause costly ambient loops. */
+@media (max-width:760px), (hover:none) and (pointer:coarse) {
+  #rb1-ambient .ambient-orb,
+  #rb1-ambient .ambient-aurora,
+  #v-home .hero-centerpiece,
+  #v-home .hero-centerpiece::before,
+  #v-home .hero-centerpiece::after,
+  #v-home .hero-centerpiece .center-core,
+  #v-home .hero-centerpiece .core-logo,
+  #v-home .hero-centerpiece .orbit-one,
+  #v-home .hero-centerpiece .orbit-two,
+  #v-home .hero-centerpiece .center-dot,
+  #v-home .home-portrait img,
+  #proc .process-step:nth-child(2),
+  #proc .process-step:nth-child(4),
+  .rb1-marquee-track {
+    animation:none!important;
+  }
+  #rb1-ambient .ambient-orb,
+  #rb1-ambient .ambient-aurora {
+    will-change:auto!important;
+    transform:none!important;
+  }
+  #v-home .hero-centerpiece,
+  #v-home .hero-centerpiece::before,
+  #v-home .hero-centerpiece::after {
+    will-change:auto!important;
+  }
+}
