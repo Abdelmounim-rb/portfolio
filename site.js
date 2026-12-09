@@ -385,11 +385,18 @@ addEventListener("hashchange",route);route();
     sections.forEach(function(section){observer.observe(section)});
   }
   if(!fine||reduced)return;
+  var aurora=layer.querySelector(".ambient-aurora");
+  var mouse=layer.querySelector(".ambient-mouse");
+  var orb=layer.querySelector(".orb-a");
   var tx=0,ty=0,x=0,y=0,frame=0;
   function tick(){
     x+=(tx-x)*.045;y+=(ty-y)*.045;
-    layer.style.setProperty("--rb1-ambient-x",x.toFixed(1)+"px");
-    layer.style.setProperty("--rb1-ambient-y",y.toFixed(1)+"px");
+    var sx=x.toFixed(1)+"px",sy=y.toFixed(1)+"px";
+    /* Scope motion variables to the three decorative layers instead of
+       the full-screen parent, avoiding style recalculation across the page. */
+    if(aurora){aurora.style.setProperty("--rb1-ambient-x",sx);aurora.style.setProperty("--rb1-ambient-y",sy);}
+    if(mouse){mouse.style.setProperty("--rb1-ambient-x",sx);mouse.style.setProperty("--rb1-ambient-y",sy);}
+    if(orb)orb.style.setProperty("--rb1-ambient-x",sx);
     if(Math.abs(tx-x)>.2||Math.abs(ty-y)>.2)frame=requestAnimationFrame(tick);else frame=0;
   }
   document.addEventListener("pointermove",function(e){
