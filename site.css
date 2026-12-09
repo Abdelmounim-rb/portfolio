@@ -2016,3 +2016,48 @@ html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after
     transform: none !important;
   }
 }
+
+
+/* RB1 hero polish: animate the full hero and remove the logo tile/background */
+@media (prefers-reduced-motion: no-preference) {
+  #v-home .hero > div:first-child {
+    animation: rb1-hero-copy-in .9s cubic-bezier(.16,1,.3,1) both;
+  }
+  #v-home .hero-centerpiece {
+    animation: rb1-hero-mark-in 1.15s cubic-bezier(.16,1,.3,1) .12s both;
+  }
+  #v-home .home-portrait {
+    animation: rb1-hero-portrait-in 1s cubic-bezier(.16,1,.3,1) .2s both;
+  }
+  @keyframes rb1-hero-copy-in {
+    from { opacity: 0; transform: translate3d(0,24px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  @keyframes rb1-hero-mark-in {
+    from { opacity: 0; transform: translate3d(0,18px,0) scale(.94); }
+    to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+  @keyframes rb1-hero-portrait-in {
+    from { opacity: 0; transform: translate3d(0,28px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+}
+
+/* Keep the original red/white mark, but visually knock out its black image backdrop */
+#v-home .hero-centerpiece .center-core {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+#v-home .hero-centerpiece .core-logo {
+  mix-blend-mode: screen;
+  filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #v-home .hero > div:first-child,
+  #v-home .hero-centerpiece,
+  #v-home .home-portrait {
+    animation: none !important;
+  }
+}
