@@ -2250,3 +2250,38 @@ html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after
     animation:none!important;
   }
 }
+
+
+/* Mobile: place the rb1 mark precisely in the visual centre, with no tile or caption */
+@media (max-width:760px) {
+  #v-home .hero-centerpiece .center-core {
+    left:50% !important;
+    top:50% !important;
+    width:138px !important;
+    height:138px !important;
+    padding:0 !important;
+    margin:0 !important;
+    transform:translate(-50%,-50%) !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  #v-home .hero-centerpiece .core-logo {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    background:transparent !important;
+    mix-blend-mode:screen !important;
+    filter:none !important;
+  }
+  #v-home .hero-centerpiece .core-caption {
+    display:none !important;
+  }
+}
