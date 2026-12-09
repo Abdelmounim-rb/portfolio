@@ -2061,3 +2061,141 @@ html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after
     animation: none !important;
   }
 }
+
+
+/* Mobile hero: preserve the desktop creative-direction composition in a compact stacked layout */
+@media (max-width: 760px) {
+  #v-home .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+    align-items: center;
+  }
+  #v-home .hero > div:first-child {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+  #v-home .hero-centerpiece {
+    display: block !important;
+    position: relative !important;
+    width: min(100%, 310px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 auto 8px !important;
+    isolation: isolate;
+  }
+  #v-home .hero-centerpiece > :not(.center-core) {
+    display: block !important;
+  }
+  #v-home .hero-centerpiece .center-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid rgba(239,28,37,.58);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+  }
+  #v-home .hero-centerpiece .orbit-one {
+    width: 92%;
+    aspect-ratio: 1;
+  }
+  #v-home .hero-centerpiece .orbit-two {
+    width: 68%;
+    aspect-ratio: 1;
+    border-color: rgba(139,92,246,.72);
+    transform: translate(-50%,-50%) rotate(38deg) scaleY(.72);
+  }
+  #v-home .hero-centerpiece .center-core {
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    inset: auto !important;
+    width: 116px;
+    height: 116px;
+    padding: 12px;
+    transform: translate(-50%,-50%) rotate(-8deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #v-home .hero-centerpiece .core-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: none !important;
+  }
+  #v-home .hero-centerpiece .center-label,
+  #v-home .hero-centerpiece .center-chip,
+  #v-home .hero-centerpiece .center-cross,
+  #v-home .hero-centerpiece .center-dot {
+    position: absolute;
+    z-index: 2;
+  }
+  #v-home .hero-centerpiece .center-label {
+    font: 500 8px 'DM Mono',monospace;
+    letter-spacing: .1em;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  #v-home .hero-centerpiece .label-top {
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #v-home .hero-centerpiece .label-bottom {
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--red);
+  }
+  #v-home .hero-centerpiece .center-chip {
+    padding: 5px 7px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    background: var(--k);
+    color: #fff;
+    font: 8px 'DM Mono',monospace;
+    letter-spacing: .04em;
+  }
+  #v-home .hero-centerpiece .chip-left {
+    left: -1%;
+    top: 37%;
+    transform: rotate(-8deg);
+  }
+  #v-home .hero-centerpiece .chip-right {
+    right: -1%;
+    bottom: 35%;
+    transform: rotate(8deg);
+    border-color: rgba(139,92,246,.85);
+  }
+  #v-home .hero-centerpiece .center-cross {
+    color: var(--red);
+    font: 21px/1 'DM Mono',monospace;
+  }
+  #v-home .hero-centerpiece .cross-top { right: 13%; top: 17%; color: var(--violet); }
+  #v-home .hero-centerpiece .cross-bottom { left: 12%; bottom: 16%; }
+  #v-home .hero-centerpiece .center-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--violet);
+    top: 23%;
+    left: 22%;
+    box-shadow: 0 0 20px rgba(139,92,246,.85);
+  }
+  #v-home .home-portrait {
+    width: 100%;
+    max-width: 470px;
+    justify-self: center;
+    margin: 0 auto;
+  }
+}
