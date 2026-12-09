@@ -1935,3 +1935,25 @@ html.rb1-background *,html.rb1-background *::before,html.rb1-background *::after
     will-change:auto!important;
   }
 }
+
+/* Mobile scroll performance: reduce repaint-heavy effects without changing layout or artwork. */
+@media (max-width:760px), (hover:none) and (pointer:coarse) {
+  html { scroll-behavior:auto!important; }
+  #rb1-ambient .ambient-orb,
+  #rb1-ambient .ambient-aurora {
+    filter:none!important;
+    mix-blend-mode:normal!important;
+  }
+  .reveal,
+  .reveal.is-visible,
+  .card.reveal,
+  .row.reveal,
+  .category-cover.reveal,
+  .step.reveal {
+    transition:opacity .22s ease,transform .22s ease!important;
+  }
+  .rb1-cine .rb1-word {
+    filter:none!important;
+    transition:opacity .22s ease,transform .22s ease!important;
+  }
+}
