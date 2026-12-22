@@ -1,24 +1,103 @@
 
 // Add verified rb1 contact details here. Instagram: username only. WhatsApp: international digits, no + or spaces.
 var CFG={email:"abdelmounimerabaa99@gmail.com",instagram:"rb1.creative",whatsapp:"212621400691"};
-var K="#0A0A0A",R="#EF1C25";
 var KINDS={"YouTube":["YouTube Thumbnail","16/9"],"Music Covers":["Music Cover Art","1/1"],"Brand Identity":["Brand Identity","4/3"],"Social Media":["Social Media Design","9/16"],"Advertising":["Advertising Design","1/1"],"Motion Graphics":["Motion Graphics","16/9"]};
 var KEYS=Object.keys(KINDS);
 var PROJECT_DESC={"YouTube":["Make the idea impossible to scroll past. A bold visual direction gives this video a clear focal point and a stronger first impression.","Turn a video topic into an instant visual hook. This thumbnail concept is designed to communicate quickly and earn a closer look.","Give your next upload a recognisable look. Strong composition and focused visual hierarchy help the subject stand out at a glance.","Create curiosity before the play button. This thumbnail direction puts the main message front and centre without visual clutter.","Help your content compete in a crowded feed. A high-impact thumbnail gives viewers a clear reason to pause and explore.","Make the first impression count. This design approach combines a clear focal point with attention-grabbing visual contrast.","Let the thumbnail tell the story fast. A direct, memorable composition helps viewers understand the video at a glance.","Bring more personality to your channel. A distinctive thumbnail style helps each upload feel intentional and recognisable.","Turn attention into interest. This concept uses visual emphasis to make the video idea easy to notice and understand.","Give your content a stronger visual identity. A purposeful layout helps the subject take centre stage in the feed.","Make every pixel work harder. This thumbnail is designed for clarity, impact and a polished creator presence."],"Social Media":["Build a feed people remember. A clear visual direction helps your content feel consistent, polished and recognisable.","Make your message stand out in the scroll. Strong hierarchy gives the key information the attention it deserves.","Give your brand a more confident social presence with a visual that feels considered from the first glance.","Turn a simple post into a stronger brand touchpoint through purposeful layout, contrast and visual rhythm.","Keep your audience focused on what matters. This social design puts the message first and the details in their place.","Create a consistent look across your content. A cohesive visual style helps your brand show up with confidence.","Make your next announcement feel like an event with a social visual built to catch attention and communicate clearly.","Bring clarity and character to your social content with a design that balances personality and readability.","Give your campaign a polished presence across the feed with a visual made to be noticed and remembered."],"Advertising":["Put your offer in the spotlight. A focused promotional visual helps the message land quickly and clearly.","Make the value easy to see. This advertising direction gives the main message a strong presence and a polished finish.","Give your campaign a visual people notice. Clear hierarchy and confident styling help the offer stand out.","Turn a product message into a compelling first impression with a purposeful, attention-led advertising layout.","Make your promotion look as strong as the offer itself. A clean visual direction supports clarity and brand confidence.","Help your campaign cut through the noise with a striking composition and a message that stays front and centre.","Present your business with more impact through promotional design that feels intentional, clear and professional.","Give your marketing a recognisable visual voice with a design that brings the message and brand together.","Make the next launch, offer or announcement harder to overlook with a bold promotional visual."],"Music Covers":["Give a release a visual identity before the first note. Distinctive cover artwork helps set the mood and make it memorable.","Make the artwork part of the artist's story. A strong cover concept gives the release a more recognisable presence.","Set the tone before listeners press play with cover art built around mood, personality and visual impact.","Help your next release stand out on streaming platforms with artwork that feels deliberate and artist-led.","Turn the sound and attitude of a release into a memorable visual first impression.","Build a bold visual world for the track, translating its energy into artwork fans can recognise instantly."]};
 function projectDescription(p){var a=PROJECT_DESC[p.k]||[];var i=p.k==="YouTube"?p.id:p.k==="Social Media"?p.id-11:p.k==="Advertising"?p.id-20:p.k==="Music Covers"?PROJ.filter(function(x){return x.k==="Music Covers"}).indexOf(p):p.id-29;return a[i]||"A carefully considered visual concept designed to give your content a distinctive, professional presence.";}
-var PROJ=[{"k":"YouTube","s":"youtube-01.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-02.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-03.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-04.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-05.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-06.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-07.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-08.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-09.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-10.jpg","w":1280,"h":720},{"k":"YouTube","s":"youtube-11.jpg","w":1280,"h":720},{"k":"Social Media","s":"social-media-01.jpg","w":720,"h":1277},{"k":"Social Media","s":"social-media-02.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-03.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-04.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-05.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-06.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-07.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-08.jpg","w":720,"h":1280},{"k":"Social Media","s":"social-media-09.jpg","w":720,"h":1280},{"k":"Advertising","s":"adv1.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv2.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv3.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv4.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv5.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv6.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv7.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"adv8.jpeg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-01.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-02.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-03.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-04.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-05.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-06.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-07.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-08.jpg","w":1000,"h":1000},{"k":"Advertising","s":"advertising-09.jpg","w":1000,"h":1000},{"k":"Music Covers","s":"music-covers-01.jpg","w":1000,"h":1000},{"k":"Music Covers","s":"music-covers-02.jpg","w":1000,"h":1000},{"k":"Music Covers","s":"music-covers-03.jpg","w":1000,"h":1000},{"k":"Music Covers","s":"music-covers-04.jpg","w":1000,"h":1000},{"k":"Music Covers","s":"music-covers-05.jpg","w":1000,"h":1000},{"k":"YouTube","s":"cover1.jpeg","w":1280,"h":720},{"k":"Social Media","s":"social media 1.jpeg","w":720,"h":1280},{"k":"Social Media","s":"social media 2.jpeg","w":720,"h":1280},{"k":"Social Media","s":"social media 4.jpeg","w":720,"h":1280},{"k":"Music Covers","s":"music cover 1.jpeg","w":1000,"h":1000}].map(function(p,i){p.id=i;return p});
-function art(i,ratio){var v=i%5,a=[
-'<div style="inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.25) 40px 44px)"></div><div style="width:46%;aspect-ratio:1;border-radius:50%;background:'+R+';left:12%;top:20%;border:2px solid #fff"></div>',
-'<div style="inset:0;background:radial-gradient('+K+' 3px,transparent 4px) 0 0/28px 28px"></div><div style="width:50%;aspect-ratio:1;border-radius:0 0 0 100%;background:'+R+';right:0;top:0;border-left:2px solid '+K+';border-bottom:2px solid '+K+'"></div>',
-'<div style="inset:0;background:repeating-radial-gradient(circle at 70% 60%,#fff 0 6px,'+K+' 6px 28px)"></div>',
-'<div style="width:56%;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:'+K+';left:8%;bottom:0"></div><div style="width:28%;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);right:10%;top:15%"></div>',
-'<div style="width:38%;aspect-ratio:1;border:26px solid #fff;border-radius:50%;left:8%;top:10%"></div><div style="width:30%;aspect-ratio:1;background:'+K+';right:10%;bottom:10%;transform:rotate(14deg)"></div>'][v];
-return '<div class="art" style="aspect-ratio:'+ratio+';background:'+[K,"#fff",K,R,R][v]+'">'+a+'</div>'}
-function media(p){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img class="'+(p.s==="adv2.jpeg"?"adv2-fill":"")+'" src="'+encodeURI(p.s)+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
-function card(p,n){var m=KINDS[p.k];return '<button type="button" class="card" data-i="'+p.id+'" aria-haspopup="dialog">'+media(p)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p><p class="project-desc">'+projectDescription(p)+'</p></button>'}
+// w/h describe the existing art frame. Some originals have a different pixel width.
+var PROJ=[
+ {"k":"YouTube","s":"youtube-01.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-02.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-03.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-04.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-05.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-06.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-07.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-08.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-09.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-10.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"YouTube","s":"youtube-11.jpg","w":1280,"h":720,"sourceWidth":720},
+ {"k":"Social Media","s":"social-media-01.jpg","w":720,"h":1277},
+ {"k":"Social Media","s":"social-media-02.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-03.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-04.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-05.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-06.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-07.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-08.jpg","w":720,"h":1280},
+ {"k":"Social Media","s":"social-media-09.jpg","w":720,"h":1280},
+ {"k":"Advertising","s":"adv1.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv2.jpeg","w":1000,"h":1000,"sourceWidth":1200},
+ {"k":"Advertising","s":"adv3.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv4.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv5.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv6.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv7.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"adv8.jpeg","w":1000,"h":1000,"sourceWidth":1280},
+ {"k":"Advertising","s":"advertising-01.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-02.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-03.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-04.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-05.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-06.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-07.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-08.jpg","w":1000,"h":1000},
+ {"k":"Advertising","s":"advertising-09.jpg","w":1000,"h":1000},
+ {"k":"Music Covers","s":"music-covers-01.jpg","w":1000,"h":1000},
+ {"k":"Music Covers","s":"music-covers-02.jpg","w":1000,"h":1000},
+ {"k":"Music Covers","s":"music-covers-03.jpg","w":1000,"h":1000},
+ {"k":"Music Covers","s":"music-covers-04.jpg","w":1000,"h":1000},
+ {"k":"Music Covers","s":"music-covers-05.jpg","w":1000,"h":1000},
+ {"k":"YouTube","s":"cover1.jpeg","w":1280,"h":720,"sourceWidth":1195},
+ {"k":"Social Media","s":"social media 1.jpeg","w":720,"h":1280,"sourceWidth":714},
+ {"k":"Social Media","s":"social media 2.jpeg","w":720,"h":1280},
+ {"k":"Social Media","s":"social media 4.jpeg","w":720,"h":1280},
+ {"k":"Music Covers","s":"music cover 1.jpeg","w":1000,"h":1000,"sourceWidth":1280}
+].map(function(p,i){p.id=i;return p});
+// Match the grids even while a view is hidden. sizes="auto" would fall
+// back to the viewport when filtering and download the full-size image.
+var selectedSizes="(max-width:480px) 94vw, (max-width:760px) 46vw, 32vw";
+var workSizes="(max-width:686px) 94vw, (max-width:760px) 46vw, (min-width:1400px) 24vw, 32vw";
+var coverSizes="(max-width:700px) 54vw, 27vw";
+// Bound prefetching on long grids. The art frame reserves the same space before loading.
+var previewObserver="IntersectionObserver" in window?new IntersectionObserver(function(entries,observer){
+ entries.forEach(function(entry){
+  if(!entry.isIntersecting)return;
+  observer.unobserve(entry.target);
+  var img=entry.target.querySelector("img");
+  if(!img.dataset.srcset)return;
+  img.srcset=img.dataset.srcset;
+  img.src=img.dataset.src;
+  img.removeAttribute("data-srcset");
+  img.removeAttribute("data-src");
+ });
+},{rootMargin:"800px 0px"}):null;
+function observePreviews(grid){
+ // The child image is clipped by the reveal effect until the card becomes visible.
+ if(previewObserver)grid.querySelectorAll(".card").forEach(function(card){previewObserver.observe(card)});
+}
+document.addEventListener("error",function(event){
+ var img=event.target;
+ if(img instanceof HTMLImageElement&&img.srcset&&img.currentSrc.includes("/previews/")){
+  img.removeAttribute("srcset");
+ }
+},true);
+function imageSource(p,sizes,defer){
+ var src=encodeURI(p.s);
+ if(!sizes)return 'src="'+src+'" loading="eager"';
+ var preview="previews/"+p.s.replace(/\.jpe?g$/,".webp").replace(/ /g,"-");
+ var set=preview+' 512w, '+src+' '+(p.sourceWidth||p.w)+'w';
+ if(previewObserver&&defer)return 'data-src="'+src+'" sizes="'+sizes+'" data-srcset="'+set+'"';
+ return 'src="'+src+'" loading="lazy" sizes="'+sizes+'" srcset="'+set+'"';
+}
+function media(p,sizes){
+ var m=KINDS[p.k];
+ return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img class="'+(p.s==="adv2.jpeg"?"adv2-fill":"")+'" '+imageSource(p,sizes,true)+' width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" decoding="async"></div>';
+}
+function card(p,n,sizes){var m=KINDS[p.k];return '<button type="button" class="card" data-i="'+p.id+'" aria-haspopup="dialog">'+media(p,sizes)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p><p class="project-desc">'+projectDescription(p)+'</p></button>'}
 var SV=[["YouTube Thumbnails","Eye-catching thumbnails that attract attention and communicate the essence of your video.","Main service"],["Social Media Design","Creative posts, covers, carousels, and promotional visuals."],["Music Cover Art","Unique cover artwork for artists and releases, including Moroccan rap."],["Brand Identity","Logo design and visual identity elements for a consistent, recognizable image."],["Advertising Design","Promotional graphics for campaigns, products, and businesses."],["Motion Graphics","Animated logos, intros, titles and short motion visuals for videos and social media."]];
 function rows(list){return list.map(function(s,i){return '<a class="row" href="#contact"><b>'+String(i+1).padStart(2,"0")+'</b><span class="d" style="font-size:clamp(24px,3vw,34px)">'+s[0]+(s[2]?'<span class="tag">'+s[2]+'</span>':'')+'</span><span>'+s[1]+'</span><span aria-hidden="true">→</span></a>'}).join("")}
-var SELECTED_PROJECTS=[3,5,10,15,16,17,21,23,24,32,33,34];
 function drawSelectedProjects(){
  var groups=[
   {name:"YouTube Thumbnails",kind:"YouTube",ids:[3,5,10]},
@@ -27,9 +106,10 @@ function drawSelectedProjects(){
   {name:"Music Cover Art",kind:"Music Covers",ids:[40,41,42]}
  ];
  document.getElementById("selected-home").innerHTML=groups.map(function(g,i){
-  var items=g.ids.map(function(n){return card(PROJ[n-1],n)}).join("");
+  var items=g.ids.map(function(n){return card(PROJ[n-1],n,selectedSizes)}).join("");
   return '<section class="selected-group"><div class="selected-group-head"><span class="selected-group-no">0'+(i+1)+'</span><h3 class="d">'+g.name+'</h3><span class="selected-group-count">'+String(g.ids.length).padStart(2,"0")+' PROJECTS</span></div><div class="grid selected-grid">'+items+'</div></section>';
  }).join("");
+ observePreviews(document.getElementById("selected-home"));
 }
 drawSelectedProjects();
 document.getElementById("svc-home").innerHTML=rows(SV.slice(0,5));
@@ -47,7 +127,7 @@ document.getElementById("proc").addEventListener("click",function(event){var but
 
 function categoryCover(k,i){
  var items=PROJ.filter(function(p){return p.k===k}),m=items.slice(0,3),count=items.length;
- var pics=m.map(function(p,j){return '<img class="cover-img '+['one','two','three'][j]+'" src="'+encodeURI(p.s)+'" alt="" loading="lazy" decoding="async">' }).join("");
+ var pics=m.map(function(p,j){return '<img class="cover-img '+['one','two','three'][j]+'" '+imageSource(p,coverSizes)+' alt="" decoding="async">' }).join("");
  var names={"YouTube":"YouTube<br>Thumbnails","Social Media":"Social Media<br>Design","Advertising":"Advertising<br>Creatives","Music Covers":"Music<br>Cover Art"};
  return '<button class="category-cover" type="button" data-category="'+k+'" aria-label="View all '+k+' designs">'+pics+'<span class="cover-copy"><span class="cover-kicker">rb1 / selected work</span><span class="cover-title">'+(names[k]||k)+'</span><span class="cover-count">'+count+' PROJECTS · EXPLORE CATEGORY</span></span><span class="cover-arrow" aria-hidden="true">↗</span></button>';
 }
@@ -90,7 +170,10 @@ function rb1PrepareCinematic(root){
   "#v-services .row .d","#v-home .selected-group-head h3"
  ].join(",");
  var nodes=root.querySelectorAll(selectors);
- if(root.id==="v-home"){var cta=document.querySelector(".cta");if(cta)nodes=Array.prototype.slice.call(nodes).concat(Array.from(cta.querySelectorAll("h2,.lead")));}
+ var cta=document.querySelector(".cta");
+ if(cta&&(root.id==="v-home"||cta.querySelector(".rb1-cine"))){
+  nodes=Array.from(nodes).concat(Array.from(cta.querySelectorAll("h2,.lead")));
+ }
  nodes.forEach(function(el){
   if(el.dataset.rb1Cinematic==="1")return;
   el.dataset.rb1Cinematic="1";
@@ -129,8 +212,11 @@ function revealVisible(){
  var root=document.getElementById("v-"+(rb1CurrentRoute||"home"));
  if(!root)return;
  rb1PrepareCinematic(root);
+ revealItems(root);
+}
+function revealItems(root){
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- var selector=".sec,.head,.selected-group-head,.card,.step,.row,.category-cover,.contact-panel,#v-contact form,.cta .w > *,footer .w > *,.chips > *,.contact-links a";
+ var selector=".sec,.head,.selected-group-head,.card:not([hidden]),.step,.row,.category-cover,.contact-panel,#v-contact form,.cta .w > *,footer .w > *,.chips > *,.contact-links a";
  var els=root.querySelectorAll(selector);
  if(reduce||!("IntersectionObserver" in window)){
   els.forEach(function(el){el.classList.remove("reveal");el.classList.add("is-visible")});
@@ -154,15 +240,51 @@ function revealVisible(){
  }
  els.forEach(function(el){if(el.classList.contains("reveal")&&!el.classList.contains("is-visible"))rb1RevealObserver.observe(el)});
 }
-var cur="All";function drawWork(){if(rb1RevealObserver)document.querySelectorAll("#g-work .reveal").forEach(function(el){rb1RevealObserver.unobserve(el)});var list=PROJ.filter(function(p){return cur=="All"||p.k==cur});document.getElementById("g-work").innerHTML=list.map(function(p,i){return card(p,i+1)}).join("");
-document.getElementById("filters").innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k==k})})).map(function(k){return '<button class="pill'+(k==cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k==cur)+'">'+k+'</button>'}).join("")}
-var workInitialized=false;
-function ensureWork(){if(workInitialized)return;workInitialized=true;drawWork();drawCovers();}
-document.getElementById("category-covers").addEventListener("click",function(e){var b=e.target.closest("[data-category]");if(!b)return;cur=b.dataset.category;drawWork();revealVisible();document.getElementById("filters").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
-document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;drawWork();revealVisible()}});
+var cur="All";
+var workGrid=document.getElementById("g-work");
+var filters=document.getElementById("filters");
+function ensureWork(){
+ if(workGrid.childElementCount)return;
+ workGrid.innerHTML=PROJ.map(function(p,i){return card(p,i+1,workSizes)}).join("");
+ observePreviews(workGrid);
+ filters.innerHTML=["All"].concat(KEYS.filter(function(k){return PROJ.some(function(p){return p.k===k})})).map(function(k){
+  return '<button class="pill'+(k===cur?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k===cur)+'">'+k+'</button>';
+ }).join("");
+ drawCovers();
+}
+function filterWork(kind){
+ if(cur===kind)return;
+ cur=kind;
+ var n=0;
+ Array.from(workGrid.children).forEach(function(el){
+  var show=kind==="All"||PROJ[el.dataset.i].k===kind;
+  if(!show&&rb1RevealObserver)rb1RevealObserver.unobserve(el);
+  el.hidden=!show;
+  if(!show)return;
+  var label=el.querySelector(".cap b"),number=String(++n).padStart(2,"0");
+  if(label.textContent!==number)label.textContent=number;
+  el.classList.remove("is-visible");
+ });
+ Array.from(filters.children).forEach(function(button){
+  var selected=button.dataset.f===kind;
+  button.classList.toggle("on",selected);
+  button.setAttribute("aria-pressed",selected);
+ });
+ revealItems(workGrid);
+}
+document.getElementById("category-covers").addEventListener("click",function(e){
+ var b=e.target.closest("[data-category]");
+ if(!b)return;
+ filterWork(b.dataset.category);
+ filters.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+});
+filters.addEventListener("click",function(e){
+ var b=e.target.closest("[data-f]");
+ if(b)filterWork(b.dataset.f);
+});
 var dlg=document.getElementById("dlg");
 document.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;e.preventDefault();var p=PROJ[c.dataset.i];if(!p)return;var m=KINDS[p.k],clickX=e.clientX,clickY=e.clientY;
-document.getElementById("da").innerHTML=media(p).replace('loading="lazy"','loading="eager"');document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=projectDescription(p);
+document.getElementById("da").innerHTML=media(p);document.getElementById("dt").textContent=m[0];document.getElementById("dm").textContent="rb1 · Photoshop, Illustrator";document.getElementById("dd").textContent=projectDescription(p);
 if(!dlg.open)dlg.showModal();
 dlg.style.visibility="hidden";dlg.style.left="16px";dlg.style.top="16px";
 requestAnimationFrame(function(){
@@ -194,17 +316,71 @@ else{if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){s.t
 var menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.onclick=function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
 var V=["home","work","services","about","contact"],rb1CurrentRoute=null;
-var rb1TransitionLayer=document.getElementById("rb1-page-transition");
+var revealFrame=0;
 function route(){var h=(location.hash||"#home").slice(1);if(V.indexOf(h)<0)h="home";
  if(rb1RevealObserver)rb1RevealObserver.disconnect();if(rb1CinematicObserver)rb1CinematicObserver.disconnect();
- rb1CurrentRoute=h;if(h==="work")ensureWork();
+ rb1CurrentRoute=h;document.body.dataset.ambientSection=h;
+ if(h==="work")ensureWork();
  V.forEach(function(v){document.getElementById("v-"+v).classList.toggle("show",v==h)});
- nav.classList.remove("open");menu.setAttribute("aria-expanded","false");window.scrollTo(0,0);
+ nav.classList.remove("open");menu.setAttribute("aria-expanded","false");window.scrollTo({top:0,left:0,behavior:"instant"});
  nav.querySelectorAll("a").forEach(function(a){if(a.hash==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- requestAnimationFrame(revealVisible);
+ cancelAnimationFrame(revealFrame);
+ revealFrame=requestAnimationFrame(revealVisible);
  document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
 addEventListener("hashchange",route);route();
 
+
+/* RB1 signature Neon Orb — magnetic, stateful and desktop-only */
+(function(){
+  var media=window.matchMedia("(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce)");
+  if(media.matches)return;
+  var root=document.createElement("div");
+  root.id="rb1-neon-cursor";
+  root.setAttribute("aria-hidden","true");
+  root.innerHTML='<span class="cursor-aura"></span><span class="cursor-trail"></span><span class="cursor-orb"></span><span class="cursor-label">VIEW</span><span class="cursor-ripple"></span>';
+  document.body.appendChild(root);
+  var ripple=root.querySelector(".cursor-ripple");
+  var x=-100,y=-100,tx=x,ty=y,frame=0,dirty=false,hovered=null,project=false;
+  function tick(){
+    if(dirty&&project){
+      var r=hovered.getBoundingClientRect();
+      tx+=(r.left+r.width/2-tx)*.025;
+      ty+=(r.top+r.height/2-ty)*.025;
+    }
+    dirty=false;
+    x+=(tx-x)*.68;y+=(ty-y)*.68;
+    root.style.transform="translate3d("+x+"px,"+y+"px,0)";
+    if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)frame=requestAnimationFrame(tick);
+    else frame=0;
+  }
+  function move(e){
+    tx=e.clientX;ty=e.clientY;dirty=true;
+    if(!root.classList.contains("is-visible"))root.classList.add("is-visible");
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
+  function setState(target){
+    if(target===hovered)return;
+    hovered=target;
+    project=!!(target&&target.closest(".card,.category-cover,[data-i]"));
+    root.classList.toggle("is-project",project);
+    root.classList.toggle("is-image",!!(target&&target.closest("img")));
+    root.classList.toggle("is-link",!!(target&&target.closest("a,button,[role='button'],input,textarea,select")));
+  }
+  function hide(){
+    cancelAnimationFrame(frame);frame=0;
+    root.classList.remove("is-visible");
+    setState(null);
+  }
+  document.addEventListener("pointermove",move,{passive:true});
+  document.addEventListener("pointerover",function(e){
+    setState(e.target.closest("a,button,[role='button'],input,textarea,select,.card,.category-cover,[data-i],img"));
+  },{passive:true});
+  document.addEventListener("pointerdown",function(){ripple.classList.add("is-rippling")},{passive:true});
+  document.addEventListener("pointerup",function(){ripple.classList.remove("is-rippling")},{passive:true});
+  document.addEventListener("pointerleave",hide);
+  window.addEventListener("blur",hide);
+  window.addEventListener("pagehide",hide);
+})();
 
 /* RB1 3D tilt — delegated so every dynamically rendered project card is covered */
 (function(){
@@ -212,41 +388,30 @@ addEventListener("hashchange",route);route();
   if(media.matches)return;
   var active=null,px=0,py=0,rx=0,ry=0,frame=0;
   function cardFrom(node){return node&&node.closest?node.closest("#v-work .card, #v-home .selected-grid .card"):null;}
-  function enter(card,e){
-    if(!e||e.pointerType!=="mouse")return;
-    if(active&&active!==card)reset();
-    active=card;
-    var r=card.getBoundingClientRect();
-    if(!r.width||!r.height)return;
-    px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
-    py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
-    /* Place the spotlight at the real entry point to avoid a center flash. */
-    card.style.setProperty("--rb1-spot-x",(e.clientX-r.left)+"px");
-    card.style.setProperty("--rb1-spot-y",(e.clientY-r.top)+"px");
-    card.classList.add("rb1-tilt-active");
-    card.style.setProperty("--rb1-spot-alpha",".92");
-    if(!frame)frame=requestAnimationFrame(tick);
-  }
+  var pointerX=0,pointerY=0,dirty=false;
   function move(e){
-    if(!e||e.pointerType!=="mouse")return;
-    var card=cardFrom(e.target);
-    if(!card||card!==active)return;
-    var r=card.getBoundingClientRect();
-    if(!r.width||!r.height)return;
-    px=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
-    py=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
-    card.style.setProperty("--rb1-spot-x",(e.clientX-r.left)+"px");
-    card.style.setProperty("--rb1-spot-y",(e.clientY-r.top)+"px");
+    if(!active||e.pointerType!=="mouse")return;
+    pointerX=e.clientX;pointerY=e.clientY;dirty=true;
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function tick(){
-    if(!active){frame=0;return;}
+    if(dirty){
+      var r=active.getBoundingClientRect();
+      if(!r.width||!r.height){reset();return;}
+      var x=pointerX-r.left,y=pointerY-r.top;
+      px=Math.max(-1,Math.min(1,2*x/r.width-1));
+      py=Math.max(-1,Math.min(1,2*y/r.height-1));
+      active.style.setProperty("--rb1-spot-x",x+"px");
+      active.style.setProperty("--rb1-spot-y",y+"px");
+      active.style.setProperty("--rb1-depth-x",(px*-3.2).toFixed(2)+"px");
+      active.style.setProperty("--rb1-depth-y",(py*-3.2).toFixed(2)+"px");
+      active.classList.add("rb1-tilt-active");
+      dirty=false;
+    }
     var tx=-py*5.2,ty=px*6.2;
     rx+=(tx-rx)*.16;ry+=(ty-ry)*.16;
     active.style.setProperty("--rb1-rotate-x",rx.toFixed(3)+"deg");
     active.style.setProperty("--rb1-rotate-y",ry.toFixed(3)+"deg");
-    active.style.setProperty("--rb1-depth-x",(px*-3.2).toFixed(2)+"px");
-    active.style.setProperty("--rb1-depth-y",(py*-3.2).toFixed(2)+"px");
     if(Math.abs(tx-rx)>.025||Math.abs(ty-ry)>.025){frame=requestAnimationFrame(tick);}
     else frame=0;
   }
@@ -258,14 +423,16 @@ addEventListener("hashchange",route);route();
     old.style.setProperty("--rb1-rotate-y","0deg");
     old.style.setProperty("--rb1-depth-x","0px");
     old.style.setProperty("--rb1-depth-y","0px");
-    old.style.setProperty("--rb1-spot-alpha","0");
+    dirty=false;
     if(frame){cancelAnimationFrame(frame);frame=0;}
   }
   document.addEventListener("pointerover",function(e){
     var card=cardFrom(e.target);
-    if(card&&card!==active)enter(card,e);
+    if(card&&card!==active&&e.pointerType==="mouse"){
+      reset();active=card;move(e);
+    }
   },{passive:true});
-  var pendingMove=null,moveFrame=0;document.addEventListener("pointermove",function(e){pendingMove=e;if(!moveFrame)moveFrame=requestAnimationFrame(function(){moveFrame=0;if(pendingMove)move(pendingMove)})},{passive:true});
+  document.addEventListener("pointermove",move,{passive:true});
   document.addEventListener("pointerout",function(e){
     var card=cardFrom(e.target);
     if(card&&(!e.relatedTarget||!card.contains(e.relatedTarget)))reset();
@@ -273,52 +440,6 @@ addEventListener("hashchange",route);route();
   window.addEventListener("blur",reset);
   window.addEventListener("pagehide",reset);
 })();
-
-/* RB1 signature Neon Orb — magnetic, stateful and desktop-only */
-(function(){
-  var media=window.matchMedia("(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce)");
-  if(media.matches)return;
-  var root=document.createElement("div");
-  root.id="rb1-neon-cursor";
-  root.setAttribute("aria-hidden","true");
-  root.innerHTML='<span class="cursor-aura"></span><span class="cursor-trail"></span><span class="cursor-orb"></span><span class="cursor-label">VIEW</span><span class="cursor-ripple"></span>';
-  document.body.appendChild(root);
-  var aura=root.querySelector(".cursor-aura"),trail=root.querySelector(".cursor-trail"),orb=root.querySelector(".cursor-orb"),label=root.querySelector(".cursor-label"),ripple=root.querySelector(".cursor-ripple");
-  var x=-100,y=-100,tx=x,ty=y,frame=0,visible=false,hovered=null,project=false;
-  var cleanups=[];
-  function listen(target,event,fn,opts){target.addEventListener(event,fn,opts);cleanups.push(function(){target.removeEventListener(event,fn,opts);});}
-  function tick(){
-    x+=(tx-x)*.68;y+=(ty-y)*.68;
-    var pos="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
-    orb.style.transform=pos;
-    aura.style.transform=pos;
-    trail.style.transform=pos;
-    label.style.transform="translate3d("+(x+25)+"px,"+(y+25)+"px,0) translate(-50%,-50%) "+(project?"scale(1)":"scale(.72)");
-    ripple.style.transform=pos;
-    if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5){frame=requestAnimationFrame(tick);}else{frame=0;}
-  }
-  function start(){if(!frame)frame=requestAnimationFrame(tick);}
-  function move(e){var px=e.clientX,py=e.clientY;if(project&&hovered){var r=hovered.getBoundingClientRect();px+=(r.left+r.width/2-px)*.025;py+=(r.top+r.height/2-py)*.025;}tx=px;ty=py;if(!visible){visible=true;root.classList.add("is-visible");}start();}
-  function setState(target){
-    hovered=target;
-    project=!!(target&&target.closest(".card,.category-cover,[data-i]"));
-    root.classList.toggle("is-project",project);
-    root.classList.toggle("is-image",!!(target&&target.closest("img")));
-    root.classList.toggle("is-link",!!(target&&target.closest("a,button,[role='button'],input,textarea,select")));
-    label.textContent=project?"VIEW":"";
-  }
-  listen(document,"pointermove",move,{passive:true});
-  listen(document,"pointerover",function(e){var t=e.target&&e.target.closest?e.target.closest("a,button,[role='button'],input,textarea,select,.card,.category-cover,[data-i],img"):null;setState(t);},{passive:true});
-  listen(document,"pointerout",function(e){if(!e.relatedTarget){setState(null);return;}var t=e.relatedTarget.closest?e.relatedTarget.closest("a,button,[role='button'],input,textarea,select,.card,.category-cover,[data-i],img"):null;setState(t);},{passive:true});
-  listen(document,"pointerdown",function(){ripple.classList.remove("is-rippling");void ripple.offsetWidth;ripple.classList.add("is-rippling");},{passive:true});
-  listen(document,"pointerup",function(){ripple.classList.remove("is-rippling");},{passive:true});
-  listen(document,"pointerleave",function(){visible=false;root.classList.remove("is-visible");setState(null);});
-  listen(document,"pointerenter",function(){visible=true;root.classList.add("is-visible");});
-  listen(window,"blur",function(){visible=false;root.classList.remove("is-visible");setState(null);});
-  listen(window,"pagehide",function(){if(frame)cancelAnimationFrame(frame);cleanups.forEach(function(fn){fn();});root.remove();});
-})();
-
-
 
 /* RB1 universal 3D neon response for interface, icons and controls */
 (function(){
@@ -376,14 +497,6 @@ addEventListener("hashchange",route);route();
   if(!layer)return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine=window.matchMedia("(hover:hover) and (pointer:fine) and (min-width:901px)").matches;
-  var sections=["home","work","about","services","contact"].map(function(name){return document.getElementById("v-"+name)}).filter(Boolean);
-  if("IntersectionObserver" in window){
-    var observer=new IntersectionObserver(function(entries){
-      var visible=entries.filter(function(entry){return entry.isIntersecting}).sort(function(a,b){return b.intersectionRatio-a.intersectionRatio})[0];
-      if(visible)document.body.setAttribute("data-ambient-section",visible.target.id.replace("v-",""));
-    },{threshold:[.12,.28,.48,.68],rootMargin:"-12% 0px -18% 0px"});
-    sections.forEach(function(section){observer.observe(section)});
-  }
   if(!fine||reduced)return;
   var aurora=layer.querySelector(".ambient-aurora");
   var mouse=layer.querySelector(".ambient-mouse");
@@ -408,4 +521,4 @@ addEventListener("hashchange",route);route();
 })();
 
 /* Pause decorative motion only when it cannot be seen. */
-(function(){function visibility(){document.documentElement.classList.toggle("rb1-background",document.hidden)}document.addEventListener("visibilitychange",visibility);visibility();if(!("IntersectionObserver" in window))return;var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.target.classList.toggle("rb1-offscreen",!entry.isIntersecting)})},{rootMargin:"80px"});document.querySelectorAll(".hero-centerpiece,.home-portrait,.rb1-marquee").forEach(function(el){observer.observe(el)})})();
+(function(){function visibility(){document.documentElement.classList.toggle("rb1-background",document.hidden)}document.addEventListener("visibilitychange",visibility);visibility();if(!("IntersectionObserver" in window))return;var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.target.classList.toggle("rb1-offscreen",!entry.isIntersecting)})},{rootMargin:"80px"});document.querySelectorAll(".hero-centerpiece,.home-portrait,.rb1-marquee,#proc").forEach(function(el){observer.observe(el)})})();
