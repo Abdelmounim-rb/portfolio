@@ -1,0 +1,88 @@
+/* First visit only. Content remains interactive during the reveal. */
+.intro-mark{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .opening .intro-mark{display:grid;position:fixed;inset:0;pointer-events:none;place-items:center;z-index:99999;background:radial-gradient(ellipse at center,#281536,#080809 56%);animation:lift-intro .8s cubic-bezier(.72,0,.24,1) forwards}
+ .intro-mark img{width:clamp(108px,15vw,200px);height:auto;animation:trace-logo .49s ease-out both}
+ .opening #v-home .studio h1 span{animation-delay:.57s}
+ .opening #v-home .studio h1 span:nth-child(2){animation-delay:.66s}
+ .opening #v-home .studio h1 span:last-child{animation-delay:.75s}
+ @keyframes trace-logo{from{opacity:0;clip-path:inset(0 100% 0 0);transform:scale(.9)}to{opacity:1;clip-path:inset(0)}}
+ @keyframes lift-intro{0%,52%{transform:translateY(0)}100%{transform:translateY(-102%);visibility:hidden}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-width:761px){
+ .studio .sculpt{transform:translate3d(var(--shift-x,0),var(--shift-y,0),0);transition:transform .35s ease-out}
+ .studio .w:after{content:"";position:absolute;top:0;left:0;width:320px;height:320px;background:radial-gradient(closest-side,#a370ff2e,transparent);transform:translate3d(var(--light-x,0),var(--light-y,0),0);pointer-events:none;opacity:var(--glow,0);transition:opacity .35s}
+ .studio .w{position:relative}
+}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,30px);margin-top:clamp(36px,5vw,74px)}
+.highlights article{min-width:0}
+.feature-title,#reel-player>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.feature-title{margin-bottom:17px}
+.feature-title h2.d{font-size:clamp(24px,2.8vw,42px);letter-spacing:-.055em}
+.feature-title span,#reel-player span,#compare-hint{color:#c5b6df;font:500 clamp(9px,1vw,12px)/1.4 'DM Mono',monospace;letter-spacing:.06em}
+#compare-hint{margin:10px 0 0;letter-spacing:0;color:#bcb7c6}
+.reel-cover,.compare{position:relative;display:block;width:100%;height:0;padding:56.25% 0 0;overflow:hidden;background:#17141e;border:0;border-radius:18px;box-shadow:0 0 0 1px #ffffff20}
+.reel-cover{cursor:pointer;color:white}
+.contact-sheet{position:absolute;top:-14%;left:-10%;height:128%;width:120%;display:grid;gap:1%;grid-template-columns:repeat(3,minmax(0,1fr));transform:rotate(-10deg);transition:transform .55s ease}
+.contact-sheet img{height:100%;min-height:0;width:100%;object-fit:cover}
+.reel-cover:after{position:absolute;content:"";inset:0;top:0;left:0;width:100%;height:100%;background:linear-gradient(15deg,#090417bf,#08061020)}
+.play-reel{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:#fbfafc;color:#110f14;border-radius:60px;padding:.76em 1.25em;display:flex;align-items:center;white-space:nowrap;font:700 clamp(15px,1.5vw,21px)/1 'Bricolage Grotesque',Arial,sans-serif}
+.play-reel svg{margin-right:8px;width:1em;height:1em;color:var(--red)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.reel-cover:hover .contact-sheet{transform:rotate(-5deg) scale(1.05)}}
+#reel-player{margin:auto;inset:0;top:0;left:0;width:min(94vw,1060px);max-width:94vw;max-height:96vh;border-radius:14px;background:#0b0a0e;border:1px solid #ffffff35}
+#reel-player::backdrop{background:#000e}
+#reel-player>div{padding:6px 14px}
+#stop-reel{font:inherit;cursor:pointer;color:#fff;background:none;border:0;min-height:44px}
+#reel-player video{display:block;width:100%;height:auto;max-height:calc(94vh - 60px);background:#000}
+#reel-player p{padding:0 16px}
+#reel-player a{text-decoration:underline}
+.compare{--split:17%;container-type:inline-size;isolation:isolate;user-select:none}
+.compare .source-photo,.finished,#compare-range{position:absolute;left:0;top:0;width:100%;height:100%}
+.compare .source-photo{background:#300305 url("WhatsApp%20Image%202026-12-02%20at%2000.27.44.jpeg") -8% 37% / 68% auto no-repeat;background-color:#390407}
+.finished{clip-path:inset(0 0 0 var(--split));background:#090716}
+.finished .source-photo{filter:contrast(1.16) saturate(1.4)}
+.finished:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(100deg,#8b5cf644 22%,#690eff42 44%,#190e35 56%,#0a0816 100%)}
+.thumb-type{position:absolute;z-index:1;top:19%;right:6%;width:46%;transform:rotate(-6deg);font:900 3.6vw/.87 'Bricolage Grotesque',Arial,sans-serif;font-size:8.2cqw;letter-spacing:-.065em;text-align:center;color:white;text-shadow:0 .045em .05em #000}
+.thumb-type b,.thumb-type em{display:block}
+.thumb-type b:nth-child(2){font-size:1.42em}
+.thumb-type em{background:#f32032;font-size:.82em;line-height:1.35;margin-top:.1em}
+.before-tag,.after-tag{position:absolute;bottom:6%;font-size:11px;padding:3px 9px;border-radius:5px;background:#09090bda}
+.before-tag{left:4%}.after-tag{right:4%}
+.divider{position:absolute;left:var(--split);height:100%;top:0;width:2px;background:white;transform:translateX(-50%)}
+.divider span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;display:grid;place-items:center;background:white;color:black;border-radius:50%;font:700 20px/1 Arial;box-shadow:0 1px 12px #0006;white-space:nowrap}
+#compare-range{cursor:ew-resize;opacity:0;min-height:0;padding:0;margin:0;border:0;transform:none;touch-action:pan-y}
+.compare:focus-within,.reel-cover:focus-visible{outline:2px solid #b090ff;outline-offset:4px}
+@media(max-width:760px){.highlights{grid-template-columns:1fr;gap:32px}.feature-title{margin-bottom:12px}.thumb-type{font-size:7vw;font-size:8.2cqw}}
+/* Editorial grid. Preserve the aspect ratio of each design. */
+#selected-home .selected-grid{display:grid;gap:clamp(10px,1.35vw,20px);grid-template-columns:2fr 1fr;align-items:stretch}
+#selected-home .selected-grid .card{min-width:0;position:relative;align-self:stretch;will-change:auto}
+#selected-home .selected-grid .card:first-child{grid-row:1/3;grid-column:1}
+#selected-home .selected-group:nth-child(even) .selected-grid{grid-template-columns:1fr 2fr}
+#selected-home .selected-group:nth-child(even) .card:first-child{grid-column:2}
+#selected-home .card .art{border:0;background:#100f12;box-shadow:0 0 0 1px #ffffff18;border-radius:14px;overflow:hidden}
+#selected-home .card .art img{position:relative;display:block;width:100%;height:auto}
+#selected-home .card .cap,#selected-home .card .project-desc{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#selected-home .selected-group:nth-child(2) .selected-grid{grid-template-columns:repeat(3,1fr)}
+#selected-home .selected-group:nth-child(2) .card:first-child{grid-area:auto}
+#selected-home .card:focus-visible{outline:2px solid #b090ff;outline-offset:5px}
+@media(max-width:760px){
+ #selected-home .selected-group .selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #selected-home .selected-group .selected-grid .card:first-child{grid-column:1/-1;grid-row:1}
+ #selected-home .selected-group:nth-child(2) .selected-grid .card:first-child{grid-area:auto}
+ #selected-home .selected-grid .card .art{border-radius:10px;clip-path:none}
+ #selected-home .selected-group-head{grid-template-columns:22px 1fr;gap:6px}
+ #selected-home .selected-group-head h3{font-size:clamp(21px,5.8vw,30px)}
+ #selected-home .selected-group-count{display:none}
+}
+@media(min-width:761px){
+ #selected-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3vw,42px)}
+ #selected-home .selected-group:nth-child(-n+2){grid-column:1/-1}
+ #selected-home .selected-group:nth-child(n+3) .selected-grid{grid-template-columns:1fr 1fr}
+ #selected-home .selected-group:nth-child(n+3) .card:first-child{grid-column:1/-1;grid-row:1}
+ #selected-home .selected-group:nth-child(n+3) .selected-group-head{grid-template-columns:24px 1fr}
+ #selected-home .selected-group:nth-child(n+3) .selected-group-count{display:none}
+ #selected-home .selected-group:nth-child(n+3) h3{font-size:clamp(23px,2.4vw,36px)}
+}
+@supports not (aspect-ratio:1/1){
+ @media(min-width:761px){.studio .sculpt{height:min(55vw,730px)}}
+}

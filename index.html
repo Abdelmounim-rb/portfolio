@@ -71,7 +71,18 @@ body header .pill.red:hover,.studio .pill.red:hover{background:white;color:black
  .indexline span:nth-of-type(2),.indexline b:first-of-type{display:none}
  #v-home .head{flex-wrap:wrap;gap:18px}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="/studio.css">
+</head><body>
+<script>
+try {
+  if ((!location.hash || location.hash === '#home') && !sessionStorage.getItem('rb1-intro') && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.body.classList.add('opening');
+    sessionStorage.setItem('rb1-intro','1');
+    setTimeout(function(){document.body.classList.remove('opening')},940);
+  }
+} catch(e) {}
+</script>
+<div class="intro-mark" aria-hidden="true"><img width="520" height="196" alt="" src="/rb1-display-logo.png"></div>
 <div id="rb1-ambient" aria-hidden="true"><div class="ambient-base"></div><div class="ambient-aurora"></div><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-orb orb-c"></div><div class="ambient-mouse"></div></div>
 <header><div class="w"><a href="#home" aria-label="rb1 home"><img src="/rb1-display-logo.png" alt="rb1"></a>
 <button class="pill" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -89,6 +100,30 @@ body header .pill.red:hover,.studio .pill.red:hover{background:white;color:black
 <img src="WhatsApp%20Image%202026-12-02%20at%2000.27.44.jpeg" alt="Portrait of the designer behind rb1" fetchpriority="high" width="1024" height="1280">
 </div></div></div>
 <div class="w"><div class="indexline" aria-hidden="true"><span>YouTube thumbnails</span><b>✳</b><span>Cover art</span><b>✳</b><span>Brand identity</span><b>✳</b><span>Advertising</span></div></div>
+<section class="w highlights" aria-label="Studio features">
+ <article>
+  <div class="feature-title"><h2 class="d">Showreel</h2><span>00:19 &nbsp; / &nbsp; SILENT</span></div>
+  <button class="reel-cover" id="start-reel" type="button" aria-label="Play the 19-second RB1 showreel" aria-haspopup="dialog">
+   <span class="contact-sheet" aria-hidden="true">
+    <img loading="lazy" decoding="async" src="/shots/28.webp" alt="">
+    <img loading="lazy" decoding="async" src="/shots/41.webp" alt="">
+    <img loading="lazy" decoding="async" src="/shots/15.webp" alt="">
+   </span>
+   <span class="play-reel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 3l16 9-16 9z"/></svg> Play reel</span>
+  </button>
+ </article>
+ <article>
+  <div class="feature-title"><h2 class="d">Before &amp; after</h2><span>DRAG TO REVEAL</span></div>
+  <div class="compare">
+   <div class="source-photo"></div>
+   <div class="finished"><div class="source-photo"></div><div class="thumb-type" aria-hidden="true"><b>HOW I</b><b>DESIGN</b><em>THUMBNAILS</em></div></div>
+   <span class="before-tag">Before</span><span class="after-tag">After</span>
+   <div class="divider"><span aria-hidden="true">‹ ›</span></div>
+   <input id="compare-range" type="range" min="0" max="100" value="17" aria-label="Reveal original portrait on the left" aria-describedby="compare-hint">
+  </div>
+  <p id="compare-hint">RB1 concept · Portrait to YouTube thumbnail</p>
+ </article>
+</section>
 <div class="w"><div class="sec"><div class="head"><h2 class="d">Selected <em>work</em></h2><a class="pill" href="#work">All projects →</a></div><div id="selected-home" class="selected-home" aria-label="Selected projects"></div></div>
 <div class="sec"><h2 class="d" style="margin-bottom:36px">What I make</h2><div id="svc-home" style="border-bottom:2px solid var(--fg)"></div></div>
 <div class="sec"><h2 class="d" style="font-size:44px;margin-bottom:20px">Made for</h2><div class="chips" id="aud"></div></div></div>
@@ -127,4 +162,10 @@ body header .pill.red:hover,.studio .pill.red:hover{background:white;color:black
 <dialog id="dlg" tabindex="-1" aria-labelledby="dt"><div class="dl"><div id="da"></div><h2 class="d" id="dt" style="font-size:36px;margin:20px 0 8px"></h2><p id="dm" style="color:var(--mut);margin:0 0 16px"></p><p id="dd"></p>
 <div class="chips" style="margin-top:20px"><button class="pill red" id="dgo">Start a project like this</button><button class="pill" id="dx">Close</button></div></div></dialog>
 
+<dialog id="reel-player" aria-label="RB1 showreel">
+ <div><span>RB1 / SHOWREEL</span><button type="button" id="stop-reel">Close ×</button></div>
+ <video controls playsinline muted preload="none" width="1280" height="720" aria-label="Portfolio montage of thumbnails, social designs, advertising and cover art"></video>
+ <p hidden>Playback unavailable. <a href="/rb1-reel.mp4">Open the video</a></p>
+</dialog>
+<script defer src="/studio.js"></script>
 <script src="/site.js" defer></script></body></html>

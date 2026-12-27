@@ -14,8 +14,8 @@ function art(i,ratio){var v=i%5,a=[
 '<div style="width:56%;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:'+K+';left:8%;bottom:0"></div><div style="width:28%;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);right:10%;top:15%"></div>',
 '<div style="width:38%;aspect-ratio:1;border:26px solid #fff;border-radius:50%;left:8%;top:10%"></div><div style="width:30%;aspect-ratio:1;background:'+K+';right:10%;bottom:10%;transform:rotate(14deg)"></div>'][v];
 return '<div class="art" style="aspect-ratio:'+ratio+';background:'+[K,"#fff",K,R,R][v]+'">'+a+'</div>'}
-function media(p){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img class="'+(p.s==="adv2.jpeg"?"adv2-fill":"")+'" src="'+encodeURI(p.s)+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
-function card(p,n){var m=KINDS[p.k];return '<button type="button" class="card" data-i="'+p.id+'" aria-haspopup="dialog">'+media(p)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p><p class="project-desc">'+projectDescription(p)+'</p></button>'}
+function media(p,preview){var m=KINDS[p.k];return '<div class="art" style="aspect-ratio:'+p.w+'/'+p.h+'"><img class="'+(p.s==="adv2.jpeg"?"adv2-fill":"")+'" src="'+(preview||encodeURI(p.s))+'" width="'+p.w+'" height="'+p.h+'" alt="'+m[0]+' design by rb1" loading="lazy" decoding="async"></div>'}
+function card(p,n,preview){var m=KINDS[p.k];return '<button type="button" class="card" data-i="'+p.id+'" aria-haspopup="dialog">'+media(p,preview)+'<p class="cap"><b>'+String(n).padStart(2,"0")+'</b> — '+m[0]+'</p><p class="project-desc">'+projectDescription(p)+'</p></button>'}
 var SV=[["YouTube Thumbnails","Eye-catching thumbnails that attract attention and communicate the essence of your video.","Main service"],["Social Media Design","Creative posts, covers, carousels, and promotional visuals."],["Music Cover Art","Unique cover artwork for artists and releases, including Moroccan rap."],["Brand Identity","Logo design and visual identity elements for a consistent, recognizable image."],["Advertising Design","Promotional graphics for campaigns, products, and businesses."],["Motion Graphics","Animated logos, intros, titles and short motion visuals for videos and social media."]];
 function rows(list){return list.map(function(s,i){return '<a class="row" href="#contact"><b>'+String(i+1).padStart(2,"0")+'</b><span class="d" style="font-size:clamp(24px,3vw,34px)">'+s[0]+(s[2]?'<span class="tag">'+s[2]+'</span>':'')+'</span><span>'+s[1]+'</span><span aria-hidden="true">→</span></a>'}).join("")}
 var SELECTED_PROJECTS=[3,5,10,15,16,17,21,23,24,32,33,34];
@@ -27,7 +27,7 @@ function drawSelectedProjects(){
   {name:"Music Cover Art",kind:"Music Covers",ids:[40,41,42]}
  ];
  document.getElementById("selected-home").innerHTML=groups.map(function(g,i){
-  var items=g.ids.map(function(n){return card(PROJ[n-1],n)}).join("");
+  var items=g.ids.map(function(n){return card(PROJ[n-1],n,"/shots/"+n+".webp")}).join("");
   return '<section class="selected-group"><div class="selected-group-head"><span class="selected-group-no">0'+(i+1)+'</span><h3 class="d">'+g.name+'</h3><span class="selected-group-count">'+String(g.ids.length).padStart(2,"0")+' PROJECTS</span></div><div class="grid selected-grid">'+items+'</div></section>';
  }).join("");
 }
