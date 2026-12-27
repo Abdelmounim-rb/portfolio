@@ -20,7 +20,7 @@
     if (!dialog.showModal) { location.href = '/rb1-reel.mp4'; return; }
     dialog.showModal();
     error.hidden = true;
-    if (!video.hasAttribute('src')) video.src = '/rb1-reel.mp4';
+    if (!video.hasAttribute('src')) video.src = !video.canPlayType('video/mp4; codecs="avc1.64001F"') && video.canPlayType('video/webm; codecs="vp9"') ? '/rb1-reel.webm' : '/rb1-reel.mp4';
     video.play().catch(() => { if (dialog.open && video.error) error.hidden = false; });
   });
   video.addEventListener('error', () => { error.hidden = false; });
