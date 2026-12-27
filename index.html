@@ -45,17 +45,17 @@ body header .pill.red:hover,.studio .pill.red:hover{background:white;color:black
 }
 @media(max-width:760px){
  body header .w{padding-block:10px}
- .studio .w{display:flex;flex-direction:column;min-height:0}
- .studio-copy{width:100%;text-align:center;padding:32px 0 0}
- .studio small,.studio-links{justify-content:center}
- .studio small{font-size:10px}
- #v-home .studio h1{font-size:min(11.3vw,72px);margin:18px 0}
- .studio h1 span:first-child,.studio h1 span:nth-child(2){display:inline-block}
- .studio h1 span:first-child{margin-right:.19em}
- .studio p{margin:0 auto 20px;max-width:330px}
- .studio-links{gap:16px}
+ .studio .w{position:relative;display:block;isolation:isolate;min-height:0;padding-inline:5vw}
+ .studio-copy{padding:6vw 0 32px;text-align:left}
+ .studio small{font-size:clamp(9px,2.45vw,12px);gap:8px;text-shadow:0 1px 5px #09090b}
+ #v-home .studio h1{font-size:10.15vw;line-height:.98;letter-spacing:-.065em;margin:24vw 0 0;min-height:56vw;text-shadow:0 2px 14px #09090b80}
+ .studio p{margin:0 0 22px;max-width:31em;font-size:clamp(16px,3.6vw,19px)}
+ .studio-links{gap:clamp(14px,5vw,26px)}
  .studio-links .pill.red{font-size:15px;padding:13px 16px}
- .sculpt{width:min(100%,430px);margin:0 auto -3%}
+ .sculpt{position:absolute;top:0;right:-15vw;width:84vw;height:105vw;margin:0;pointer-events:none;z-index:0}
+ .sculpt>img:first-child{inset:0;object-position:center;mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 66%,transparent 91%)}
+ .sculpt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090b 0%,#09090bd9 14%,transparent 38%),linear-gradient(transparent 68%,#09090b 90%);pointer-events:none}
+ .studio{background:radial-gradient(ellipse at 87% 32%,#65070f,transparent 46%),#09090b}
  .indexline{font-size:9px;letter-spacing:.06em}
  .indexline span:nth-of-type(2),.indexline b:first-of-type{display:none}
  #v-home .head{flex-wrap:wrap;gap:18px}
