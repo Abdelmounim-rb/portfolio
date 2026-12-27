@@ -63,9 +63,9 @@ function rb1WrapWords(node){
   var value=node.nodeValue;
   if(!value||!value.trim())return;
   var frag=document.createDocumentFragment();
-  value.split(/(\\s+)/).forEach(function(part){
+  value.split(/(\s+)/).forEach(function(part){
    if(!part)return;
-   if(/^\\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+   if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
    var mask=document.createElement("span"),word=document.createElement("span");
    mask.className="rb1-word-mask";word.className="rb1-word";
    word.textContent=part;mask.appendChild(word);frag.appendChild(mask);
@@ -202,7 +202,7 @@ function route(){var h=(location.hash||"#home").slice(1);if(V.indexOf(h)<0)h="ho
  nav.classList.remove("open");menu.setAttribute("aria-expanded","false");window.scrollTo(0,0);
  nav.querySelectorAll("a").forEach(function(a){if(a.hash==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  requestAnimationFrame(revealVisible);
- document.title=(h=="home"?"rb1 — Graphic Design Portfolio":h[0].toUpperCase()+h.slice(1)+" — rb1")}
+ document.title=(h=="home"?"rb1 website":h[0].toUpperCase()+h.slice(1)+" — rb1 website")}
 addEventListener("hashchange",route);route();
 
 
