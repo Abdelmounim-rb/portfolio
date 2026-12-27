@@ -13,5 +13,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-eta-liard-cr9nw78hju.vercel.app"
+        }
+      ],
+      "destination": "https://rb1-website.vercel.app/:path*",
+      "permanent": true
+    }
   ]
 }
