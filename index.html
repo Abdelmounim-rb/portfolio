@@ -73,16 +73,6 @@ body header .pill.red:hover,.studio .pill.red:hover{background:white;color:black
 }
 </style><link rel="stylesheet" href="/studio.css">
 </head><body>
-<script>
-try {
-  if ((!location.hash || location.hash === '#home') && !sessionStorage.getItem('rb1-intro') && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    document.body.classList.add('opening');
-    sessionStorage.setItem('rb1-intro','1');
-    setTimeout(function(){document.body.classList.remove('opening')},940);
-  }
-} catch(e) {}
-</script>
-<div class="intro-mark" aria-hidden="true"><img width="520" height="196" alt="" src="/rb1-display-logo.png"></div>
 <div id="rb1-ambient" aria-hidden="true"><div class="ambient-base"></div><div class="ambient-aurora"></div><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-orb orb-c"></div><div class="ambient-mouse"></div></div>
 <header><div class="w"><a href="#home" aria-label="rb1 home"><img src="/rb1-display-logo.png" alt="rb1"></a>
 <button class="pill" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
